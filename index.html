@@ -300,6 +300,27 @@ body::before{background:var(--top)}
 .avrap{display:flex;align-items:center;gap:6px;height:36px;padding:0 8px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px;margin-left:auto}
 .avrap input{margin:0}.avrap:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 .traza{padding:0 0 8px;color:var(--ink)}
+#toastOk{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100% - 32px);background:var(--accent);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 4px 16px #0003;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+#toastOk.on{opacity:1;transform:translate(-50%,0)}
+.lst{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lst>summary{cursor:pointer;padding:12px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between}.lst>summary::after{content:"▾";color:var(--muted)}.lst[open]>summary::after{content:"▴"}.lst>summary::-webkit-details-marker{display:none}
+.lstk{padding:0 10px 10px}.lstk button.w{flex:2 1 0;font-size:13px}
+.lstt{width:100%;min-width:0!important;border-collapse:collapse;table-layout:fixed;font-size:14px}.lstt td,.lstt th{white-space:normal;font-family:inherit}.lstt th{font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.lstt td{text-align:center;padding:10px 4px;border-bottom:1px solid var(--line)}.lstt td:first-child,.lstt th:first-child{text-align:left;padding-left:12px;font-weight:700}
+.lstt td.r{color:var(--bad);font-weight:700}.lstt tr.lk{cursor:pointer}.lstt tr.on td{background:var(--accent-soft)}.lstt tr.tot td{font-weight:700;background:var(--bg)}.lstt td:last-child{color:var(--muted)}
+.lstt tr.lstd td{text-align:left;padding:4px 10px 10px;background:var(--accent-soft);font-weight:400}
+.lstx{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:6px 0}
+.lstdp{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:6px;overflow:hidden}
+.lstdh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer;font-size:15px}.lstdh i{font-style:normal;color:#fff;background:var(--bad);border-radius:9px;padding:0 7px;font-size:12px;font-weight:700}.lstdh span{margin-left:auto;color:var(--muted)}
+.lsto{padding:7px 10px;border-top:1px solid var(--line);font-size:13.5px}.lsta{margin:6px 10px 8px}
+.rcpills button.fvis{border-style:dashed;color:var(--accent)}.rcpills button.fvis.on{border-style:solid;border-color:#2b6cb0;color:#2b6cb0;background:#e6eef8;font-weight:700}
+.chip.fnc{border-color:#2b6cb0;color:#2b6cb0}.chip.fnc.on{background:#2b6cb0;color:#fff}
+.fchk{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px}.fchk button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;text-align:left;cursor:pointer;color:var(--ink)}.fchk button.on{border-color:var(--bad);background:#f8e3e0;color:var(--bad);font-weight:600}
+.masop{margin-top:12px;border:1px dashed var(--line);border-radius:12px;overflow:hidden}.masop>summary{cursor:pointer;list-style:none;padding:10px 12px;color:var(--accent);font-size:14px;display:flex;justify-content:space-between}.masop>summary::after{content:"▾"}.masop[open]>summary::after{content:"▴"}.masop>summary::-webkit-details-marker{display:none}
+.masop[open]{border-style:solid}.masop[open]>summary{background:var(--accent-soft);font-weight:700}
+.masop>button,.masop .moi{all:unset;box-sizing:border-box;display:block;width:100%;padding:11px 12px;border-top:1px solid var(--line);font-size:14px;cursor:pointer;color:var(--ink)}
+.masop>.trd{border-top:1px solid var(--line);padding:0 12px}.masop>.trd>summary{cursor:pointer;padding:11px 0;font-size:14px;list-style:none}.masop>.trd>summary::-webkit-details-marker{display:none}
+.masop>div[id^="xt-"]>div{margin:0 12px 10px}
 .rcley summary{cursor:pointer;font-size:13px;color:var(--muted);padding:4px 0}.rcley .leyenda{margin-top:6px}
 /* equipo */
 #v-eq{display:flex;flex-direction:column;gap:10px}
@@ -445,7 +466,7 @@ body::before{background:var(--top)}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.43) · 27 nov 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.44) · 10 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -511,6 +532,7 @@ body::before{background:var(--top)}
   <section id="v-rec" hidden style="display:flex;flex-direction:column;gap:14px">
     <h2>1. Estado de los deptos</h2>
     <div class="rcbox"><div class="rcseg" id="rcFT"></div><div class="rcpills" id="rcFE"></div><div id="rcRes"></div></div>
+    <details class="lst" id="rcLst"><summary>📋 Estado de listados</summary><div id="rcLstB"></div></details>
     <div class="edifs" id="rcGrid"></div>
     <details class="rcley"><summary>¿Qué significa cada color?</summary><div class="leyenda" id="rcLey"></div></details>
     <h2>2. Etapa a recibir</h2>
@@ -554,7 +576,7 @@ body::before{background:var(--top)}
     <div class="cap2" id="admConcNota"></div>
     <div class="err" id="admErr"></div>
     <h2>7. Conteo de stock en patio</h2>
-    <div class="cap2">Cuenta lo que hay en patio y anótalo aquí. La app guarda cuánto debería haber en ese momento (llegó por guías − salió de bodega), y la diferencia queda como pérdida en la planilla "Materiales VLV · en vivo".</div>
+    <div class="cap2">Cuenta lo que hay en patio y anótalo aquí. La app guarda cuánto debería haber en ese momento (llegó por guías − lo distribuido e instalado), y la diferencia queda como pérdida en la planilla "Materiales VLV · en vivo".</div>
     <div class="card" id="admStock"></div>
     <h2>Fichas: Teórico y sugerido a repartir</h2>
     <div class="card" id="admFicCarga"></div>
@@ -565,7 +587,7 @@ body::before{background:var(--top)}
     <div class="card" id="admCausas"></div>
     <h2>Notificaciones al celular</h2>
     <div class="card" id="admNot"></div>
-    <h2>Causas de reproceso de materiales</h2>
+    <h2>Causas de corrección por daño (reproceso indirecto)</h2>
     <div class="card" id="admCRP"></div>
     <h2>Torres liberadas para etapamiento</h2>
     <div class="card" id="admLib"></div>
@@ -873,7 +895,7 @@ function seed(){const reg={};SEED.forEach(([d,i,dis,con,mot,f])=>reg[d+"|"+i]={d
  mov:[{f:"06-11",ins:"yeso",de:"4103",a:"4107",q:10},{f:"27-10",ins:"pst15",de:"4203",a:"4201",q:4}]};}
 const hoy=()=>fstr(new Date());
 const $=id=>document.getElementById(id);
-const norm=x=>{x=x||{};x.reg=x.reg||{};x.etapa=x.etapa||{};x.etapaF=x.etapaF||{};x.mov=x.mov||[];x.causas=x.causas||[];x.sem=x.sem||{};x.restr=x.restr||[];x.ePend=x.ePend||{};x.cRP=x.cRP||[];x.cal=x.cal||{};x.avisos=x.avisos||{};return x};
+const norm=x=>{x=x||{};x.reg=x.reg||{};x.etapa=x.etapa||{};x.etapaF=x.etapaF||{};x.mov=x.mov||[];x.causas=x.causas||[];x.sem=x.sem||{};x.restr=x.restr||[];x.ePend=x.ePend||{};x.cRP=x.cRP||[];x.cal=x.cal||{};x.avisos=x.avisos||{};x.fun=x.fun||{};return x};
 let S=norm({}),db=null,assets=null,REC={},modo="cargando",vacio=false;
 try{const c=JSON.parse(localStorage.getItem(KEY));if(c)S=norm(c)}catch(e){}
 let wT=null,writing=false,dirty=false;
@@ -1068,7 +1090,7 @@ const abiertas=d=>INS.map(I=>({I,r:S.reg[d+"|"+I.id]})).filter(x=>x.r&&x.r.dis>0
 const vencida=r=>{const n=diasDesde(r.fd);return n!=null&&n>DIAS_FICHA};
 function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
   const nf=v=>dec(v,v%1?(Number.isInteger(Math.round(v*1000)/100)?1:2):0),uso=(d,i)=>{const r=S.reg[d+"|"+i];return r&&r.dis>0&&!(r.con>0)?r:null};
-  const msg=RP.msg?`<div class="ok rpok">${esc(RP.msg)}</div>`:"";
+  const msg="";if(RP.msg){toastOk("✓ "+RP.msg.replace(/^Guardado: /,""));RP.msg=""}
   if(!RP.t)RP.t=pkSel.t||TORRES[0];
   // paso 1 y 2: torre y depto
   if(!RP.d){if(!RP.ft)RP.ft=RP.t;
@@ -1107,7 +1129,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
   const I=ins(RP.i),r=S.reg[RP.d+"|"+RP.i]||{dis:0,con:0},T=ficha(RP.d,RP.i),Sg=esRep(RP.i)?repT(de.tipo,RP.i):0,st=PASO(I.u),q=+RP.q||0,tot=r1((r.con>0?0:r.dis)+q),cerr=r.con>0;
   const pN=I.part&&(PROG.find(p=>p.id===I.part)||{}).n,faltaAv=pN&&!hecho(RP.d,I.part)&&puede("avance"),sobre=RP.fin==="si"&&tot>T,dv=desv(T,tot);
   box.innerHTML=`${msg}${cab}<div class="card"><div class="card-h"><b style="font-size:18px">${esc(I.n)}</b><button class="lnk" id="rpCi">Cambiar insumo</button></div>
-    <div class="cap2" style="padding:4px 0 10px">${cerr?`Esta ficha ya está cerrada con ${nf(r.con)} ${esc(I.u)}. Si se usó más, regístralo en "Varios deptos" como consumo extra.<br>`:r.dis>0?`<span class="rpav">Ya hay <b>${nf(r.dis)} ${esc(I.u)}</b> entregados. Lo que escribas <b>se suma</b>. Para cerrar con lo instalado, usa <b>Fichas abiertas</b>.</span>`:"Primera entrega en este depto."}${r.dis>0||cerr?` <button class="lnk" id="rpCo">✏ ¿Está mal? Corregir esta ficha</button>`:""} ${Sg?"Sugerido "+nf(Sg)+" · ":""}Teórico ${nf(T)} ${esc(I.u)}</div>
+    ${cerr||r.dis>0?`<div class="cap2" style="padding:4px 0 10px">${cerr?`Cerrada con <b>${nf(r.con)} ${esc(I.u)}</b>`:`<span class="rpav">Ya hay <b>${nf(r.dis)} ${esc(I.u)}</b> · lo que escribas se suma</span>`} <button class="lnk" id="rpCo">✏ Corregir</button></div>`:""}
     ${cerr?"":`<div class="lbl">¿Cuánto fue a este depto hoy?</div>
     <div class="rpq"><button class="rpm" data-s="-1" aria-label="Menos">−</button><input type="number" id="rpQ" min="0" step="${st}" data-q4="1" inputmode="decimal" placeholder="0" value="${esc(RP.q)}"><span class="rpu">${esc(I.u)}</span><button class="rpm" data-s="1" aria-label="Más">+</button></div>
     <div class="chips" style="margin-top:8px">${Sg&&!r.dis?`<button class="chip sm" data-v="${Sg}">Sugerido ${nf(Sg)}</button>`:""}${!r.dis?`<button class="chip sm" data-v="${T}">Teórico ${nf(T)}</button>`:""}${r.dis>0&&T>r.dis?`<button class="chip sm" data-v="${r1(T-r.dis)}">Lo que falta para el Teórico: ${nf(r1(T-r.dis))}</button>`:""}</div>
@@ -1148,30 +1170,33 @@ function filasFichas(){const L=[];DEPTOS.forEach(d=>INS.forEach(i=>{const r=S.re
 const lisDep=L=>L.map(x=>nomDep(x.d)+" ("+dec(x.q,x.q%1?1:0)+")").join(", ");
 // planilla de fichas en vivo en el Drive: la app manda las filas cuando algo cambia y el servidor las escribe
 // control por insumo: fichas, avance, material, OC y conteo de patio
-function salioBod(i){let s=0;DEPTOS.forEach(d=>{const r=S.reg[d.id+"|"+i];if(r)s+=deBodega(r)-(r.vb||0)+extQ(r,"rep")+extQ(r,"rp")});return r1(s)}
-function stockTeo(i){const o=ocIns(i);return o.real?r1(o.rec-salioBod(i)):null}
+// lo distribuido e instalado de un insumo: fichas cerradas (consumo + reprocesos + correcciones por daño) y fichas en uso (lo que tienen); malos aparte
+function usadoIns(i){let ins_=0,uso=0,rp=0,vm=0;DEPTOS.forEach(d=>{const r=S.reg[d.id+"|"+i];if(!r)return;vm+=r.vm||0;if(r.con>0){ins_+=conP(r);rp+=extQ(r,"rp")}else uso+=r.dis||0});return{ins:r1(ins_),uso:r1(uso),rp:r1(rp),vm:r1(vm),tot:r1(ins_+uso+rp)}}
+function salioBod(i){return usadoIns(i).tot}
+function stockTeo(i){const o=ocIns(i);return o.real?r1(o.rec-usadoIns(i).tot):null}
+const malosIns=i=>usadoIns(i).vm;
 function ctrlIns(I){const i=I.id,D=DEPTOS.filter(d=>ficha(d.id,I.id)>0);if(!D.length)return null;
   const R=d=>S.reg[d.id+"|"+i]||{},cer=D.filter(d=>R(d).con>0),uso=D.filter(d=>!(R(d).con>0)&&R(d).dis>0),pA=I.part&&PROG.find(p=>p.id===I.part);
   const term=pA?D.filter(d=>hecho(d.id,pA.id)):null,tsf=term?term.filter(d=>!(R(d).con>0)).length:null;
-  const con=r1(cer.reduce((a,d)=>a+conP(R(d)),0)),tCer=cer.reduce((a,d)=>a+ficha(d.id,i),0),acum=r1(uso.reduce((a,d)=>a+(R(d).dis||0),0)),sal=salioBod(i),o=ocIns(i);
-  const tPend=r1(D.filter(d=>!(R(d).con>0)).reduce((a,d)=>a+ficha(d.id,i),0)),rend=tCer?con/tCer:1,proy=con+tPend*rend,porD=D.length-cer.length?tPend/(D.length-cer.length)*rend:0;
-  const st=o.real?r1(o.rec-sal):null,C=((ADM.stock||{}).c||[]).filter(x=>x.i===i).sort((a,b)=>a.f<b.f?1:-1)[0];
+  const U=usadoIns(i),con=U.ins,conE=r1(cer.reduce((a,d)=>a+(R(d).con||0),0)),tCer=cer.reduce((a,d)=>a+ficha(d.id,i),0),acum=U.uso,sal=U.rp,o=ocIns(i),gast=r1(con+U.rp+U.vm);
+  const tPend=r1(D.filter(d=>!(R(d).con>0)).reduce((a,d)=>a+ficha(d.id,i),0)),rend=tCer?conE/tCer:1,proy=gast+tPend*rend,porD=D.length-cer.length?tPend/(D.length-cer.length)*rend:0;
+  const st=o.real?r1(o.rec-U.tot):null,stB=st==null?null:r1(st-U.vm),C=((ADM.stock||{}).c||[]).filter(x=>x.i===i).sort((a,b)=>a.f<b.f?1:-1)[0];
   const al=[];if(tsf)al.push(tsf+(tsf>1?" deptos":" depto")+" con la partida "+pA.n+" terminada y sin ficha cerrada");
-  if(st!=null&&st<0)al.push("Salió de bodega más de lo que llegó por guías: falta una guía o el reporte de OC está atrasado");
+  if(st!=null&&st<0)al.push("Hay más distribuido e instalado que lo que llegó por guías: falta una guía o el reporte de OC está atrasado");
   if(o.real&&proy>o.cant)al.push("La OC no alcanza: faltan ~"+dec(Math.ceil(proy-o.cant),0)+" "+I.u);
-  if(C&&C.teo-C.q>0)al.push("Conteo del "+fCL(C.f)+": faltan "+dec(r1(C.teo-C.q),0)+" "+I.u+" en patio");
-  if(rend>1.05&&cer.length)al.push("Rinde "+Math.round((rend-1)*100)+"% sobre el Teórico");
-  return[I.n,I.u,D.length,cer.length,uso.length,term?term.length:"",tsf??"",con,acum,sal,o.real?o.rec:"",porD&&st!=null?Math.round(st/porD*10)/10:"",o.real?o.cant:"",r1(tPend),Math.round(rend*1000)/1000,r1(proy),C?C.f:"",C?C.q:"",C?C.teo:"",al.join(" · ")]}
-function vistaFichas(){const n=v=>v?v:"";return{f:filasFichas().map(({d,i,m,T})=>[+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con!=null?m.con:"",n(m.rep),n(m.rp),T||"",m.r.f||"",motCausa(m.r.mot,m.con!=null&&T&&m.con+m.rep>T),motDet(m.r.mot)]),
-  c:INS.map(ctrlIns).filter(Boolean).map((x,k)=>[x,k]).sort((a,b)=>((b[0][3]+b[0][4]>0||b[0][12]!=="")-(a[0][3]+a[0][4]>0||a[0][12]!==""))||a[1]-b[1]).map(x=>x[0]),k:((ADM.stock||{}).c||[]).map(x=>{const I=ins(x.i);return[x.f,I?I.n:x.i,I?I.u:"",x.teo,x.q,x.por||""]}),
+  const cP=C?r1(C.teo-C.q-(C.qm||0)):0;if(cP>0)al.push("Conteo del "+fCL(C.f)+": faltan "+dec(cP,0)+" "+I.u+" en bodega");if(U.vm)al.push("Malos en bodega (no usables): "+dec(U.vm,0)+" "+I.u);
+  if(rend>1.05&&cer.length)al.push("La ejecución consume "+Math.round((rend-1)*100)+"% sobre el Teórico");
+  return[I.n,I.u,D.length,cer.length,uso.length,term?term.length:"",tsf??"",con,acum,sal,o.real?o.rec:"",U.vm,porD&&stB!=null?Math.round(stB/porD*10)/10:"",o.real?o.cant:"",gast,r1(tPend),Math.round(rend*1000)/1000,r1(proy),C?C.f:"",C?C.q:"",C?(C.qm||0):"",C?C.teo:"",al.join(" · ")]}
+function vistaFichas(){const n=v=>v?v:"";return{f:filasFichas().map(({d,i,m,T})=>[+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con!=null?m.con:"",n(m.rep),n(m.rp),T||"",m.r.f||"",motCausa(m.r.mot,m.con!=null&&T&&m.con+m.rep>T),motDet(m.r.mot),(m.r.vmc||[]).map(x=>x.c+" ("+dec(x.q,x.q%1?1:0)+")").join(", ")]),
+  c:INS.map(ctrlIns).filter(Boolean).map((x,k)=>[x,k]).sort((a,b)=>((b[0][3]+b[0][4]>0||b[0][13]!=="")-(a[0][3]+a[0][4]>0||a[0][13]!==""))||a[1]-b[1]).map(x=>x[0]),k:((ADM.stock||{}).c||[]).map(x=>{const I=ins(x.i);return[x.f,I?I.n:x.i,I?I.u:"",x.teo,x.q,x.qm||0,x.por||""]}),v:2,
   m:S.mov.map(x=>{const I=ins(x.ins);return[x.f||"",I?I.n:x.ins,I?I.u:"",x.q,nomDep(x.de),nomDep(x.a)]})}}
 let fichT=null;function publicarFichas(){if(!db||!window.TEPI)return;clearTimeout(fichT);fichT=setTimeout(()=>{try{const V=vistaFichas(),j=JSON.stringify(V);let h=0;for(let i=0;i<j.length;i++)h=(h*31+j.charCodeAt(i))|0;
   if(String(h)===publicarFichas.h)return;publicarFichas.h=String(h);
   db.collection("vista").doc("fichas").set({h:String(h),act:new Date().toISOString(),...V}).catch(()=>{publicarFichas.h=null})}catch(e){}},6000)}
-function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","Estado","Distribuido de bodega","Adicional de bodega (ocupó más)","Recibido de otros deptos","Recibido desde","Traspasado a otros deptos","Traspasado hacia","Devuelto a bodega","Devuelto a bodega malo","Consumo final","Repasos después del cierre","Reproceso","Teórico","Desviación %","Queda en el depto o sin registrar","Fecha cierre","Sobreconsumo (unidades)","Causa del sobreconsumo","Detalle (otra razón)"];
+function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","Estado","Distribuido de bodega","Adicional de bodega (ocupó más)","Recibido de otros deptos","Recibido desde","Traspasado a otros deptos","Traspasado hacia","Devuelto a bodega","Devuelto a bodega malo","Consumo final","Reproceso","Corrección por daño (reproceso indirecto)","Teórico","Desviación %","Queda en el depto o sin registrar","Fecha cierre","Sobreconsumo (unidades)","Causa del sobreconsumo","Detalle (otra razón)"];
   const A=[["Fichas de materiales por depto: movimiento y consumo · Obra 812 Vive La Vara"],["Corte al",fechaHoy()],
     ["Queda en el depto o sin registrar = Distribuido + Adicional + Recibido − Traspasado − Devuelto − Devuelto malo − Consumo final. En una ficha cerrada debe dar 0: si no da 0, falta registrar a dónde fue (o de dónde vino) esa diferencia."],
-    ["Desviación % = (Teórico − (Consumo final + Repasos)) / Teórico. Positivo es ahorro, negativo es sobreconsumo. El reproceso va aparte."],[],H];
+    ["Desviación % = (Teórico − (Consumo final + Reproceso)) / Teórico. Positivo es ahorro, negativo es sobreconsumo. La corrección por daño (reproceso indirecto) va aparte: el daño vino de otra área."],[],H];
   const L=filasFichas();
   const n=v=>v?v:null;L.forEach(({d,i,m,T},k)=>{const R=A.length+1,r=m.r;
     A.push([+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con,n(m.rep),n(m.rp),T||null,
@@ -1181,12 +1206,14 @@ function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","
   ws["!cols"]=[6,6,9,26,8,9,11,12,11,22,11,22,10,10,10,11,9,9,10,14,11,12,22,26].map(w=>({wch:w}));ws["!autofilter"]={ref:"A6:X"+A.length};ws["!merges"]=[{s:{r:2,c:0},e:{r:2,c:12}},{s:{r:3,c:0},e:{r:3,c:12}}];
   XLSX.utils.book_append_sheet(wb,ws,"Fichas por depto");return L.length}
 // corregir una ficha mal registrada: total entregado, reabrir o borrar
+// aviso corto abajo de la pantalla que se va solo
+function toastOk(t){let e=document.getElementById("toastOk");if(!e){e=document.createElement("div");e.id="toastOk";e.setAttribute("role","status");document.body.appendChild(e)}
+  e.textContent=t;e.className="on";clearTimeout(toastOk.t);toastOk.t=setTimeout(()=>e.className="",3200)}
 function drawCorr(box,msg,cab,de){
   const I=ins(RP.i),key=RP.d+"|"+RP.i,r=S.reg[key],u=esc(I.u),nf=v=>dec(v,v%1?1:0),bod=deBodega(r),cerr=r.con>0,mov=(r.rec||0)>0||(r.env||0)>0,
     cq=RP.cq==null?String(bod):RP.cq,nv=r1(+cq||0),dif=r1(nv-bod);
   const salir=t=>{RP.corr=false;RP.cq=null;RP.cb=0;if(t)RP.msg=t;if(t){if(RP.desdeAb){RP.abOpen=true;RP.ft=de.t;RP.fd=abiertas(RP.d).length?RP.d:null}RP.d=null;RP.i=null;RP.desdeAb=false;RP.cz=null}drawRap(1)};
   box.innerHTML=`${msg}${cab}<div class="card"><div class="card-h"><b style="font-size:18px">✏ Corregir ficha</b><button class="lnk" id="coX">Volver</button></div>
-    <div class="cap2" style="padding:4px 0 10px">${esc(I.n)} · depto ${RP.d.slice(1)} T${de.t}. Corrige un número mal escrito: no crea traspasos ni se suma a lo anterior.</div>
     ${cerr?"":`<div class="lbl">¿Cuánto se entregó en total desde bodega?</div>
     <div class="rpq"><button class="rpm" data-s="-1" aria-label="Menos">−</button><input type="number" id="coQ" min="0" step="${PASO(I.u)}" inputmode="decimal" value="${esc(cq)}"><span class="rpu">${u}</span><button class="rpm" data-s="1" aria-label="Más">+</button></div>
     <div class="cap2" style="padding-top:6px">Antes decía <b>${nf(bod)} ${u}</b>${dif?` → queda en <b>${nf(nv)}</b> (${dif>0?"+":""}${nf(dif)})`:""}${r.rec>0?` · además recibió ${nf(r.rec)} de otros deptos (eso no cambia)`:""}</div>
@@ -1206,6 +1233,7 @@ function drawCorr(box,msg,cab,de){
   const ro=$("coR");if(ro)ro.onclick=()=>{const prev=clon(r);r.con=0;r.f="";r.mot="";delete r.est;persist();registrar("Materiales",I.n+", "+lblD(de)+": ficha reabierta (estaba cerrada con "+nf(prev.con)+")",{k:"reg",key,prev});RP.cq=null;drawRap(1)};
   const bo=$("coB");if(bo)bo.onclick=()=>{if(!RP.cb){RP.cb=1;drawRap(1);return}const prev=clon(r);delete S.reg[key];persist();
     registrar("Materiales",I.n+", "+lblD(de)+": ficha borrada (tenía "+nf(prev.dis)+" "+I.u+")",{k:"reg",key,prev});salir("Ficha borrada: "+(I.c||I.n)+" del depto "+RP.d.slice(1)+". Puedes registrarla de nuevo.")}}
+const MALC=["Dañado en obra","Llegó así","Defecto de fábrica (reclamable)"];
 function drawCierreRap(box,msg,cab,de){
   const I=ins(RP.i),key=RP.d+"|"+RP.i,r=S.reg[key],T=ficha(RP.d,RP.i),st=PASO(I.u),u=esc(I.u),D=r.dis,nf=v=>dec(v,v%1?(Number.isInteger(Math.round(v*1000)/100)?1:2):0);
   const CZ=RP.cz||(RP.cz={inst:String(D),dst:{},mot:"",modo:"",q:"",pa:""}),inst=Math.max(0,+CZ.inst||0),sob=r1(D-inst),asig=r1(Object.values(CZ.dst).reduce((a,v)=>a+(+v||0),0)),dv=desv(T,inst);
@@ -1243,12 +1271,12 @@ function drawCierreRap(box,msg,cab,de){
       <div class="chips" id="czD" style="margin-top:8px"></div>
       ${Object.keys(CZ.dst).length?Object.entries(CZ.dst).map(([k,v])=>`<div class="fila" style="gap:8px;align-items:center;margin-top:6px"><span style="flex:1">${nomDst(k)}</span><input type="number" class="txt czn" data-k="${k}" min="0" step="${st}" data-q4="1" value="${v}" style="width:90px;text-align:right"></div>`).join(""):""}
       <input class="txt" id="czO" inputmode="numeric" placeholder="Otro depto, ej. 4305" style="margin-top:8px">
-      <div class="cap2" style="margin-top:6px">${falt>0?"Toca un destino: se le asigna lo que falta ("+nf(falt)+")":falt<0?'<b style="color:var(--bad)">Asignaste '+nf(-falt)+" de más</b>":"Listo, todo asignado"}</div></div>`:""}
+      ${(+CZ.dst.bm||0)>0?`<div class="lbl" style="margin-top:10px">¿Por qué está malo?</div><div class="chips" id="czMc" style="margin-top:6px">${MALC.map(x=>`<button class="chip sm${CZ.mc===x?" on":""}" data-mc="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
+      ${falt<0?`<div class="cap2" style="margin-top:6px"><b style="color:var(--bad)">Asignaste ${nf(-falt)} de más</b></div>`:falt>0&&Object.keys(CZ.dst||{}).length?`<div class="cap2" style="margin-top:6px">Faltan ${nf(falt)}</div>`:""}</div>`:""}
     ${sobre?`<div class="motivo" style="margin-top:12px"><div class="lbl">${inst>D?`Se ocuparon ${nf(r1(inst-D))} más y queda`:`Se instalaron ${nf(r1(inst-T))}`} sobre el Teórico (${nf(T)}): ¿por qué?</div><div class="chips" id="czM"></div></div>`:""}
     ${faltaAv?`<label class="ai" style="border:none"><input type="checkbox" id="czAv"${RP.av?" checked":""}><span>Marcar "${esc(pN)}" terminado en Avance</span></label>`:""}
     <div class="err" id="czErr"></div><button class="save" id="czG">Cerrar ficha</button>
-    <div style="display:flex;justify-content:center;gap:22px;margin-top:12px"><button class="lnk" id="czMas">Ocupó más</button><button class="lnk" id="czPas">Pasar a otro depto</button></div>
-    <button class="lnk" id="czCo" style="display:block;margin:12px auto 0">✏ Corregir lo entregado</button></div>`;
+    <details class="masop"${RP.masA?" open":""}><summary>⋯ Más opciones</summary><button id="czMas">➕ Ocupó más</button><button id="czPas">↔ Pasar a otro depto</button><button id="czCo">✏ Corregir lo entregado</button></details></div>`;
   $("rpCd").onclick=back;$("rpCi").onclick=()=>{RP.cz=null;RP.i=null;RP.desdeAb=false;RP.bus="";drawRap(1)};
   const ii=$("czI");ii.oninput=()=>{CZ.inst=ii.value};ii.onchange=()=>{CZ.inst=String(Math.max(0,+ii.value||0));CZ.dst={};drawRap(1)};
   box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{CZ.inst=String(Math.max(0,r1((+CZ.inst||0)+(+b.dataset.s)*st)));CZ.dst={};drawRap(1)});
@@ -1258,15 +1286,17 @@ function drawCierreRap(box,msg,cab,de){
   const co=$("czO");if(co)co.onchange=()=>{const v=co.value.replace(/\D/g,"");if(DEPTOS.some(d=>d.id===v)&&v!==RP.d&&!cerr(v))tog(v);else $("czErr").textContent="No encuentro el depto "+v+" o su ficha ya está cerrada"};
   if($("czM"))motivoUI($("czM"),()=>CZ.mot,v=>{CZ.mot=v});if($("czAv"))$("czAv").onchange=e=>RP.av=e.target.checked;
   $("czCo").onclick=()=>{RP.corr=true;RP.cq=null;RP.cb=0;drawRap(1)};
+  box.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>{CZ.inst=ii.value;CZ.mc=CZ.mc===b.dataset.mc?"":b.dataset.mc;drawRap(1)});
   $("czMas").onclick=()=>{CZ.modo="mas";CZ.q="";drawRap(1)};$("czPas").onclick=()=>{CZ.modo="pasar";CZ.q="";CZ.pa="";drawRap(1)};
   $("czG").onclick=()=>{CZ.inst=ii.value;const er=t=>$("czErr").textContent=t,X=r1(Math.max(0,+CZ.inst||0)),s2=r1(D-X),a2=r1(Object.values(CZ.dst).reduce((a,v)=>a+(+v||0),0));
     if(!(X>0))return er("Escribe cuánto se instaló");
     if(s2>0&&a2!==s2)return er(a2<s2?"Falta decir a dónde fueron "+nf(r1(s2-a2))+" "+I.u:"Asignaste más de lo que sobró");
     if(X>T&&motErr(CZ.mot))return er(motErr(CZ.mot));
+    if(s2>0&&(+CZ.dst.bm||0)>0&&!CZ.mc)return er("Elige por qué está malo lo que vuelve a bodega");
     const prev={},movs=[],fe=new Date().toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"});prev[key]=clon(r);const partes=[];
     if(s2>0)Object.entries(CZ.dst).forEach(([k,v])=>{const n=r1(+v||0);if(!(n>0))return;
       if(k==="bb"){r.vb=r1((r.vb||0)+n);partes.push(nf(n)+" volvieron a bodega")}
-      else if(k==="bm"){r.vm=r1((r.vm||0)+n);partes.push(nf(n)+" volvieron a bodega malos")}
+      else if(k==="bm"){r.vm=r1((r.vm||0)+n);r.vmc=(r.vmc||[]).concat([{q:n,c:CZ.mc||"",f:hoy()}]);partes.push(nf(n)+" volvieron a bodega malos ("+(CZ.mc||"sin causa")+")")}
       else{const k2=k+"|"+RP.i;if(!(k2 in prev))prev[k2]=S.reg[k2]?clon(S.reg[k2]):null;const R=rec(k,RP.i);R.dis=r1(R.dis+n);R.rec=r1((R.rec||0)+n);if(!R.fd)R.fd=hoy();r.env=r1((r.env||0)+n);const m={f:fe,ins:RP.i,de:RP.d,a:k,q:n};S.mov.unshift(m);movs.push(m);partes.push(nf(n)+" al "+nomDst(k))}});
     if(X>D)r.ent=(r.ent||[]).concat([{f:hoy(),q:r1(X-D),por:quienSoy(),cierre:true}]);
     r.dis=X;r.con=X;r.f=hoy();r.mot=X>T?CZ.mot:"";
@@ -1382,22 +1412,24 @@ function card(d,i){
   const others=TORRES.map(t=>`<optgroup label="Torre ${t}">${DEPTOS.filter(x=>x.t===t&&x.id!==d).map(x=>`<option value="${x.id}"${x.t===dep.t?"":""}>T${x.t} ${x.id.slice(1)}</option>`).join("")}</optgroup>`).join("");
   c.innerHTML=`
   <summary class="fsm"><span class="fst"><b>T${dep.t} · Depto ${d.slice(1)} <span class="cap2">tipo ${dep.tipo}</span></b><span class="cap2">${esc(I.n)} · ${etL(d)}</span></span><span class="fsum" id="fs-${d}-${i}"></span></summary>
-  <div class="f"><div class="l"><div>Teórico</div><div>Ficha tipo ${dep.tipo}, con buen uso del material y sin merma</div></div><span class="num">${dec(T,T%1?1:0)}</span></div>
-  ${repartir(d,i)!==T?`<div class="f"><div class="l"><div>Sugerido a repartir</div><div>Consumo real de terreno por depto</div></div><span class="num">${dec(repartir(d,i),repartir(d,i)%1?1:0)}</span></div>`:""}
-  <div class="f"><div class="l"><div>Distribuido</div><div>Entregado al depto</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="dis-${d}-${i}" value="${r.dis}"></div>
+  <div class="f"><div class="l"><div>Teórico</div></div><span class="num">${dec(T,T%1?1:0)}</span></div>
+  ${repartir(d,i)!==T?`<div class="f"><div class="l"><div>Sugerido a repartir</div></div><span class="num">${dec(repartir(d,i),repartir(d,i)%1?1:0)}</span></div>`:""}
+  <div class="f" id="dr-${d}-${i}"${r.con>0?" hidden":""}><div class="l"><div>Distribuido</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="dis-${d}-${i}" value="${r.dis}"></div>
   ${trazaTxt(d,i)?`<div class="cap2 traza">🔁 ${esc(trazaTxt(d,i))}</div>`:""}
   <div class="cap2" id="vl-${d}-${i}" style="padding:0 0 8px" hidden></div>
-  <details class="trd" id="tr-${d}-${i}"><summary class="lnk">Traspasar sobrante a otros deptos</summary>
-    <div class="cap2" style="padding:6px 0">Resta aquí y suma a cada depto que elijas.</div><div id="tl-${d}-${i}"></div>
-    <div class="fila" style="gap:10px;justify-content:space-between;margin-top:6px"><button class="lnk" id="ta-${d}-${i}">+ Otro depto</button><button class="small" id="tb-${d}-${i}">Traspasar</button></div></details>
   ${r.est||r.lote==="total"?`<div class="cap2" style="padding:0 0 8px;color:var(--warn)">Ficha estimada: llegó un total al piso y se repartió según el Teórico de cada depto. Si sabes cuánto quedó aquí, corrígelo.</div>`:""}
-  <div class="f st"><div class="l"><div>¿Terminó de usar el material?</div><div id="fh-${d}-${i}">Si dices sí, el consumido es igual a lo distribuido</div></div>
+  <div class="f st" id="fr-${d}-${i}"${r.con>0?" hidden":""}><div class="l"><div>¿Terminó de usar el material?</div><div id="fh-${d}-${i}">Si dices sí, el consumido es igual a lo distribuido</div></div>
     <div class="seg sn" id="fn-${d}-${i}"><button data-v="1">Sí</button><button data-v="0">Todavía no</button></div></div>
-  <div class="f" id="cf-${d}-${i}"><div class="l"><div>Consumido final</div><div id="ch-${d}-${i}">Igual a lo distribuido. Cámbialo solo si hubo diferencia</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="con-${d}-${i}" value="${r.con||""}" placeholder="0"></div>
+  <div class="f" id="cf-${d}-${i}"><div class="l"><div>Consumo final</div><div id="ch-${d}-${i}"></div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="con-${d}-${i}" value="${r.con||""}" placeholder="0"></div>
   <div class="f"><div class="l"><div>Desviación</div><div>(Teórico − Consumido) / Teórico</div></div><span class="pill" id="dv-${d}-${i}"></span></div>
   <div class="motivo" id="mb-${d}-${i}"><div class="lbl">Consumo mayor a la ficha: elige el motivo</div><div class="chips" id="mc-${d}-${i}"></div></div>
   <label class="ai" id="ma-${d}-${i}" style="border:none" hidden><input type="checkbox" id="mac-${d}-${i}" checked><span></span></label>
+  <details class="masop" id="mo-${d}-${i}"><summary>⋯ Más opciones</summary>
+  <details class="trd" id="tr-${d}-${i}"><summary>↔ Traspasar sobrante a otros deptos</summary>
+    <div class="cap2" style="padding:6px 0">Resta aquí y suma a cada depto que elijas.</div><div id="tl-${d}-${i}"></div>
+    <div class="fila" style="gap:10px;justify-content:space-between;margin-top:6px"><button class="lnk" id="ta-${d}-${i}">+ Otro depto</button><button class="small" id="tb-${d}-${i}">Traspasar</button></div></details>
   <div id="xt-${d}-${i}"></div>
+  ${r.con>0?`<button class="moi" id="cr-${d}-${i}">✏ Corregir o reabrir</button>`:""}</details>
   <div class="err" id="er-${d}-${i}"></div>
   <button class="save" id="sv-${d}-${i}">Guardar</button>
   <div class="ok" id="ok-${d}-${i}"></div>`;
@@ -1405,10 +1437,11 @@ function card(d,i){
   const q=s=>c.querySelector("#"+s+"-"+d+"-"+i),hp=I.part&&hecho(d,I.part),pN=I.part&&(PROG.find(p=>p.id===I.part)||{}).n;
   let fin=r.con>0||!!hp,editado=r.con>0&&r.con!==r.dis;
   const setFin=()=>{q("fn").querySelectorAll("button").forEach(b=>b.className=(+b.dataset.v===(fin?1:0))?"on okb":"");q("cf").hidden=!fin;
-    if(fin&&!editado)q("con").value=q("dis").value||"";q("fh").textContent=hp?"Avance: "+pN+" terminado el "+fCL(hp.f)+(fin?". El consumido queda igual a lo distribuido":""):"Si dices sí, el consumido es igual a lo distribuido";
+    if(fin&&!editado)q("con").value=q("dis").value||"";q("fh").textContent=hp?"Avance: "+pN+" terminado el "+fCL(hp.f):"";
     const ma=q("ma");ma.hidden=!(fin&&pN&&!hp&&puede("avance"));if(!ma.hidden)ma.querySelector("span").textContent='Marcar también "'+pN+'" terminado en Avance';
-    q("ch").textContent=editado?"Escrito a mano: distinto de lo distribuido":"Igual a lo distribuido. Cámbialo solo si hubo diferencia"};
+    q("ch").textContent=editado?"Distinto de lo distribuido":""};
   q("fn").querySelectorAll("button").forEach(b=>b.onclick=()=>{fin=b.dataset.v==="1";setFin();upd()});
+  if(q("cr"))q("cr").onclick=()=>{q("dr").hidden=false;q("fr").hidden=false;q("cr").hidden=true;q("mo").open=false;q("dis").focus()};
   function upd(){{const vl=q("vl"),vv=valesDI(d,i),vp=valesPiso(d,i),sh=reglas(i).filter(x=>x.f||codCompartido(x.c)).map(x=>x.c);vl.hidden=!ADM.vales;vl.style.color="var(--muted)";
       if(!ADM.vales){}else if(vv){const df=r1(vv-((+q("dis").value||0)+trasNeto(d,i)+extQ(r)));vl.textContent="Vales iConstruye a este depto: "+dec(vv,vv%1?1:0)+" "+I.u+(Math.abs(df)<0.05?" · coincide con lo distribuido":" · difiere en "+(df>0?"+":"")+dec(df,df%1?1:0)+", revisar vale o traspaso");vl.style.color=Math.abs(df)<0.05?"var(--good)":"var(--bad)"}
       else if(vp){const ds=deptosPiso(dep.t,dep.piso),dp=r1(ds.reduce((a,x)=>a+(x.id===d?(+q("dis").value||0):((S.reg[x.id+"|"+i]||{}).dis||0)),0));vl.textContent="Vales al piso "+dep.piso+" de la torre "+dep.t+" sin depto: "+dec(vp,vp%1?1:0)+" "+I.u+" para "+ds.length+" deptos. Distribuido registrado en ese piso: "+dec(dp,dp%1?1:0)+"."}
@@ -1443,23 +1476,23 @@ function card(d,i){
     if(fin&&!con){q("er").textContent="Si terminó, el consumido no puede ser 0";return}
     const prevR=clon(r);if(+dis!==r.dis){delete r.lote;delete r.est}if(+dis>0&&!r.fd)r.fd=hoy();r.dis=+dis;if(con!==r.con)delete r.est;if(con&&con!==r.con)r.f=hoy();if(!con)r.f="";r.con=con;r.mot=con>T?mot:"";persist();registrar("Materiales","Ficha de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": distribuido "+r.dis+", consumido "+(r.con||0),{k:"reg",key:d+"|"+i,prev:prevR});let av="";if(fin&&con&&pN&&!hp&&!q("ma").hidden&&q("mac").checked){setHecho(d,I.part,hoy());av=" · también quedó terminado en Avance";q("ma").hidden=true}q("ok").textContent="Guardado"+av;};
   const drawExt=()=>{const X=q("xt");if(!(r.con>0)){X.innerHTML="";return}const E=r.ext||[],qr=extQ(r,"rep"),qp=extQ(r,"rp"),u=esc(I.u),nf=v=>dec(v,v%1?2:0);let tp="",ch="";
-    const tn={rep:"Repaso por observación",rp:"Reproceso"};
+    const tn={rep:"Reproceso",rp:"Corrección por daño"};
     X.innerHTML=`<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><div class="lbl" style="margin-bottom:4px">Consumo después del cierre</div>
-      ${E.length?E.map(x=>`<div class="hrow"><div><div style="font-size:14px">${tn[x.t]} · ${nf(x.q)} ${u}</div><div class="cap2">${fCL(x.f)}${x.c?" · "+esc(x.c):""}${x.nota?" · "+esc(x.nota):""}</div></div>${puede("materiales")?`<button class="lnk" data-xq="${x.id}">Quitar</button>`:""}</div>`).join(""):'<div class="cap2">Si después de cerrar la ficha se usó más material en este depto, regístralo aquí. La ficha no se reabre.</div>'}
-      ${qr?`<div class="f"><div class="l"><div>Desviación con repasos</div><div>(Teórico − (Consumido + repasos)) / Teórico</div></div><span class="pill ${desv(T,r.con+qr).cls}">${desv(T,r.con+qr).txt}</span></div>`:""}
-      ${qp?`<div class="cap2" style="padding:4px 0">Reproceso aparte: ${nf(qp)} ${u}${T?" ("+dec(qp/T*100,1)+"% del Teórico)":""}. No cuenta en la desviación de la partida.</div>`:""}
+      ${E.length?E.map(x=>`<div class="hrow"><div><div style="font-size:14px">${tn[x.t]} · ${nf(x.q)} ${u}</div><div class="cap2">${fCL(x.f)}${x.c?" · "+esc(x.c):""}${x.nota?" · "+esc(x.nota):""}</div></div>${puede("materiales")?`<button class="lnk" data-xq="${x.id}">Quitar</button>`:""}</div>`).join(""):''}
+      ${qr?`<div class="f"><div class="l"><div>Desviación con reprocesos</div><div>(Teórico − (Consumido + reproceso)) / Teórico</div></div><span class="pill ${desv(T,r.con+qr).cls}">${desv(T,r.con+qr).txt}</span></div>`:""}
+      ${qp?`<div class="cap2" style="padding:4px 0">Corrección por daño aparte (reproceso indirecto): ${nf(qp)} ${u}${T?" ("+dec(qp/T*100,1)+"% del Teórico)":""}. No cuenta en la desviación de la partida.</div>`:""}
       ${puede("materiales")?`<details class="trd xtd"><summary class="lnk">+ Registrar consumo extra</summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">
-        <div class="f" style="border:none;padding:0"><div class="l"><div>Cantidad</div><div>${u} entregados y usados</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" class="xq" placeholder="0"></div>
-        <div class="seg xs"><button data-t="rep">Repaso por observación</button><button data-t="rp">Reproceso</button></div>
+        <div class="f" style="border:none;padding:0"><div class="l"><div>Cantidad</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" class="xq" placeholder="0"></div>
+        <div class="seg xs"><button data-t="rep">Reproceso</button><button data-t="rp">Corrección por daño</button></div>
         <div class="cap2 xh">Elige el tipo.</div><div class="chips xc" style="gap:6px"></div>
         <textarea class="xn" rows="2" placeholder="Nota"></textarea><div class="err xe" style="text-align:left"></div><button class="small xg" style="align-self:flex-start">Guardar consumo extra</button></div></details>`:""}</div>`;
     X.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const prev=clon(r),x=E.find(z=>z.id===b.dataset.xq);r.ext=E.filter(z=>z!==x);if(!r.ext.length)delete r.ext;persist();registrar("Materiales","Se quitó un consumo extra de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": "+x.q+" "+I.u,{k:"reg",key:d+"|"+i,prev});drawExt();sumUpd()});
     const D=X.querySelector(".xtd");if(!D)return;const pC=()=>{D.querySelector(".xc").innerHTML=tp==="rp"?S.cRP.map(k=>`<button class="chip sm${k===ch?" on":""}" data-c="${esc(k)}">${esc(k)}</button>`).join(""):"";D.querySelectorAll(".xc [data-c]").forEach(b=>b.onclick=()=>{ch=ch===b.dataset.c?"":b.dataset.c;pC()})};
     D.querySelectorAll(".xs button").forEach(b=>b.onclick=()=>{tp=b.dataset.t;D.querySelectorAll(".xs button").forEach(z=>z.className=z.dataset.t===tp?"on okb":"");
-      D.querySelector(".xh").textContent=tp==="rep"?"La misma cuadrilla rehízo algo que quedó observado. Cuenta dentro de la desviación de la partida.":"Otra causa: daño de otra especialidad, filtración, reparación. Va aparte y no cuenta en la desviación."+(S.cRP.length?" Elige una causa o escríbela.":" Escribe la causa.");
-      D.querySelector(".xn").placeholder=tp==="rp"?"Causa del reproceso":"Nota (opcional)";ch="";pC();D.querySelector(".xe").textContent=""});
+      D.querySelector(".xh").textContent=tp==="rep"?"Suma a la ficha y cuenta en la desviación.":"Daño desde otra área: va aparte, no cuenta en la desviación."+(S.cRP.length?" Elige una causa o escríbela.":" Escribe la causa.");
+      D.querySelector(".xn").placeholder=tp==="rp"?"¿Qué lo dañó?":"Nota (opcional)";ch="";pC();D.querySelector(".xe").textContent=""});
     D.querySelector(".xg").onclick=()=>{const qv=+D.querySelector(".xq").value||0,nota=D.querySelector(".xn").value.trim(),er=t=>D.querySelector(".xe").textContent=t;
-      if(!(qv>0))return er("Escribe la cantidad");if(!tp)return er("Elige si es repaso por observación o reproceso");if(tp==="rp"&&!ch&&!nota)return er("Escribe la causa del reproceso");
+      if(!(qv>0))return er("Escribe la cantidad");if(!tp)return er("Elige si es reproceso o corrección por daño");if(tp==="rp"&&!ch&&!nota)return er("Escribe qué lo dañó");
       const prev=clon(r);r.ext=[...E,{id:Math.random().toString(36).slice(2,9),f:hoy(),q:r1(qv),t:tp,c:ch,nota,por:ME.nombre||ME.uid||""}];persist();
       registrar("Materiales","Consumo extra de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": "+r1(qv)+" "+I.u+" · "+tn[tp]+([ch,nota].filter(Boolean).length?" ("+[ch,nota].filter(Boolean).join(": ")+")":""),{k:"reg",key:d+"|"+i,prev});drawExt();sumUpd()}};
   {const sv0=q("sv").onclick;q("sv").onclick=()=>{sv0();drawExt()}}
@@ -1486,7 +1519,11 @@ const ETAPAS=[0,1,2,3,4];
 const esFun=p=>nrm(p.n).replace(/[^A-Z0-9]/g,"")==="FUNCIONALIDAD";
 const partidasEt=k=>k==="F"?PROG.filter(esFun):PROG.filter(p=>p.e===k&&!esFun(p));
 const esMeta=p=>/^(OBSERVACIONES|RESOLUCION)/.test(nrm(p.n));
-const partRec=k=>partidasEt(k).filter(p=>!esMeta(p)).map(p=>p.n);
+const FUNCHK=[{"n": "Requisitos generales", "i": ["Enchufes, punto de telecomunicaciones e interruptores según proyecto", "Nivelación de artefactos eléctricos (timbre, chicharra, interruptores, enchufes y otros)", "Correcta fijación de artefactos eléctricos", "Embellecedores y módulos de artefactos eléctricos", "Funcionamiento de enchufes con puesta a tierra", "Funcionamiento de interruptores: activación y corte de alumbrado", "Enchufes y alumbrados con 15 cm de cableado libre (NCh 4/2003)", "Estado de punta de tubo, cajas y tapa de luminaria", "Enchufes fácilmente accesibles (NCh 4/2003 – 4.1.2)", "Sello de olores en descarga de artefactos sanitarios", "Registros ACL según proyecto", "Presión de AF y AC", "Flexibles AF y AC: marca, estrangulado o tensado (IT-OB-09)", "Prueba de corte de llave de paso AF y AC", "Estanqueidad en artefactos, grifería, sifón, rebalse y llave de paso", "Distintivo AF y AC en llave de paso", "Llaves de paso accesibles para futuras mantenciones"]}, {"n": "Acceso", "i": ["Funcionamiento de timbre"]}, {"n": "Living comedor", "i": ["Red interna usuario living comedor (2): TV y telefonía (Res. 766 exenta Cap. III Art. 4° letra k)", "Distancia entre enchufe y punto de telecomunicaciones (máximo 50 cm)"]}, {"n": "Cocina", "i": ["Enchufes de 16 A en cocina (NCh 4/2003 – 11.1.1.3)", "Enchufes de cocina no instalados en durolac o melamina (NCh 4/2003 y PR-OB-35)", "Funcionamiento de artefactos de cocina (campana, cocina, etc.)", "Fijación de artefactos de cocina", "Accesorios de artefactos de cocina (perillas, iluminación, filtros, rejillas)", "Sello en cubierta y lavaplatos", "Espacio libre de refrigerador según proyecto", "Distancias mínimas de seguridad con tubería de gas", "Certificado de estanqueidad de gas"]}, {"n": "Baños", "i": ["Sistema de seguridad en rejilla de extracción (cortafuego)", "Rejilla de extracción accesible para mantenciones", "Artefactos eléctricos fuera de zona de seguridad", "Funcionamiento de estanque WC", "Sello en cubierta de lavamanos", "Sello en faldón de receptáculo o tina", "Sello en extractor", "Sello en WC", "Instalación de challa de ducha", "Instalación de aireadores", "Embellecedor de rebalse de lavamanos", "Tapa de tornillo de fijación WC", "Embellecedor de rebalse de tina", "Funcionamiento de tapón de lavamanos", "Limpieza interior de faldón de receptáculo o tina", "Sello de olores en descarga de artefactos sanitarios", "Prueba de corte en llave de paso AF y AC", "Estanqueidad en artefactos, griferías, sifones, rebalses, llave de paso y terminales", "Identificación AF y AC en llaves de paso", "Fijación de artefacto sanitario, grifería, terminal y llave de paso", "Llaves de paso accesibles para futuras mantenciones"]}, {"n": "Dormitorios", "i": ["Red interna usuario dormitorio principal (2): TV y telefonía (Res. 766 exenta Cap. III Art. 4° letra k)", "Red interna usuario dormitorios 2 y 3 (1): TV (Res. 766 exenta Cap. III Art. 4° letra k)", "Distancia entre enchufe y punto de telecomunicaciones (máximo 50 cm)"]}, {"n": "Calefont", "i": ["Funcionamiento del artefacto", "Fijación del artefacto", "Distancia mínima entre enchufe y conexión de gas (60 cm)", "Montaje: ventilación, zona libre y distancias mínimas con materiales combustibles", "Certificado de estanqueidad de gas", "Instalación de ducto de evacuación de gases", "Prueba de temperatura de agua caliente"]}, {"n": "Terraza", "i": ["Prueba de escurrimiento", "Estado de gárgola", "Dilatación y sello en pavimento"]}, {"n": "Caja PAU", "i": ["Según proyecto", "Óxido en interior de caja PAU", "Fijación y estado de enchufes en interior de caja PAU", "Boquillas de terminación al interior de caja PAU", "Cantidad de ductos: 4 ductos caja 30×40 cm; más de 4 ductos caja 50×60 cm", "Componentes fijados correctamente al interior", "Canalización lateral y ductos disponibles según proyecto y norma (Res. 766 Cap. III Art. 4 letra h)", "Rótulos (Res. 766 Cap. VII Art. 25)", "Enlauchado con alambre galvanizado N°16 BWG en canalización disponible"]}, {"n": "TDA", "i": ["Según proyecto", "Sello perimetral en TDA, si aplica", "Instalación de tapa y puerta", "Instalación completa de falsos polos", "Rotulado en TDA", "Diagrama unilineal coincide con TDA", "Cortes de interruptores termomagnéticos por circuito", "Funcionamiento de interruptor diferencial", "Interruptores termomagnéticos y diferenciales de la misma marca según proyecto", "Interruptor termomagnético de cocina encimera, termo y calefont según ficha técnica", "Luz piloto según proyecto y encendida permanentemente (sobre 8 circuitos)", "Estado interior de TDA (boquilla, óxido y otros)", "3 conductores por canalización (fase, neutro y otros)", "25% de espacio libre (NCh 4/2003)", "Orden de cableado y uso de terminales en cada extremo (NCh 4/2003)", "Código de colores (NCh 4/2003)"]}, {"n": "Ventanas y puertas vidriadas", "i": ["Sellos perimetrales", "Instalación de junquillo", "Instalación de manillas", "Apertura y cierre", "Prueba de hermeticidad en cámara de agua", "Despiche simultáneo de cámara por deflectores", "Tapa de desagüe"]}, {"n": "Puertas", "i": ["Cantos sellados de puerta", "Cinta intumescente en puerta de acceso", "Celosía o rebaje para traspaso de aire", "Apertura y cierre"]}, {"n": "Corrientes débiles", "i": ["Magnéticos de alarma según proyecto", "Instalación y fijación de programador de alarma y citófono", "Funcionamiento de botonera y citófono", "Red interna usuario en todos los recintos donde aplica"]}, {"n": "Logia", "i": ["Instalación de descarga", "Prueba de agua en descarga de lavadora", "Espacio libre de lavadora según proyecto", "Sellos en artefactos sanitarios y embellecedores"]}];
+// funcionalidad: se guarda como la etapa 5 de recepción, pero no avanza el etapamiento
+const FK=5,etW=k=>k===FK?"funcionalidad":"etapa "+k,etT=k=>k===FK?"Funcionalidad":"Etapa "+k;
+let funVis=(()=>{try{return localStorage.getItem("funVis")==="1"}catch(e){return false}})();
+const partRec=k=>k===FK?FUNCHK.map(x=>x.n):partidasEt(k).filter(p=>!esMeta(p)).map(p=>p.n);
 const pidMeta=(k,tipo)=>{const p=partidasEt(k).find(x=>nrm(x.n).startsWith(tipo));return p?p.id:null};
 const ritmo=pid=>((ADM.conf.ritmo||{})[pid])||2;
 const deptosPiso=(t,p)=>DEPTOS.filter(d=>d.t===t&&d.piso===p);
@@ -1502,9 +1539,10 @@ const progEt=(k,d)=>progD(PROG.find(p=>p.id===pidMeta(k,"RESOLUCION")),d);
 const etL=d=>{const e=S.etapa[d]??-1;return e<0?"sin etapa":"E"+e};
 const avProg=(k,f)=>DEPTOS.filter(d=>{const x=progEt(k,d);return x&&x<=f}).length;
 const avReal=(k,f)=>DEPTOS.filter(d=>{const x=(S.etapaF[d.id]||{})[k];return x&&x<=f}).length;
-function marcarEtapa(d,n,txt){const prev={e:S.etapa[d]??null,F:clon(S.etapaF[d]||null),P:clon(S.ePend[d]||null)};S.etapa[d]=n;const F=S.etapaF[d]=S.etapaF[d]||{};
+function marcarFun(d,txt){const prev=S.fun[d]||null;S.fun[d]=hoy();persist();registrar("Etapas",dNom(d)+": funcionalidad aprobada"+(txt||""),{k:"fun",d,prev})}
+function marcarEtapa(d,n,txt){if(n===FK)return marcarFun(d,txt);const prev={e:S.etapa[d]??null,F:clon(S.etapaF[d]||null),P:clon(S.ePend[d]||null)};S.etapa[d]=n;const F=S.etapaF[d]=S.etapaF[d]||{};
   ETAPAS.forEach(k=>{if(k<=n){if(!F[k])F[k]=hoy()}else delete F[k]});persist();registrar("Etapas",dNom(d)+": etapa "+n+" aprobada"+(txt||""),{k:"etapa",d,prev})}
-const etChip=k=>`<span class="etc" style="background:${ECOL["E"+k]};color:${ETXT["E"+k]}">Etapa ${k}</span>`,etBorde=k=>`border-left:6px solid ${["#c4b183","#d9a52c","#93b832","#4f9a52","#2f7d4f"][k]}`;
+const etChip=k=>k===FK?`<span class="etc" style="background:#2b6cb0;color:#fff">🔧 Funcionalidad</span>`:`<span class="etc" style="background:${ECOL["E"+k]};color:${ETXT["E"+k]}">Etapa ${k}</span>`,etBorde=k=>`border-left:6px solid ${["#c4b183","#d9a52c","#93b832","#4f9a52","#2f7d4f","#2b6cb0"][k]}`;
 const pendNR=d=>Object.values(S.ePend[d]||{}).reduce((a,P)=>a+P.items.filter(x=>!x.res).length,0);
 const PNR_TIPOS=["Pendiente por RDI (Requerimiento de Información)","Pendiente de proveedor","Pendiente de otra especialidad","Pendiente de material"];
 
@@ -1801,11 +1839,11 @@ function cargarRecLocal(){try{REC=JSON.parse(localStorage.getItem(RKEY))||{}}cat
 async function guardarRec(id,doc){if(db){await db.collection("recepciones").doc(id).set(doc);REC[id]=doc}
   else{REC[id]=doc;try{localStorage.setItem(RKEY,JSON.stringify(REC))}catch(e){delete REC[id];throw{code:"lleno"}}}}
 const revs=(d,k,q)=>Object.values(REC).filter(r=>r.depto===d&&r.etapa===k&&!!r.cal===!!q).sort((a,b)=>a.rev-b.rev);
-function estadoEt(d,k){const e=S.etapa[d]??-1;if(e>=k)return{t:"Aprobada",c:"good"};if(k>e+1)return{t:"Bloqueada",c:"neu"};
+function estadoEt(d,k){const e=S.etapa[d]??-1;if(k===FK?(S.fun||{})[d]:e>=k)return{t:"Aprobada",c:"good"};if(k!==FK&&k>e+1)return{t:"Bloqueada",c:"neu"};
   const rv=revs(d,k),l=rv[rv.length-1];if(!l)return{t:"Sin revisión",c:"neu"};
   const pc=pendCount(l);return pc?{t:"Rev. "+l.rev+": "+pc+" pendientes",c:"bad"}:{t:"Sin pendientes, falta aprobar",c:"good"}}
 let recD=null,recK=null,draft=null,recAviso="",recQ=false;
-const calOk=(d,k)=>!!((S.cal||{})[d]||{})[k],aprK=(d,k)=>recQ?calOk(d,k):(S.etapa[d]??-1)>=k;
+const calOk=(d,k)=>!!((S.cal||{})[d]||{})[k],aprK=(d,k)=>recQ?calOk(d,k):k===FK?!!(S.fun||{})[d]:(S.etapa[d]??-1)>=k;
 const rid=()=>Math.random().toString(36).slice(2,10);
 function comprimir(file,max=1280,q=.72){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
   c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);c.toBlob(b=>b?ok(b):no(new Error("img")),"image/jpeg",q)};
@@ -1819,7 +1857,8 @@ function drawRec(){
   drawEdif();
   const ce=$("chRecEt");ce.innerHTML="";
   if(!recD){ce.innerHTML='<div class="cap2">Toca un depto en el esquema.</div>';$("recHist").innerHTML="";$("recForm").innerHTML="";return}
-  ETAPAS.forEach(k=>{const es=estadoEt(recD,k),b=document.createElement("button");b.className="chip"+(recK===k?" on":"");b.textContent="E"+k+" · "+es.t;
+  if(recK===FK&&!funVis)recK=Math.min(4,(S.etapa[recD]??-1)+1);
+  (funVis?[...ETAPAS,FK]:ETAPAS).forEach(k=>{const es=estadoEt(recD,k),b=document.createElement("button");b.className="chip"+(recK===k?" on":"")+(k===FK?" fnc":"");b.textContent=(k===FK?"🔧 Funcionalidad":"E"+k)+" · "+es.t;
     b.disabled=es.t==="Bloqueada";b.onclick=()=>{if(draft&&!confirmarSalir())return;recK=k;draft=null;recAviso="";drawRec()};ce.appendChild(b)});
   const aprC=(S.etapa[recD]??-1)>=recK,hayQ=revs(recD,recK,true).length>0,verQ=aprC&&(puede("calidad")||hayQ||rol()==="ADM");if(!verQ)recQ=false;
   const rv=revs(recD,recK,recQ),l=rv[rv.length-1],es=estadoEt(recD,recK),avK=avisoK(recD,recK),AVI=S.avisos[avK];
@@ -1848,7 +1887,7 @@ function drawRec(){
         ${!apr&&!recQ?'<button class="small" id="recActa" style="margin-top:10px">PDF de cierre de la etapa: todas las partidas y su historia</button>':""}</details>`:""}`;
     {const r=$("recHist").querySelector("details.rvs");if(r)r.ontoggle=()=>{RVSAB=r.open}}if(!recQ)drawRecExt(l);
     $("recHist").querySelectorAll("#recModo button").forEach(b=>b.onclick=()=>{if(draft&&!confirmarSalir())return;recQ=b.dataset.q==="1";draft=null;recAviso="";drawRec()});
-    {const g=$("avG");if(g)g.onclick=()=>{S.avisos[avK]={f:hoy(),por:(ME.nombre||ROLN[rol()]||"").trim(),n:$("avN").value.trim()};persist();registrar("Revisiones",dNom(recD)+" etapa "+recK+(recQ?" (calidad)":"")+": avisaron que está listo para revisar",null);recAviso="Aviso enviado. Lo verá quien revisa.";drawRec()};
+    {const g=$("avG");if(g)g.onclick=()=>{S.avisos[avK]={f:hoy(),por:(ME.nombre||ROLN[rol()]||"").trim(),n:$("avN").value.trim()};persist();registrar("Revisiones",dNom(recD)+" "+etW(recK)+(recQ?" (calidad)":"")+": avisaron que está listo para revisar",null);recAviso="Aviso enviado. Lo verá quien revisa.";drawRec()};
      const qq=$("avQ");if(qq)qq.onclick=()=>{delete S.avisos[avK];S.avisos={...S.avisos};persist();drawRec()}}}
   {const PP=recQ?[]:Object.entries(S.ePend[recD]||{});if(PP.length){const h=PP.map(([k,P])=>{const ab=P.items.filter(x=>!x.res).length;return`<details class="card pnr" data-pk="${recD}|${k}" style="margin-top:10px;padding:10px 14px;${etBorde(k)}"${PNRAB.has(recD+"|"+k)?" open":""}><summary style="list-style:none;cursor:pointer"><div style="margin:0;font-weight:700;font-size:15px">Pendientes no restrictivos</div><div class="card-h" style="padding:4px 0 0"><b style="font-size:15px">${etChip(k)}</b><span class="pill ${ab?"bad":"good"}">${ab?ab+(ab===1?" abierto":" abiertos"):"todos resueltos"}</span></div><div class="cap2 pnrT" style="padding-top:2px">Toca para ver las observaciones ▾</div></summary>
       <div class="cap2" style="padding:8px 0 4px">Cerrada el ${fCL(P.f)}${P.tipo||P.nota?" · "+esc([P.tipo,P.nota].filter(Boolean).join(" · ")):""}</div>${P.items.map(x=>`<div class="fila" style="justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="font-size:14px">${esc(tituloIt(x))}: ${esc(x.texto)}${x.res?` <span class="cap2">· resuelto el ${fCL(x.res)}</span>`:""}</span>${!x.res&&puede("revision")?`<button class="small" data-pr="${k}|${x.id}">Resuelto</button>`:""}</div>`).join("")}</details>`}).join("");
@@ -1882,7 +1921,41 @@ const ENOM={OG:"OG, obra gruesa (torre sin liberar)",E0:"En etapa 0",E1:"En etap
 const torreLib=t=>{const L=ADM.lib&&ADM.lib.torres;return!Array.isArray(L)||L.includes(String(t))};
 const estD=d=>{const e=S.etapa[d]??-1;return e>=4?"RF":e<0&&!torreLib(d[0])?"OG":"E"+(e+1)};
 function pendD(d){const k=(S.etapa[d]??-1)+1;if(k>4)return 0;const rv=revs(d,k),l=rv[rv.length-1];return pendCount(l)}
-let rcT="todo",rcE="todas";
+let rcT="todo",rcE="todas",LST={k:0,t:null,d:null};
+// estado de listados: por etapa, cada torre con sus deptos en la etapa, los que tienen listado abierto y las observaciones pendientes
+function lstData(k){const out=[];TORRES.forEach(t=>{const dt=DEPTOS.filter(d=>d.t===t),en=k===FK?dt.filter(d=>revs(d.id,FK).length):dt.filter(d=>estD(d.id)==="E"+k);if(!en.length)return;
+  const ab=en.map(d=>{const rv=revs(d.id,k),l=rv[rv.length-1],apr=k===FK?!!(S.fun||{})[d.id]:(S.etapa[d.id]??-1)>=k;if(!l||apr)return null;const its=l.items.filter(it=>!levAcept(revIdOf(l),it.id));return its.length?{d,l,its}:null}).filter(Boolean).sort((a,b)=>+a.d.id-b.d.id);
+  out.push({t,en:en.length,ab,obs:ab.reduce((a,x)=>a+x.its.length,0)})});return out}
+function drawLst(){const box=$("rcLstB");if(!box)return;const det=$("rcLst");if(!det.dataset.b){det.dataset.b=1;det.ontoggle=()=>{if(det.open)drawLst()}}if(!det.open)return;
+  const K=funVis?[...ETAPAS,FK]:ETAPAS;if(!K.includes(LST.k))LST.k=0;const k=LST.k,D=lstData(k),T={en:0,ab:0,obs:0};D.forEach(x=>{T.en+=x.en;T.ab+=x.ab.length;T.obs+=x.obs});
+  const col2=k===FK?"Deptos revisados":"Deptos en E"+k;
+  box.innerHTML=`<div class="rcseg lstk"><span class="rcl">Etapa</span>${K.map(x=>`<button class="${x===k?"on":""}${x===FK?" w":""}" data-lk="${x}">${x===FK?"🔧 Func.":"E"+x}</button>`).join("")}</div>
+  ${D.length?`<table class="lstt"><colgroup><col style="width:17%"><col style="width:25%"><col style="width:27%"><col style="width:23%"><col style="width:8%"></colgroup><tr><th>Torre</th><th>${col2}</th><th>Con listado abierto</th><th>Obs. pendientes</th><th></th></tr>
+  ${D.map(x=>`<tr class="${LST.t===x.t?"on":""}${x.ab.length?" lk":""}" data-lt="${x.t}"><td>T${x.t}</td><td>${x.en}</td><td>${x.ab.length}</td><td class="${x.obs?"r":""}">${x.obs}</td><td>${x.ab.length?(LST.t===x.t?"▾":"▸"):""}</td></tr>${LST.t===x.t&&x.ab.length?`<tr class="lstd"><td colspan="5">
+    <div class="lstx"><span>${x.ab.length} depto${x.ab.length>1?"s":""} · ${x.obs} observaci${x.obs>1?"ones":"ón"}</span><span><button class="small" data-lx="pdf">⬇ PDF</button> <button class="small" data-lx="xls">⬇ Excel</button></span></div><div class="err" id="lstE" style="text-align:left"></div>
+    ${x.ab.map(a=>`<div class="lstdp"><button class="lstdh" data-ld="${a.d.id}"><b>${a.d.id.slice(1)}</b><i>${a.its.length}</i><span>${LST.d===a.d.id?"▾":"▸"}</span></button>${LST.d===a.d.id?a.its.map(it=>`<div class="lsto">${esc([it.recinto,it.partida].filter(Boolean).join(" · "))}${it.recinto||it.partida?" · ":""}${esc(it.texto)}</div>`).join("")+`<button class="lnk lsta" data-la="${a.d.id}">Abrir en recepción</button>`:""}</div>`).join("")}</td></tr>`:""}`).join("")}
+  ${D.length>1?`<tr class="tot"><td>Total</td><td>${T.en}</td><td>${T.ab}</td><td class="${T.obs?"r":""}">${T.obs}</td><td></td></tr>`:""}</table>`:`<div class="cap2" style="padding:10px 2px">No hay deptos ${k===FK?"con revisión de funcionalidad":"en etapa "+k}.</div>`}`;
+  box.querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>{LST.k=+b.dataset.lk;LST.t=null;LST.d=null;drawLst()});
+  box.querySelectorAll("tr.lk[data-lt]").forEach(r=>r.onclick=()=>{LST.t=LST.t===r.dataset.lt?null:r.dataset.lt;LST.d=null;drawLst()});
+  box.querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{LST.d=LST.d===b.dataset.ld?null:b.dataset.ld;drawLst()});
+  box.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>{if(draft&&!confirmarSalir())return;recD=b.dataset.la;recK=k;recQ=false;draft=null;recAviso="";drawRec();try{$("chRecEt").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}});
+  box.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>lstExport(k,LST.t,b.dataset.lx))}
+async function lstExport(k,t,fmt){const e=$("lstE"),x=lstData(k).find(z=>z.t===t);if(!x)return;const et=k===FK?"Funcionalidad":"Etapa "+k,nm="Listado "+et+" T"+t+" "+hoy();
+  const filas=[];x.ab.forEach(a=>a.its.forEach(it=>filas.push([+t,+a.d.id.slice(1),a.d.tipo||"",it.recinto||"",it.partida||"",it.texto||"",a.l.rev,fCL(a.l.fecha),a.l.por||""])));
+  if(fmt==="xls"){try{if(!window.XLSX)await cargar("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")}catch(z){e.textContent="No se pudo cargar el generador de Excel. Revisa la conexión.";return}
+    const ws=XLSX.utils.aoa_to_sheet([["Listado de observaciones pendientes · "+et+" · Torre "+t+" · Vive La Vara 812"],["Corte al",fCL(hoy())],[],["Torre","Depto","Tipología","Recinto","Partida","Observación","Revisión","Fecha revisión","Revisado por"],...filas]);
+    ws["!cols"]=[6,7,9,16,18,50,9,12,18].map(w=>({wch:w}));ws["!autofilter"]={ref:"A4:I"+(filas.length+4)};const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Listado");
+    return guardar(nm+".xlsx",new Uint8Array(XLSX.write(wb,{type:"array",bookType:"xlsx"})),e,"Listados")}
+  try{if(!window.jspdf)await cargar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(z){e.textContent="No se pudo cargar el generador de PDF.";return}
+  const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),INK=[29,35,38],MU=[95,103,106],RD=[178,58,42];let y=18;
+  const sal=h=>{if(y+h>272){doc.addPage();y=18}};
+  doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(...INK);doc.text("Listado de observaciones pendientes",15,y);y+=7;
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MU);doc.text("Vive La Vara 812 · "+et+" · Torre "+t+" · "+x.ab.length+" deptos · "+x.obs+" observaciones · corte al "+fCL(hoy()),15,y);y+=8;
+  x.ab.forEach(a=>{sal(14);doc.setDrawColor(217,215,208);doc.line(15,y-4,195,y-4);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...INK);doc.text("Depto "+a.d.id.slice(1)+"  ·  "+a.its.length+" pendiente"+(a.its.length>1?"s":""),15,y);
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MU);doc.text("Revisión "+a.l.rev+" del "+fCL(a.l.fecha)+(a.l.por?" · "+a.l.por:""),195,y,{align:"right"});y+=6;
+    a.its.forEach(it=>{doc.setFontSize(10);doc.setTextColor(...INK);const L=doc.splitTextToSize(([it.recinto,it.partida].filter(Boolean).join(" · ")+(it.recinto||it.partida?": ":""))+(it.texto||""),170);sal(L.length*4.6+2);
+      doc.setDrawColor(...MU);doc.setLineWidth(.25);doc.rect(15,y-3,3,3);doc.text(L,21,y);y+=L.length*4.6+1.5});y+=4});
+  pieRec(doc,MU);await guardar(nm+".pdf",doc.output("arraybuffer"),e,"Listados")}
 function drawEdif(){
   $("rcFT").innerHTML=`<span class="rcl">Torre</span>`+[["todo","Todas"],...TORRES.map(t=>[t,t])].map(([id,l])=>`<button class="${rcT===id?"on":""}" data-rt="${id}">${l}</button>`).join("");
   $("rcFT").querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{rcT=b.dataset.rt;drawRec()});
@@ -1893,10 +1966,12 @@ function drawEdif(){
   $("rcFE").innerHTML=EST.map((k,i)=>cnt[i]||rcE===k?`<button class="${rcE===k?"on":""}" data-re="${k}" title="${ENOM[k]}"><i style="background:${ECOL[k]}"></i>${k}<b>${cnt[i]}</b></button>`:"").join("")+
     (nObs||rcE==="obs"?`<button class="${rcE==="obs"?"on":""}" data-re="obs" title="Con observaciones pendientes"><i class="obl">!</i>Obs.<b>${nObs}</b></button>`:"")+
     (nAvi||rcE==="avi"?`<button class="${rcE==="avi"?"on":""}" data-re="avi" title="Listos para revisar">🔔<b>${nAvi}</b></button>`:"")+
-    (nCal||rcE==="cal"?`<button class="${rcE==="cal"?"on":""}" data-re="cal" title="Con revisión de calidad EC">🔍<b>${nCal}</b></button>`:"");
+    (nCal||rcE==="cal"?`<button class="${rcE==="cal"?"on":""}" data-re="cal" title="Con revisión de calidad EC">🔍<b>${nCal}</b></button>`:"")+
+    `<button class="fvis${funVis?" on":""}" id="rcFun" title="Mostrar u ocultar la revisión de funcionalidad">🔧 Funcionalidad${funVis?" ✓":""}</button>`;
+  $("rcFun").onclick=()=>{funVis=!funVis;try{localStorage.setItem("funVis",funVis?"1":"0")}catch(e){}if(!funVis&&LST.k===FK)LST.k=0;drawRec()};
   $("rcFE").querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>{rcE=rcE===b.dataset.re?"todas":b.dataset.re;drawRec()});
   $("rcRes").innerHTML=`<div class="cap2">${N} deptos${rcE!=="todas"?` · se destacan ${nOk} · <button class="lnk" id="rcVerT">ver todos</button>`:" · toca un estado para destacarlo"}</div>`;
-  const vt=$("rcVerT");if(vt)vt.onclick=()=>{rcE="todas";drawRec()};
+  const vt=$("rcVerT");if(vt)vt.onclick=()=>{rcE="todas";drawRec()};drawLst();
   $("rcGrid").innerHTML=ts.map(t=>{const dt=DEPTOS.filter(d=>d.t===t),pisos=[...new Set(dt.map(d=>d.piso))].sort((a,b)=>b-a);
     return`<div class="edif"><div class="card-h" style="padding-bottom:6px"><b>Torre ${t} · ${dt[0].ed}</b><span class="tag">${dt.filter(d=>estD(d.id)==="RF").length} de ${dt.length} en RF</span></div><div class="eg">${pisos.map(p=>`<span class="pl">P${p}</span>`+[1,2,3,4,5,6,7,8].map(n=>{
       const d=dt.find(x=>x.piso===p&&+x.id.slice(1)===p*100+n);if(!d)return'<span class="emp"></span>';const e=estD(d.id),o=pendD(d.id),pn=pendNR(d.id);
@@ -1911,19 +1986,19 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
   if(!draft){const n=l?l.rev+1:1,wrap=document.createElement("div");wrap.style.cssText="display:flex;flex-direction:column;gap:10px";
     if(!(recQ?puede("calidad"):puede("revision"))){box.innerHTML='<div class="note">'+(recQ?"La revisión de calidad la hacen el administrador y el EC (10% de recepción por etapa).":"Crear revisiones: administrador, EC y revisor. Aprobar etapas: administrador y EC.")+(puede("avisar")?" Tu perfil puede ver revisiones, subir fotos de levantamientos y avisar deptos listos para revisar.":" Tu perfil puede ver revisiones.")+'</div>';return}
     if(l&&!pendCount(l)&&!recQ&&!puede("aprobar")){const nt=document.createElement("div");nt.className="note";nt.textContent="Sin observaciones pendientes: la etapa queda lista para que el EC o administración la apruebe.";wrap.appendChild(nt)}
-    else if(l&&!pendCount(l)){const ap=document.createElement("button");ap.className="go";ap.textContent=recQ?"Cerrar etapa "+recK+" para calidad":"Aprobar etapa "+recK;
-      ap.onclick=async()=>{if(recQ){marcarCal(recD,recK);recAviso=dNom(recD)+": etapa "+recK+" cerrada para calidad."}else{marcarEtapa(recD,recK);syncObsAv(recD,recK);{const d0=recD,k0=recK;autoPdf(()=>pdfActa(d0,k0,true))}recAviso=dNom(recD)+": etapa "+recK+" aprobada."}if(S.avisos[avisoK(recD,recK)]){delete S.avisos[avisoK(recD,recK)];S.avisos={...S.avisos};persist()}drawRec()};wrap.appendChild(ap)}
+    else if(l&&!pendCount(l)){const ap=document.createElement("button");ap.className="go";ap.textContent=recQ?"Cerrar etapa "+recK+" para calidad":"Aprobar "+etW(recK);
+      ap.onclick=async()=>{if(recQ){marcarCal(recD,recK);recAviso=dNom(recD)+": etapa "+recK+" cerrada para calidad."}else{marcarEtapa(recD,recK);syncObsAv(recD,recK);{const d0=recD,k0=recK;autoPdf(()=>pdfActa(d0,k0,true))}recAviso=dNom(recD)+": "+etW(recK)+" aprobada."}if(S.avisos[avisoK(recD,recK)]){delete S.avisos[avisoK(recD,recK)];S.avisos={...S.avisos};persist()}drawRec()};wrap.appendChild(ap)}
     else{if(l&&pendCount(l)&&puede("aprobar")&&!recQ){const pc=document.createElement("details");pc.className="acc";const rI=revIdOf(l),its=l.items.filter(it=>!levAcept(rI,it.id));let tipo="";
         pc.innerHTML=`<summary><span class="axn">Cerrar la etapa con pendientes no restrictivos</span><span class="axc">${its.length} pendientes</span></summary><div class="axl" style="gap:8px">
           <div class="cap2">Para cuando lo que falta no impide pasar a la etapa siguiente y no depende de la cuadrilla. Los pendientes quedan anotados en el depto hasta que se resuelvan.</div>
           ${its.map(it=>`<div style="font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)"><b>${esc(tituloIt(it))}</b>: ${esc(it.texto)}</div>`).join("")}
           <div class="cap2">¿Por qué quedan pendientes?</div><div class="chips pnT" style="gap:6px">${PNR_TIPOS.map(k=>`<button class="chip sm" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>
           <textarea class="pnN" rows="2" placeholder="Si no eliges un motivo, escribe aquí por qué quedan pendientes"></textarea>
-          <div class="err pnE" style="text-align:left"></div><button class="go pnOk">Cerrar etapa ${recK} con ${its.length} pendiente${its.length>1?"s":""}</button></div>`;
+          <div class="err pnE" style="text-align:left"></div><button class="go pnOk">Cerrar ${etW(recK)} con ${its.length} pendiente${its.length>1?"s":""}</button></div>`;
         pc.querySelectorAll(".pnT [data-k]").forEach(b=>b.onclick=()=>{tipo=tipo===b.dataset.k?"":b.dataset.k;pc.querySelectorAll(".pnT .chip").forEach(x=>x.classList.toggle("on",x.dataset.k===tipo));pc.querySelector(".pnN").placeholder=tipo?"Nota opcional":"Escribe por qué quedan pendientes"});
         pc.querySelector(".pnOk").onclick=()=>{const nota=pc.querySelector(".pnN").value.trim();if(!tipo&&!nota){pc.querySelector(".pnE").textContent="Elige un motivo o escribe en la nota por qué quedan pendientes";return}
           const d=recD,k=recK;S.ePend[d]=S.ePend[d]||{};S.ePend[d][k]={tipo,nota,f:hoy(),rev:rI,items:its.map(it=>({id:it.id,partida:it.partida,recinto:it.recinto||"",texto:it.texto,res:null}))};
-          marcarEtapa(d,k," con "+its.length+" pendientes no restrictivos ("+[tipo,nota].filter(Boolean).join(": ")+")");syncObsAv(d,k);autoPdf(()=>pdfActa(d,k,true));recAviso=dNom(d)+": etapa "+k+" cerrada con "+its.length+" pendientes no restrictivos.";draft=null;drawRec()};
+          marcarEtapa(d,k," con "+its.length+" pendientes no restrictivos ("+[tipo,nota].filter(Boolean).join(": ")+")");syncObsAv(d,k);autoPdf(()=>pdfActa(d,k,true));recAviso=dNom(d)+": "+etW(k)+" cerrada con "+its.length+" pendientes no restrictivos.";draft=null;drawRec()};
         wrap.__pc=pc}
       const b=document.createElement("button");b.className="go";b.textContent=(recQ?"Iniciar revisión de calidad ":"Iniciar revisión ")+n+(n===1?"":": levantar estos pendientes");if(recQ)b.style.cssText="background:var(--cal);border-color:var(--cal);color:#fff";
       b.onclick=()=>{draft=n===1?{n,modo:"partida",grupos:mkGrupos("partida")}
@@ -1940,9 +2015,10 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
     <label class="ai" style="border:none;padding:2px 0"><input type="checkbox" id="${key}-h"${o.hab?" checked":""}><span>Se puede levantar con foto</span></label>
     <div class="fila"><label class="small fb">${o.url?"Cambiar foto":"Tomar o subir foto"}<input type="file" accept="image/*" id="${key}-f" hidden></label><button class="lnk" id="${key}-x">Quitar</button></div>
     ${o.url?`<img class="thumb" src="${o.url}" alt="Foto de la observación">`:""}</div>`;
-  if(D.n===1){html+=`<div class="card"><div style="font-size:14px">Revisar por</div><div class="seg" style="padding-top:6px"><button id="mPar" class="${D.modo==="partida"?"on okb":""}">Partida</button><button id="mRec" class="${D.modo==="recinto"?"on okb":""}">Recinto</button></div><div class="cap2" style="padding-top:6px">Cada observación guarda su partida y su recinto. Cambiar el orden borra lo marcado en esta revisión.</div></div>`;
+  if(D.n===1){html+=recK===FK?`<div class="cap2">Marca cada recinto. Con observación: toca los puntos que no cumplen y agrega foto o nota.</div>`:`<div class="card"><div style="font-size:14px">Revisar por</div><div class="seg" style="padding-top:6px"><button id="mPar" class="${D.modo==="partida"?"on okb":""}">Partida</button><button id="mRec" class="${D.modo==="recinto"?"on okb":""}">Recinto</button></div><div class="cap2" style="padding-top:6px">Cada observación guarda su partida y su recinto. Cambiar el orden borra lo marcado en esta revisión.</div></div>`;
     D.grupos.forEach((g,gi)=>{html+=`<div class="card"><div class="card-h"><b>${esc(g.nombre)}</b></div><div class="seg" style="padding-top:10px">
-      <button id="g${gi}-ok" class="${g.estado==="ok"?"on okb":""}">Sin observación</button><button id="g${gi}-ob" class="${g.estado==="ob"?"on bad":""}">Con observación</button>${D.modo==="recinto"?`<button id="g${gi}-na" class="${g.estado==="na"?"on okb":""}">No aplica</button>`:""}</div>
+      <button id="g${gi}-ok" class="${g.estado==="ok"?"on okb":""}">Sin observación</button><button id="g${gi}-ob" class="${g.estado==="ob"?"on bad":""}">Con observación</button>${D.modo==="recinto"||recK===FK?`<button id="g${gi}-na" class="${g.estado==="na"?"on okb":""}">No aplica</button>`:""}</div>
+      ${g.estado==="ob"&&recK===FK?`<div class="fchk">${((FUNCHK.find(x=>x.n===g.nombre)||{}).i||[]).map((t,ti)=>`<button class="${g.obs.some(o=>o.texto===t)?"on":""}" data-fg="${gi}" data-ft="${ti}">${esc(t)}</button>`).join("")}</div>`:""}
       ${g.estado==="ob"?`<div style="display:flex;flex-direction:column;gap:8px;padding-top:10px">${g.obs.map((o,oi)=>obsHtml(o,"g"+gi+"o"+oi,D.modo==="partida"?"rec":"par")).join("")}<button class="small" id="g${gi}-add" style="align-self:flex-start">+ Otra observación ${D.modo==="partida"?"en esta partida":"en este recinto"}</button></div>`:""}</div>`});
     D.nuevas=D.nuevas||[];D.nuevas.forEach((o,oi)=>html+=`<div class="card"><div class="card-h"><b>Otra observación</b><span class="cap2">fuera de la lista</span></div>${obsHtml(o,"n"+oi,"ambos")}</div>`);
     html+=`<button class="small" id="addNueva" style="align-self:flex-start">+ Otra observación (fuera de la lista)</button>`}
@@ -1966,7 +2042,9 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
     q(key+"-f").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{o.blob=await comprimir(f);if(o.url)URL.revokeObjectURL(o.url);o.url=URL.createObjectURL(o.blob);drawForm(l)}catch(x){err("No se pudo leer la foto. Prueba con otra imagen.")}};
     q(key+"-x").onclick=onX};
   const cambiaModo=m=>{if(D.modo===m)return;D.porModo=D.porModo||{};D.porModo[D.modo]=D.grupos;D.modo=m;D.grupos=D.porModo[m]||mkGrupos(m);guardarBorrador();drawForm(l)};
-  if(D.n===1){q("mPar").onclick=()=>cambiaModo("partida");q("mRec").onclick=()=>cambiaModo("recinto");
+  if(D.n===1){if(q("mPar")){q("mPar").onclick=()=>cambiaModo("partida");q("mRec").onclick=()=>cambiaModo("recinto")}
+    box.querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{const g=D.grupos[+b.dataset.fg],t=FUNCHK.find(x=>x.n===g.nombre).i[+b.dataset.ft],ix=g.obs.findIndex(o=>o.texto===t);
+      if(ix>=0){g.obs.splice(ix,1);if(!g.obs.length)g.estado=null}else{const v=g.obs.find(o=>!o.texto&&!o.url);if(v)v.texto=t;else g.obs.push({texto:t,partida:g.nombre,recinto:"",blob:null,url:null})}err("");drawForm(l)});
     const nueva=g=>D.modo==="partida"?{texto:"",partida:g.nombre,recinto:"",blob:null,url:null}:{texto:"",partida:"",recinto:g.nombre,blob:null,url:null};
     D.grupos.forEach((g,gi)=>{q("g"+gi+"-ok").onclick=()=>{g.estado="ok";g.obs=[];err("");drawForm(l)};if(q("g"+gi+"-na"))q("g"+gi+"-na").onclick=()=>{g.estado="na";g.obs=[];err("");drawForm(l)};
       q("g"+gi+"-ob").onclick=()=>{g.estado="ob";if(!g.obs.length)g.obs.push(nueva(g));err("");drawForm(l)};
@@ -2055,13 +2133,13 @@ function historiaEt(d,k){const rv=revs(d,k);if(!rv.length)return null;const r1=r
   obs.forEach(o=>{for(const r of rv){if(r.rev<=o.r0&&r.rev!==o.r0)continue;const a=r.items.find(it=>it.id===o.id);if(a&&levAcept(revIdOf(r),a.id)){o.lev={via:"foto",f:LEV[levId(revIdOf(r),a.id)].fr};break}
       const lv=r.rev>o.r0&&(r.levantadas||[]).find(x=>x.texto===o.texto&&x.partida===o.partida&&(x.recinto||"")===(o.recinto||"")&&x.desde===o.desde);if(lv){o.lev={via:lv.via,f:r.fecha,rev:r.rev};break}}});
   const conObs=[...new Set(obs.map(o=>o.partida))],ok=(r1.okPartidas||[]).filter(n=>!conObs.includes(n));
-  return{rv,r1,obs,ok,na:r1.noAplica||[],pend:obs.filter(o=>!o.lev).length,apr:(S.etapa[d]??-1)>=k?(S.etapaF[d]||{})[k]:null}}
-const carpD=d=>"T"+d[0]+"/"+d.slice(1),nomPdf=(d,k,t,f)=>d.slice(1)+" T"+d[0]+" · E"+k+" · "+t+" · "+(f||hoy())+".pdf";
+  return{rv,r1,obs,ok,na:r1.noAplica||[],pend:obs.filter(o=>!o.lev).length,apr:k===FK?((S.fun||{})[d]||null):(S.etapa[d]??-1)>=k?(S.etapaF[d]||{})[k]:null}}
+const carpD=d=>"T"+d[0]+"/"+d.slice(1),nomPdf=(d,k,t,f)=>d.slice(1)+" T"+d[0]+" · "+(k===5?"Funcionalidad":"E"+k)+" · "+t+" · "+(f||hoy())+".pdf";
 const autoPdf=f=>{if(!(window.TEPI&&window.TEPI.guardarDoc))return;setTimeout(()=>{f().catch(x=>console.error("PDF automático",x))},800)};
 async function pdfActa(d,k,auto){const e=auto?null:($("recMsg")||$("errExp")),H=historiaEt(d,k);if(!H){if(e)e.textContent="Esta etapa no tiene revisiones.";return}
   try{if(!window.jspdf)await cargar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(x){if(e)e.textContent="No se pudo cargar el generador de PDF.";return}
   const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),INK=[29,35,38],MU=[95,103,107],AC=[31,95,139],RD=[178,58,42],G=[47,125,79],col=c=>doc.setTextColor(...c);
-  const cab=()=>{doc.setFont("helvetica","bold");doc.setFontSize(15);col(INK);doc.text("Cierre de etapa "+k,15,17);doc.setFont("helvetica","normal");doc.setFontSize(9.5);col(MU);
+  const cab=()=>{doc.setFont("helvetica","bold");doc.setFontSize(15);col(INK);doc.text(k===FK?"Cierre de funcionalidad":"Cierre de etapa "+k,15,17);doc.setFont("helvetica","normal");doc.setFontSize(9.5);col(MU);
     doc.text("Obra 812 Vive La Vara · "+dNom(d)+" · tipología "+depO(d).tipo,15,23);doc.setDrawColor(...AC);doc.setLineWidth(.6);doc.line(15,26,195,26)};
   cab();let y=34;doc.setFont("helvetica","bold");doc.setFontSize(12);col(H.apr?G:H.pend?RD:INK);
   doc.text(H.apr?((S.ePend[d]||{})[k]?"Etapa cerrada con pendientes no restrictivos el ":"Etapa aprobada el ")+fCL(H.apr):H.pend?"Etapa en curso · "+H.pend+" observaciones pendientes":"Sin pendientes · falta aprobar la etapa",15,y);y+=7;
@@ -2088,7 +2166,7 @@ async function pdfActa(d,k,auto){const e=auto?null:($("recMsg")||$("errExp")),H=
 async function pdfRevision(r,auto){const e=auto?null:($("recMsg")||$("errExp"));
   try{if(!window.jspdf)await cargar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(x){if(e)e.textContent="No se pudo cargar el generador de PDF.";return}
   const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),INK=[29,35,38],MU=[95,103,107],AC=[31,95,139],RD=[178,58,42],G=[47,125,79],col=c=>doc.setTextColor(...c);
-  const tit="Recepción etapa "+r.etapa+" · Revisión "+r.rev;
+  const tit=(r.etapa===FK?"Revisión de funcionalidad":"Recepción etapa "+r.etapa)+" · Revisión "+r.rev;
   const cab=()=>{doc.setFont("helvetica","bold");doc.setFontSize(15);col(INK);doc.text("Listado de observaciones",15,17);
     doc.setFont("helvetica","normal");doc.setFontSize(9.5);col(MU);doc.text("Obra 812 Vive La Vara · "+dNom(r.depto)+" · "+tit,15,23);
     doc.setDrawColor(...AC);doc.setLineWidth(.6);doc.line(15,26,195,26)};
@@ -2261,10 +2339,10 @@ function drawNot(){const box=$("admNot");if(!box)return;const C=JSON.parse(JSON.
   box.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>{const g=gente.find(x=>x.r===b.dataset.pe);C.persona[g.r]=[...tP(g.p)];sv("Notificaciones propias para "+g.n)});
   box.querySelectorAll("[data-us]").forEach(b=>b.onclick=()=>{delete C.persona[b.dataset.us];sv("Notificaciones de "+(G[b.dataset.us]||"")+": las de su perfil")})}
 function drawCRP(){const box=$("admCRP");if(!box)return;const L=S.cRP||[];
-  box.innerHTML=`<div class="cap2">Botones que aparecen al registrar un reproceso en una ficha cerrada. Si no hay botones, en terreno se escribe la causa.</div>${L.map((c,i)=>`<div class="hrow"><span>${esc(c)}</span><button class="lnk" data-qr="${i}">Quitar</button></div>`).join("")}
+  box.innerHTML=`<div class="cap2">Botones que aparecen al registrar una corrección por daño (reproceso indirecto) en una ficha cerrada. Si no hay botones, en terreno se escribe la causa.</div>${L.map((c,i)=>`<div class="hrow"><span>${esc(c)}</span><button class="lnk" data-qr="${i}">Quitar</button></div>`).join("")}
     <div class="fila" style="gap:8px;margin-top:8px"><input class="txt" id="crpN" placeholder="Filtración" style="flex:1"><button class="small" id="crpA">Agregar</button></div><div class="err" id="crpE" style="text-align:left"></div>`;
-  box.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{const c=L[+b.dataset.qr];S.cRP=L.filter((x,i)=>i!==+b.dataset.qr);persist();registrar("Materiales","Se quitó la causa de reproceso: "+c,null);drawCRP()});
-  $("crpA").onclick=()=>{const t=$("crpN").value.trim();if(!t){$("crpE").textContent="Escribe la causa";return}if(L.some(x=>x.toLowerCase()===t.toLowerCase())){$("crpE").textContent="Esa causa ya está";return}S.cRP=[...L,t];persist();registrar("Materiales","Nueva causa de reproceso: "+t,null);drawCRP()}}
+  box.querySelectorAll("[data-qr]").forEach(b=>b.onclick=()=>{const c=L[+b.dataset.qr];S.cRP=L.filter((x,i)=>i!==+b.dataset.qr);persist();registrar("Materiales","Se quitó la causa de corrección por daño: "+c,null);drawCRP()});
+  $("crpA").onclick=()=>{const t=$("crpN").value.trim();if(!t){$("crpE").textContent="Escribe la causa";return}if(L.some(x=>x.toLowerCase()===t.toLowerCase())){$("crpE").textContent="Esa causa ya está";return}S.cRP=[...L,t];persist();registrar("Materiales","Nueva causa de corrección por daño: "+t,null);drawCRP()}}
 function drawLib(){const box=$("admLib");if(!box)return;const L=ADM.lib&&Array.isArray(ADM.lib.torres)?ADM.lib.torres:null;
   box.innerHTML=`<div class="cap2">Las torres sin marcar se muestran como <b>OG</b> (obra gruesa) en la grilla de Recepción, en el resumen y en la planilla del Drive, hasta que se liberen para hacer E0.</div><div class="chips" id="libCh" style="margin-top:8px"></div><div class="err" id="libMsg"></div>`;
   chips($("libCh"),TORRES.map(t=>({id:t,label:"T"+t})),it=>!L||L.includes(it.id),async it=>{const cur=L?L.slice():TORRES.slice(),on=cur.includes(it.id),nv=on?cur.filter(x=>x!==it.id):cur.concat([it.id]).sort();
@@ -2870,6 +2948,7 @@ async function drawBit(){const box=$("admBit");if(!box)return;
 async function deshacer(id){const e=BIT.find(x=>x.id===id),m=$("bitMsg");if(!e||!e.undo||e.deshecho)return;const u=e.undo;
   try{
     if(u.k==="av"){const T=avT(u.d[0]);T.av[u.d]=T.av[u.d]||{};T.nc[u.d]=T.nc[u.d]||{};if(u.prev.av)T.av[u.d][u.pid]=u.prev.av;else delete T.av[u.d][u.pid];if(u.prev.nc)T.nc[u.d][u.pid]=u.prev.nc;else delete T.nc[u.d][u.pid];if("hc" in u.prev){T.hc=T.hc||{};T.hc[u.d]=T.hc[u.d]||{};if(u.prev.hc)T.hc[u.d][u.pid]=u.prev.hc;else delete T.hc[u.d][u.pid]}persistAv(u.d[0])}
+    else if(u.k==="fun"){if(u.prev)S.fun[u.d]=u.prev;else delete S.fun[u.d];persist()}
     else if(u.k==="etapa"){{const cur=S.etapa[u.d]??-1,ant=u.prev.e??-1,F=S.etapaF[u.d]||{};for(let k=ant+1;k<=cur;k++)borrarPdf(nomPdf(u.d,k,"Acta de cierre",F[k]||hoy()),u.d)}if(u.prev.e==null)delete S.etapa[u.d];else S.etapa[u.d]=u.prev.e;if(u.prev.F)S.etapaF[u.d]=u.prev.F;else delete S.etapaF[u.d];if("P" in u.prev){if(u.prev.P)S.ePend[u.d]=u.prev.P;else delete S.ePend[u.d]}persist();ETAPAS.forEach(k=>syncObsAv(u.d,k))}
     else if(u.k==="rev"){const r=REC[u.id];if(r){const rv=revs(r.depto,r.etapa,r.cal);if(rv[rv.length-1].rev!==r.rev)throw{msg:"Primero deshaz las revisiones posteriores de ese depto y etapa."};
       if((S.etapa[r.depto]??-1)>=r.etapa)throw{msg:"Esa etapa ya fue aprobada: deshaz primero la aprobación."}}await borrarRec(u.id)}
@@ -3267,20 +3346,21 @@ $("admValF").onchange=e=>{const f=e.target.files[0];if(f)leerVales(f);e.target.v
 $("admBus").oninput=e=>{admBus=e.target.value;drawAdm()};
 ["prog","oc","vales"].forEach(k=>$("del-"+k).onclick=async()=>{try{await eliminarAdm(k);drawAdm()}catch(e){$("admErr").textContent="No se pudo eliminar."}});
 let FX=null,fxMsg="";const FXA=new Set();
-let STK={i:"",q:""};
+let STK={i:"",q:"",m:""};
 function drawStock(){const box=$("admStock");if(!box)return;const L=INS.filter(i=>ocIns(i.id).real||DEPTOS.some(d=>(S.reg[d.id+"|"+i.id]||{}).dis));
   if(!L.length){box.innerHTML='<div class="cap2">Carga primero el reporte de OC (sección 3): sin guías no se sabe cuánto debería haber en patio.</div>';return}
-  const I=STK.i&&ins(STK.i),teo=I?stockTeo(I.id):null,q=+STK.q,H=((ADM.stock||{}).c||[]).slice().sort((a,b)=>a.f<b.f?1:-1).slice(0,8);
+  const I=STK.i&&ins(STK.i),teo=I?stockTeo(I.id):null,mal=I?malosIns(I.id):0,q=(+STK.q||0)+(+STK.m||0),H=((ADM.stock||{}).c||[]).slice().sort((a,b)=>a.f<b.f?1:-1).slice(0,8);
   box.innerHTML=`<div class="f" style="border:none"><div class="l"><div>Insumo</div></div><select id="stI" class="txt" style="max-width:220px"><option value="">Elige…</option>${L.map(i=>`<option value="${i.id}"${i.id===STK.i?" selected":""}>${esc(i.n)}</option>`).join("")}</select></div>
-    ${I?(teo==null?`<div class="cap2">Este insumo no tiene OC asociada en el reporte: no se sabe cuánto llegó.</div>`:`<div class="cap2" style="padding:4px 0 8px">Debería haber en patio: <b>${dec(teo,teo%1?1:0)} ${esc(I.u)}</b> (llegó por guías ${dec(ocIns(I.id).rec,0)} − salió de bodega ${dec(salioBod(I.id),0)})</div>
-    <div class="f" style="border:none"><div class="l"><div>Contado en patio</div></div><input type="number" id="stQ" inputmode="decimal" min="0" class="txt" style="width:120px" value="${esc(STK.q)}"></div>
+    ${I?(teo==null?`<div class="cap2">Este insumo no tiene OC asociada en el reporte: no se sabe cuánto llegó.</div>`:`<div class="cap2" style="padding:4px 0 8px">Debería haber en bodega: <b>${dec(teo,teo%1?1:0)} ${esc(I.u)}</b>${mal?` (${dec(teo-mal,0)} buenos + ${dec(mal,0)} malos)`:""} · llegó por guías ${dec(ocIns(I.id).rec,0)} − distribuido e instalado ${dec(salioBod(I.id),0)}</div>
+    <div class="f" style="border:none"><div class="l"><div>Contado bueno</div></div><input type="number" id="stQ" inputmode="decimal" min="0" class="txt" style="width:120px" value="${esc(STK.q)}"></div>
+    <div class="f" style="border:none"><div class="l"><div>Contado malo</div></div><input type="number" id="stM" inputmode="decimal" min="0" class="txt" style="width:120px" placeholder="0" value="${esc(STK.m)}"></div>
     ${STK.q!==""?`<div class="cap2" style="padding:4px 0;color:${teo-q>0?"var(--bad)":"var(--good)"}">${teo-q>0?"Faltan "+dec(r1(teo-q),0)+" "+esc(I.u)+": pérdida":teo-q<0?"Sobran "+dec(r1(q-teo),0)+" "+esc(I.u)+": revisa si falta registrar una guía o una devolución":"Cuadra exacto"}</div>`:""}
     <div class="err" id="stE"></div><button class="small" id="stG" style="align-self:flex-start">Guardar conteo</button>`):""}
-    ${H.length?`<div class="lbl" style="margin-top:12px">Últimos conteos</div>${H.map(x=>{const J=ins(x.i),d=r1(x.teo-x.q);return`<div class="cap2">${fCL(x.f)} · ${esc(J?J.n:x.i)}: contado ${dec(x.q,0)}, debía haber ${dec(x.teo,0)} → <b style="color:${d>0?"var(--bad)":"inherit"}">${d>0?"faltan "+dec(d,0):d<0?"sobran "+dec(-d,0):"cuadra"}</b> <button class="lnk" data-stx="${esc(x.id)}">quitar</button></div>`}).join("")}`:""}`;
-  $("stI").onchange=e=>{STK.i=e.target.value;STK.q="";drawStock()};const qi=$("stQ");if(qi)qi.onchange=()=>{STK.q=qi.value;drawStock()};
+    ${H.length?`<div class="lbl" style="margin-top:12px">Últimos conteos</div>${H.map(x=>{const J=ins(x.i),d=r1(x.teo-x.q-(x.qm||0));return`<div class="cap2">${fCL(x.f)} · ${esc(J?J.n:x.i)}: contado ${dec(x.q,0)}${x.qm?" + "+dec(x.qm,0)+" malos":""}, debía haber ${dec(x.teo,0)} → <b style="color:${d>0?"var(--bad)":"inherit"}">${d>0?"faltan "+dec(d,0):d<0?"sobran "+dec(-d,0):"cuadra"}</b> <button class="lnk" data-stx="${esc(x.id)}">quitar</button></div>`}).join("")}`:""}`;
+  $("stI").onchange=e=>{STK.i=e.target.value;STK.q="";STK.m="";drawStock()};const qi=$("stQ"),mi=$("stM");if(qi)qi.onchange=()=>{STK.q=qi.value;drawStock()};if(mi)mi.onchange=()=>{STK.m=mi.value;drawStock()};
   const g=$("stG");if(g)g.onclick=async()=>{STK.q=qi.value;if(qi.value===""||+qi.value<0)return $("stE").textContent="Escribe lo que contaste";
-    const c=((ADM.stock||{}).c||[]).concat([{id:Date.now().toString(36),f:hoy(),i:I.id,q:r1(+qi.value),teo,por:quienSoy()}]);
-    try{await guardarAdm("stock",{c});registrar("Materiales","Conteo de patio "+I.n+": contado "+dec(+qi.value,0)+", debía haber "+dec(teo,0),null);STK={i:"",q:""};drawStock();publicarFichas()}catch(x){$("stE").textContent="No se pudo guardar. Revisa la conexión."}};
+    const c=((ADM.stock||{}).c||[]).concat([{id:Date.now().toString(36),f:hoy(),i:I.id,q:r1(+qi.value),qm:r1(+mi.value||0),teo,teoM:mal,por:quienSoy()}]);
+    try{await guardarAdm("stock",{c});registrar("Materiales","Conteo de bodega "+I.n+": contado "+dec(+qi.value,0)+" buenos y "+dec(+mi.value||0,0)+" malos, debía haber "+dec(teo,0),null);STK={i:"",q:"",m:""};drawStock();publicarFichas()}catch(x){$("stE").textContent="No se pudo guardar. Revisa la conexión."}};
   box.querySelectorAll("[data-stx]").forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c="1";b.textContent="toca otra vez para quitar";return}
     try{await guardarAdm("stock",{c:((ADM.stock||{}).c||[]).filter(x=>x.id!==b.dataset.stx)});drawStock();publicarFichas()}catch(x){}})}
 function drawFicAdm(){const box=$("admFic");if(!box)return;const C=admConf();if(!FX)FX={fic:clon(C.fic||{}),rep:clon(C.rep||{})};
