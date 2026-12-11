@@ -466,7 +466,7 @@ body::before{background:var(--top)}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.44) · 10 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.45) · 11 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -1175,19 +1175,28 @@ function usadoIns(i){let ins_=0,uso=0,rp=0,vm=0;DEPTOS.forEach(d=>{const r=S.reg
 function salioBod(i){return usadoIns(i).tot}
 function stockTeo(i){const o=ocIns(i);return o.real?r1(o.rec-usadoIns(i).tot):null}
 const malosIns=i=>usadoIns(i).vm;
+// rendimiento de ejecución por tipología: solo cuenta el sobreconsumo por necesidad de ejecución; lo demás es pérdida y no se proyecta
+const MINTIP=3;
+function rendIns(I){const i=I.id,D=DEPTOS.filter(d=>ficha(d.id,i)>0),R=d=>S.reg[d.id+"|"+i]||{};
+  const dep=D.filter(d=>R(d).con>0).map(d=>{const T=r1(ficha(d.id,i)),c=r1(R(d).con),cau=c>T?(motBase(R(d).mot)||"Sin causa registrada"):c<T?"Ahorro":"",ej=c<=T||cau==="Necesidad de ejecución"?c:T;return{d,T,c,cau,ej,pe:r1(c-ej)}}).sort((a,b)=>+a.d.id-b.d.id);
+  const tips=[...new Set(D.map(d=>d.tipo))].sort(),tip=tips.map(t=>{const x=dep.filter(z=>z.d.tipo===t);return{t,n:x.length,T:r1(x.reduce((a,z)=>a+z.T,0)),ej:r1(x.reduce((a,z)=>a+z.ej,0)),P:r1(D.filter(d=>d.tipo===t&&!(R(d).con>0)).reduce((a,d)=>a+ficha(d.id,i),0))}});
+  const sT=tip.reduce((a,x)=>a+x.T,0),sE=tip.reduce((a,x)=>a+x.ej,0),pond=sT?sE/sT:1;tip.forEach(x=>{x.r=x.T?x.ej/x.T:null;x.usa=x.n>=MINTIP?x.r:pond;x.pr=x.P*x.usa});
+  return{dep,tip,pond,falta:tip.reduce((a,x)=>a+x.pr,0),P:tip.reduce((a,x)=>a+x.P,0)}}
 function ctrlIns(I){const i=I.id,D=DEPTOS.filter(d=>ficha(d.id,I.id)>0);if(!D.length)return null;
   const R=d=>S.reg[d.id+"|"+i]||{},cer=D.filter(d=>R(d).con>0),uso=D.filter(d=>!(R(d).con>0)&&R(d).dis>0),pA=I.part&&PROG.find(p=>p.id===I.part);
   const term=pA?D.filter(d=>hecho(d.id,pA.id)):null,tsf=term?term.filter(d=>!(R(d).con>0)).length:null;
   const U=usadoIns(i),con=U.ins,conE=r1(cer.reduce((a,d)=>a+(R(d).con||0),0)),tCer=cer.reduce((a,d)=>a+ficha(d.id,i),0),acum=U.uso,sal=U.rp,o=ocIns(i),gast=r1(con+U.rp+U.vm);
-  const tPend=r1(D.filter(d=>!(R(d).con>0)).reduce((a,d)=>a+ficha(d.id,i),0)),rend=tCer?conE/tCer:1,proy=gast+tPend*rend,porD=D.length-cer.length?tPend/(D.length-cer.length)*rend:0;
+  const RI=rendIns(I),tPend=r1(D.filter(d=>!(R(d).con>0)).reduce((a,d)=>a+ficha(d.id,i),0)),rend=tPend?RI.falta/tPend:RI.pond,proy=gast+RI.falta,porD=D.length-cer.length?tPend/(D.length-cer.length)*rend:0;
   const st=o.real?r1(o.rec-U.tot):null,stB=st==null?null:r1(st-U.vm),C=((ADM.stock||{}).c||[]).filter(x=>x.i===i).sort((a,b)=>a.f<b.f?1:-1)[0];
   const al=[];if(tsf)al.push(tsf+(tsf>1?" deptos":" depto")+" con la partida "+pA.n+" terminada y sin ficha cerrada");
   if(st!=null&&st<0)al.push("Hay más distribuido e instalado que lo que llegó por guías: falta una guía o el reporte de OC está atrasado");
   if(o.real&&proy>o.cant)al.push("La OC no alcanza: faltan ~"+dec(Math.ceil(proy-o.cant),0)+" "+I.u);
   const cP=C?r1(C.teo-C.q-(C.qm||0)):0;if(cP>0)al.push("Conteo del "+fCL(C.f)+": faltan "+dec(cP,0)+" "+I.u+" en bodega");if(U.vm)al.push("Malos en bodega (no usables): "+dec(U.vm,0)+" "+I.u);
-  if(rend>1.05&&cer.length)al.push("La ejecución consume "+Math.round((rend-1)*100)+"% sobre el Teórico");
-  return[I.n,I.u,D.length,cer.length,uso.length,term?term.length:"",tsf??"",con,acum,sal,o.real?o.rec:"",U.vm,porD&&stB!=null?Math.round(stB/porD*10)/10:"",o.real?o.cant:"",gast,r1(tPend),Math.round(rend*1000)/1000,r1(proy),C?C.f:"",C?C.q:"",C?(C.qm||0):"",C?C.teo:"",al.join(" · ")]}
+  if(RI.pond>1.05&&cer.length)al.push("La ejecución consume "+Math.round((RI.pond-1)*100)+"% sobre el Teórico");
+  return[I.n,I.u,D.length,cer.length,uso.length,term?term.length:"",tsf??"",con,acum,sal,o.real?o.rec:"",U.vm,porD&&stB!=null?Math.round(stB/porD*10)/10:"",o.real?o.cant:"",o.real?r1(o.disp):"",gast,r1(tPend),Math.round(rend*1e6)/1e6,r1(proy),C?C.f:"",C?C.q:"",C?(C.qm||0):"",C?C.teo:"",al.join(" · ")]}
 function vistaFichas(){const n=v=>v?v:"";return{f:filasFichas().map(({d,i,m,T})=>[+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con!=null?m.con:"",n(m.rep),n(m.rp),T||"",m.r.f||"",motCausa(m.r.mot,m.con!=null&&T&&m.con+m.rep>T),motDet(m.r.mot),(m.r.vmc||[]).map(x=>x.c+" ("+dec(x.q,x.q%1?1:0)+")").join(", ")]),
+  r:INS.map(I=>{const D=DEPTOS.filter(d=>{const x=S.reg[d.id+"|"+I.id];return x&&(x.dis||x.con)});if(!D.length)return null;const RI=rendIns(I),U=usadoIns(I.id),o=ocIns(I.id);
+    return{n:I.n,u:I.u,g:r1(U.ins+U.rp+U.vm),oc:o.real?o.cant:"",min:MINTIP,tip:RI.tip.map(x=>[x.t,x.n,x.T,x.ej,x.P]),dep:RI.dep.map(z=>[+z.d.t,+z.d.id.slice(1),z.d.tipo,z.T,z.c,z.cau,z.pe])}}).filter(Boolean),
   c:INS.map(ctrlIns).filter(Boolean).map((x,k)=>[x,k]).sort((a,b)=>((b[0][3]+b[0][4]>0||b[0][13]!=="")-(a[0][3]+a[0][4]>0||a[0][13]!==""))||a[1]-b[1]).map(x=>x[0]),k:((ADM.stock||{}).c||[]).map(x=>{const I=ins(x.i);return[x.f,I?I.n:x.i,I?I.u:"",x.teo,x.q,x.qm||0,x.por||""]}),v:2,
   m:S.mov.map(x=>{const I=ins(x.ins);return[x.f||"",I?I.n:x.ins,I?I.u:"",x.q,nomDep(x.de),nomDep(x.a)]})}}
 let fichT=null;function publicarFichas(){if(!db||!window.TEPI)return;clearTimeout(fichT);fichT=setTimeout(()=>{try{const V=vistaFichas(),j=JSON.stringify(V);let h=0;for(let i=0;i<j.length;i++)h=(h*31+j.charCodeAt(i))|0;
