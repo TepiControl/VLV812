@@ -132,6 +132,7 @@ details.fic[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}
 .f .l div:first-child{font-size:15px}
 .f .l div:last-child{font-size:12px;color:var(--muted)}
 .num{font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums}
+.fro3{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}.fro3>div{padding:12px 4px;text-align:center}.fro3>div+div{border-left:1px solid var(--line)}.fro3 small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.fro3 .num{font-size:19px}
 input[type=number],select{font:inherit;font-family:var(--mono);font-size:17px;width:96px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
 select{width:auto;text-align:left;font-family:var(--body);font-size:15px}
 .tras{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
@@ -466,7 +467,7 @@ body::before{background:var(--top)}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.45) · 11 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.46) · 13 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -626,7 +627,7 @@ body::before{background:var(--top)}
     <div class="tw cards"><table class="t1" id="tAbas"></table></div>
     <div class="cap2">Avance de la partida: Teórico de los deptos donde la partida asociada está terminada en Avance, dividido por el Teórico de todos los deptos (yeso: Yesos; plancha: Tabiques 2da cara; cerámica y adhesivo: Cerámica piso). IDA (Índice de Desviación de Abastecimiento) = % recepción OC − % avance de la partida: positivo es sobrestock, negativo es sobreconsumo.</div>
     <h2>2. Consumo vs Teórico</h2>
-    <div class="chart"><div id="chBar"></div><div class="cap">(Teórico − Consumido) / Teórico, con merma incluida. Verde ahorro, rojo sobreconsumo.</div></div>
+    <div class="chart"><div id="chBar"></div><div class="cap">(Teórico − Consumo de ejecución) / Teórico. El consumo extra va aparte. Verde ahorro, rojo sobreconsumo.</div></div>
     <div class="tw cards"><table class="t1" id="tCausa"></table></div>
     <div class="cap2">Requerimiento: sobreconsumo por necesidad de ejecución. Merma: rotura, material defectuoso u otro.</div>
     <h2>3. Tendencia de consumo por insumo</h2>
@@ -873,9 +874,10 @@ const DEPTOS=[{id:"1103",t:"1",ed:"B1",piso:1,tipo:"D"},{id:"1104",t:"1",ed:"B1"
 const INS=[{"id":"prf15","c":"Plancha RF 15","g":"Planchas","n":"Plancha RF 15 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0208"}],"part":"2TABIQUES2DACARA","a4":"MBLA0208"},{"id":"prf125","c":"Plancha RF 12,5","g":"Planchas","n":"Plancha RF 12,5 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0207"}],"part":"2TABIQUES2DACARA","a4":"MBLA0207"},{"id":"pst15","c":"Plancha ST 15","g":"Planchas","n":"Plancha ST 15 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0204"}],"part":"2TABIQUES2DACARA","a4":"MBLA0204"},{"id":"pst10","c":"Plancha ST 10","g":"Planchas","n":"Plancha ST 10 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0202"}],"part":"2TABIQUES2DACARA","a4":"MBLA0202"},{"id":"prh15","c":"Plancha RH 15","g":"Planchas","n":"Plancha RH 15 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0206"}],"part":"2TABIQUES2DACARA","a4":"MBLA0206"},{"id":"pvg","c":"Volcoglass 15,9","g":"Planchas","n":"Plancha Volcoglass 15,9 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0101"}],"part":"0TABIQUESDELOGIAYTERRAZA"},{"id":"mc150","c":"Montante C 150","g":"Perfiles","n":"Montante C 150x40x12x0,85 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0304"}],"part":"2PRIMERACARA"},{"id":"mc90","c":"Montante C 90","g":"Perfiles","n":"Montante C 90x38x12x0,85 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0305"}],"part":"2PRIMERACARA","a4":"MARA0305"},{"id":"meco","c":"Montante M.ECO","g":"Perfiles","n":"Montante M.ECO 38x38x6x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0302"}],"part":"2PRIMERACARA","a4":"MARA0302"},{"id":"mnor","c":"Montante M.NOR","g":"Perfiles","n":"Montante M.NOR 60x38x6x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0303","f":"normal|0[.,]5"}],"part":"2PRIMERACARA","a4":"MARA0303"},{"id":"cu153","c":"Canal U 153","g":"Perfiles","n":"Canal U 153x30x1,00 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0205"}],"part":"2PRIMERACARA"},{"id":"cu92","c":"Canal U 92","g":"Perfiles","n":"Canal U 92x30x0,85 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0204"}],"part":"2PRIMERACARA","a4":"MARA0204"},{"id":"ceco","c":"Canal U.ECO","g":"Perfiles","n":"Canal U.ECO 39x20x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0202"}],"part":"2PRIMERACARA","a4":"MARA0202"},{"id":"cnor","c":"Canal U.NOR","g":"Perfiles","n":"Canal U.NOR 61x20x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0203"}],"part":"2PRIMERACARA","a4":"MARA0203"},{"id":"esq","c":"Esquinero","g":"Perfiles","n":"Esquinero 30x30x0,40 (tira 3,0 m)","u":"tiras","fac":3,"uc":"ML","cod":[{"c":"MARA0102","f":"esquinero"}],"part":"2PRIMERACARA","a4":"MARA0102"},{"id":"r212","c":"Lana R212","g":"Aislación","n":"Aislanglass R212 e=90 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R212"}],"part":"2TABIQUES2DACARA"},{"id":"r94","c":"Lana R94","g":"Aislación","n":"Aislanglass R94 e=40 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R94"},{"c":"MABA0601"}],"part":"2TABIQUES2DACARA","a4":"MABA0601"},{"id":"r141","c":"Lana R141","g":"Aislación","n":"Aislanglass R141 e=60 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R141"}],"part":"2TABIQUES2DACARA","a4":"MABA0603"},{"id":"r376","c":"Lana R376","g":"Aislación","n":"Aislanglass R376 e=160 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R376"}],"part":"2TABIQUES2DACARA"},{"id":"p01","c":"Puerta P01","g":"Puertas","n":"P01 Acceso depto","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASDEACCESO","a4":"MAWB06xx?"},{"id":"p0203","c":"Puertas P02/P03","g":"Puertas","n":"P02/P03 Dormitorio y baño","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p04","c":"Puerta P04","g":"Puertas","n":"P04 Logia","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p09","c":"Puerta P09","g":"Puertas","n":"P09 Baño movilidad reducida","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p11","c":"Puerta P11","g":"Puertas","n":"P11 Dormitorio PMR","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p10","c":"Puerta P10","g":"Puertas","n":"P10 Logia DV","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"puy","c":"Puente adh. yeso","g":"Yeso","n":"Puente adherente antes del yeso (tineta 20 kg)","u":"tinetas","fac":1,"uc":"KG (en el portal es tineta)","cod":[{"c":"MAIA1404"}],"part":"1PUENTEADHERENTE","a4":"MAIA1404"},{"id":"yeso","c":"Yeso","g":"Yeso","n":"Yeso (saco 25 kg)","u":"sacos","fac":1,"uc":"SC","cod":[{"c":"MBMA0102"},{"c":"MBMA0101"}],"part":"1YESOS","a4":"MBMA0101"},{"id":"pun","c":"Primer nivelación","g":"Nivelación","n":"Puente adherente, primer de nivelación (tineta 20 kg)","u":"tinetas","fac":1,"uc":"SC","cod":[{"c":"MAIE0525","f":"primer"}],"part":"1NIVELACIONPISO","a4":"MAIE0525"},{"id":"niv","c":"Nivelación","g":"Nivelación","n":"Nivelación de piso (saco 25 kg)","u":"sacos","fac":1,"uc":"SC","cod":[{"c":"MAIE0525","f":"autonivel","v":1}],"part":"1NIVELACIONPISO","a4":"MAIE0525"}];
 const FICHA={"E":{"prf15":3,"prf125":0,"pst15":30,"pst10":4,"prh15":4,"pvg":2,"mc150":0,"mc90":4,"meco":81,"mnor":5,"cu153":0,"cu92":1,"ceco":14,"cnor":2,"esq":12,"r212":3.5,"r94":40.0,"r141":1.6,"r376":0,"memb":3.5,"malla":3.5,"pasta":3.5,"cover":3.5,"textu":3.5,"p01":1,"p0203":4,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.1,"yeso":44.5,"pun":0.5,"niv":31.7},"C":{"prf15":8,"prf125":1,"pst15":16,"pst10":4,"prh15":4,"pvg":2,"mc150":2,"mc90":5,"meco":65,"mnor":12,"cu153":1,"cu92":1,"ceco":8,"cnor":2,"esq":14,"r212":4.1,"r94":21.6,"r141":4.9,"r376":0.4,"memb":4.1,"malla":4.1,"pasta":4.1,"cover":4.1,"textu":4.1,"p01":1,"p0203":3,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.1,"yeso":42.9,"pun":0.4,"niv":27.5},"V":{"prf15":7,"prf125":1,"pst15":18,"pst10":5,"prh15":5,"pvg":2,"mc150":2,"mc90":4,"meco":68,"mnor":9,"cu153":1,"cu92":1,"ceco":9,"cnor":2,"esq":12,"r212":3.7,"r94":24.2,"r141":4.7,"r376":0.4,"memb":3.7,"malla":3.7,"pasta":3.7,"cover":3.7,"textu":3.7,"p01":1,"p0203":3,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.2,"yeso":46.1,"pun":0.4,"niv":30.5},"DV":{"prf15":17,"prf125":0,"pst15":19,"pst10":4,"prh15":3,"pvg":0,"mc150":0,"mc90":0,"meco":62,"mnor":18,"cu153":0,"cu92":0,"ceco":11,"cnor":4,"esq":11,"r212":0,"r94":26.4,"r141":12.1,"r376":0,"memb":0,"malla":0,"pasta":0,"cover":0,"textu":0,"p01":1,"p0203":0,"p04":0,"p09":1,"p11":2,"p10":1,"puy":1.3,"yeso":50.2,"pun":0.5,"niv":36.6},"D":{"prf15":6,"prf125":1,"pst15":24,"pst10":5,"prh15":5,"pvg":2,"mc150":2,"mc90":4,"meco":87,"mnor":8,"cu153":1,"cu92":1,"ceco":12,"cnor":2,"esq":18,"r212":3.6,"r94":31.7,"r141":4.4,"r376":0.4,"memb":3.6,"malla":3.6,"pasta":3.6,"cover":3.6,"textu":3.6,"p01":1,"p0203":4,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.2,"yeso":46.0,"pun":0.4,"niv":30.4}};
 const REPARTIR={"E":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"C":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"V":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"DV":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"D":{"puy":1.5,"yeso":40,"pun":1,"niv":38}};
-const MOTIVOS=["Necesidad de ejecución","Rotura","Material defectuoso","Mal uso","Robo","Otro"];
+const MOTIVOS=["Necesidad de ejecución","Material dañado","Tarea mal ejecutada","Daño de lo ya instalado"];
 const motBase=m=>m&&/^Otro/.test(m)?"Otro":(m||"");
 const motCausa=(m,sobre)=>m?motBase(m):sobre?"Sin causa registrada":"",motDet=m=>m&&/^Otro: /.test(m)?m.replace(/^Otro: /,""):"";
+const grpMot=m=>{const b=motBase(m);return b==="Necesidad de ejecución"?"ej":b==="Tarea mal ejecutada"?"rep":b==="Daño de lo ya instalado"?"rp":"pe"},conEj=(T,c,m)=>!(c>T)||!m||grpMot(m)==="ej"?c:T;
 const motErr=m=>!m?"Elige un motivo antes de guardar":(motBase(m)==="Otro"&&!/^Otro: \S/.test(m))?"Escribe cuál es la otra razón":"";
 function motivoUI(el,get,set){
   chips(el,MOTIVOS.map(m=>({id:m,label:m})),it=>motBase(get())===it.id,it=>{set(it.id==="Otro"?(motBase(get())==="Otro"?get():"Otro"):it.id);motivoUI(el,get,set);if(it.id==="Otro"){const x=el.nextElementSibling;if(x)x.focus()}});
@@ -1054,9 +1056,9 @@ function drawLote(){const box=$("v-lote"),D=[...selD].sort(),L=[...selI];box.inn
         <div class="todos">Mismo número a todos <input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" class="pt" placeholder="${st<1?"1,25":"40"}"><button class="lnk pa">Aplicar</button></div></div>
       <div class="f st"><div class="l"><div>¿Ya terminaron de usarlo?</div><div>Si dices sí, el consumido es lo entregado menos el sobrante</div></div><div class="seg sn"><button data-f="1" class="${x.fin?"on okb":""}">Sí</button><button data-f="0" class="${x.fin?"":"on okb"}">Todavía no</button></div></div>
       ${pz&&x.fin?`<div class="f"><div class="l"><div>Sobrante del piso</div><div>Lo que se devolvió o traspasó al terminar</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" class="tt" data-k="tsob" value="${x.tsob}" placeholder="0"></div>`:""}
-      <div class="tw"><table class="mz lt"><thead><tr><th style="text-align:left">Depto</th><th>Teó&shy;rico</th><th>Entre&shy;gado</th>${x.fin?"<th>Sobra</th><th>Con&shy;sumo</th>":""}</tr></thead><tbody>${fil.map(f=>{const dv=desv(f.T,f.cn);
+      <div class="tw"><table class="mz lt"><thead><tr><th style="text-align:left">Depto</th><th>Teó&shy;rico</th><th>Entre&shy;gado</th>${x.fin?"<th>Sobra</th><th>Con&shy;sumo</th>":""}</tr></thead><tbody>${fil.map(f=>{const dv=desv(f.T,conEj(f.T,f.cn,x.mot));
         return`<tr><td style="text-align:left">${lblD(depO(f.d))} ${depO(f.d).tipo}${f.r.dis?`<div class="cap2">ya tenía ${dec(f.r.dis,f.r.dis%1?1:0)}</div>`:""}</td><td>${dec(f.T,f.T%1?1:0)}</td><td>${pz?dec(f.e,f.e%1?1:0):inp("ent",f.d,x.ent[f.d])}</td>${x.fin?`<td>${pz?dec(f.sb,f.sb%1?1:0):inp("sob",f.d,x.sob[f.d])}</td><td><b style="color:${f.cn>f.T?"var(--bad)":"var(--ink)"}" title="${dv.txt}">${dec(f.cn,f.cn%1?1:0)}</b></td>`:""}</tr>`}).join("")}
-        <tr><td style="text-align:left"><b>Total ${ap.length}</b></td><td><b>${dec(sum("T"),1)}</b></td><td><b>${dec(sum("e"),sum("e")%1?1:0)}</b></td>${x.fin?`<td><b>${dec(sum("sb"),0)}</b></td><td><b>${dec(sum("cn"),sum("cn")%1?1:0)}</b></td>`:""}</tr></tbody></table></div>${x.fin&&sum("cn")?`<div class="f"><div class="l"><div>Desviación del grupo</div><div>(Teórico − Consumido) / Teórico de los ${ap.length} deptos. En rojo, los deptos que pasan su Teórico</div></div><span class="pill ${desv(sum("T"),sum("cn")).cls}">${desv(sum("T"),sum("cn")).txt}</span></div>`:""}
+        <tr><td style="text-align:left"><b>Total ${ap.length}</b></td><td><b>${dec(sum("T"),1)}</b></td><td><b>${dec(sum("e"),sum("e")%1?1:0)}</b></td>${x.fin?`<td><b>${dec(sum("sb"),0)}</b></td><td><b>${dec(sum("cn"),sum("cn")%1?1:0)}</b></td>`:""}</tr></tbody></table></div>${x.fin&&sum("cn")?`<div class="f"><div class="l"><div>Desviación del grupo</div><div>(Teórico − Consumo de ejecución) / Teórico de los ${ap.length} deptos. En rojo, los deptos que pasan su Teórico</div></div><span class="pill ${desv(sum("T"),fil.reduce((a,f)=>a+conEj(f.T,f.cn,x.mot),0)).cls}">${desv(sum("T"),fil.reduce((a,f)=>a+conEj(f.T,f.cn,x.mot),0)).txt}</span></div>`:""}
       ${pz?`<div class="cap2" style="padding-top:8px">Cada ficha queda marcada como <b>estimada</b>. Ojo: al repartir según el Teórico, todos estos deptos quedan con la misma desviación (la del piso). Sirven para el total y la tendencia del piso, pero no muestran diferencias entre tipologías; para eso valen los deptos medidos uno a uno.</div>`:""}
       ${x.fin&&faltaAv.length&&puede("avance")?`<label class="ai" style="border:none"><input type="checkbox" class="mav"${x.av?" checked":""}><span>Marcar también "${esc(pN)}" terminado en Avance (${faltaAv.length} deptos sin marcar)</span></label>`:""}
       ${exc.length?`<div class="motivo"><div class="lbl">${exc.length} deptos quedan sobre el Teórico: elige el motivo</div><div class="chips lm"></div></div>`:""}
@@ -1127,7 +1129,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
   {const r0=S.reg[RP.d+"|"+RP.i];if(RP.desdeAb&&r0&&r0.dis>0&&!(r0.con>0))return drawCierreRap(box,msg,cab,de)}
   // paso 4: cantidad y si se terminó
   const I=ins(RP.i),r=S.reg[RP.d+"|"+RP.i]||{dis:0,con:0},T=ficha(RP.d,RP.i),Sg=esRep(RP.i)?repT(de.tipo,RP.i):0,st=PASO(I.u),q=+RP.q||0,tot=r1((r.con>0?0:r.dis)+q),cerr=r.con>0;
-  const pN=I.part&&(PROG.find(p=>p.id===I.part)||{}).n,faltaAv=pN&&!hecho(RP.d,I.part)&&puede("avance"),sobre=RP.fin==="si"&&tot>T,dv=desv(T,tot);
+  const pN=I.part&&(PROG.find(p=>p.id===I.part)||{}).n,faltaAv=pN&&!hecho(RP.d,I.part)&&puede("avance"),sobre=RP.fin==="si"&&tot>T,dv=desv(T,conEj(T,tot,RP.mot));
   box.innerHTML=`${msg}${cab}<div class="card"><div class="card-h"><b style="font-size:18px">${esc(I.n)}</b><button class="lnk" id="rpCi">Cambiar insumo</button></div>
     ${cerr||r.dis>0?`<div class="cap2" style="padding:4px 0 10px">${cerr?`Cerrada con <b>${nf(r.con)} ${esc(I.u)}</b>`:`<span class="rpav">Ya hay <b>${nf(r.dis)} ${esc(I.u)}</b> · lo que escribas se suma</span>`} <button class="lnk" id="rpCo">✏ Corregir</button></div>`:""}
     ${cerr?"":`<div class="lbl">¿Cuánto fue a este depto hoy?</div>
@@ -1145,7 +1147,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
   box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{RP.q=String(Math.max(0,r1((+RP.q||0)+(+b.dataset.s)*st)));drawRap(1)});
   box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{RP.q=String(redPaso(+b.dataset.v,st));drawRap(1)});
   box.querySelectorAll("#rpFin button").forEach(b=>b.onclick=()=>{RP.fin=b.dataset.f;drawRap(1)});
-  if($("rpMot"))motivoUI($("rpMot"),()=>RP.mot,v=>{RP.mot=v});if($("rpAv"))$("rpAv").onchange=e=>RP.av=e.target.checked;
+  if($("rpMot"))motivoUI($("rpMot"),()=>RP.mot,v=>{RP.mot=v;drawRap(1)});if($("rpAv"))$("rpAv").onchange=e=>RP.av=e.target.checked;
   $("rpG").onclick=()=>{RP.q=qi.value;const q=+RP.q||0,er=t=>$("rpErr").textContent=t;
     if(q<0)return er("La cantidad no puede ser negativa");if(!RP.fin)return er("Responde si se terminó el insumo en el depto");
     if(!q&&RP.fin==="no")return er("Escribe cuánto fue al depto");if(!q&&!r.dis)return er("Escribe cuánto fue al depto");
@@ -1194,7 +1196,7 @@ function ctrlIns(I){const i=I.id,D=DEPTOS.filter(d=>ficha(d.id,I.id)>0);if(!D.le
   const cP=C?r1(C.teo-C.q-(C.qm||0)):0;if(cP>0)al.push("Conteo del "+fCL(C.f)+": faltan "+dec(cP,0)+" "+I.u+" en bodega");if(U.vm)al.push("Malos en bodega (no usables): "+dec(U.vm,0)+" "+I.u);
   if(RI.pond>1.05&&cer.length)al.push("La ejecución consume "+Math.round((RI.pond-1)*100)+"% sobre el Teórico");
   return[I.n,I.u,D.length,cer.length,uso.length,term?term.length:"",tsf??"",con,acum,sal,o.real?o.rec:"",U.vm,porD&&stB!=null?Math.round(stB/porD*10)/10:"",o.real?o.cant:"",o.real?r1(o.disp):"",gast,r1(tPend),Math.round(rend*1e6)/1e6,r1(proy),C?C.f:"",C?C.q:"",C?(C.qm||0):"",C?C.teo:"",al.join(" · ")]}
-function vistaFichas(){const n=v=>v?v:"";return{f:filasFichas().map(({d,i,m,T})=>[+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con!=null?m.con:"",n(m.rep),n(m.rp),T||"",m.r.f||"",motCausa(m.r.mot,m.con!=null&&T&&m.con+m.rep>T),motDet(m.r.mot),(m.r.vmc||[]).map(x=>x.c+" ("+dec(x.q,x.q%1?1:0)+")").join(", ")]),
+function vistaFichas(){const n=v=>v?v:"";return{f:filasFichas().map(({d,i,m,T})=>[+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con!=null?m.con:"",n(m.rep),n(m.rp),T||"",m.r.f||"",motCausa(m.r.mot,m.con!=null&&T&&m.con>T),motDet(m.r.mot),(m.r.vmc||[]).map(x=>x.c+" ("+dec(x.q,x.q%1?1:0)+")").join(", ")]),
   r:INS.map(I=>{const D=DEPTOS.filter(d=>{const x=S.reg[d.id+"|"+I.id];return x&&(x.dis||x.con)});if(!D.length)return null;const RI=rendIns(I),U=usadoIns(I.id),o=ocIns(I.id);
     return{n:I.n,u:I.u,g:r1(U.ins+U.rp+U.vm),oc:o.real?o.cant:"",min:MINTIP,tip:RI.tip.map(x=>[x.t,x.n,x.T,x.ej,x.P]),dep:RI.dep.map(z=>[+z.d.t,+z.d.id.slice(1),z.d.tipo,z.T,z.c,z.cau,z.pe])}}).filter(Boolean),
   c:INS.map(ctrlIns).filter(Boolean).map((x,k)=>[x,k]).sort((a,b)=>((b[0][3]+b[0][4]>0||b[0][13]!=="")-(a[0][3]+a[0][4]>0||a[0][13]!==""))||a[1]-b[1]).map(x=>x[0]),k:((ADM.stock||{}).c||[]).map(x=>{const I=ins(x.i);return[x.f,I?I.n:x.i,I?I.u:"",x.teo,x.q,x.qm||0,x.por||""]}),v:2,
@@ -1202,17 +1204,22 @@ function vistaFichas(){const n=v=>v?v:"";return{f:filasFichas().map(({d,i,m,T})=
 let fichT=null;function publicarFichas(){if(!db||!window.TEPI)return;clearTimeout(fichT);fichT=setTimeout(()=>{try{const V=vistaFichas(),j=JSON.stringify(V);let h=0;for(let i=0;i<j.length;i++)h=(h*31+j.charCodeAt(i))|0;
   if(String(h)===publicarFichas.h)return;publicarFichas.h=String(h);
   db.collection("vista").doc("fichas").set({h:String(h),act:new Date().toISOString(),...V}).catch(()=>{publicarFichas.h=null})}catch(e){}},6000)}
-function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","Estado","Distribuido de bodega","Adicional de bodega (ocupó más)","Recibido de otros deptos","Recibido desde","Traspasado a otros deptos","Traspasado hacia","Devuelto a bodega","Devuelto a bodega malo","Consumo final","Reproceso","Corrección por daño (reproceso indirecto)","Teórico","Desviación %","Queda en el depto o sin registrar","Fecha cierre","Sobreconsumo (unidades)","Causa del sobreconsumo","Detalle (otra razón)"];
-  const A=[["Fichas de materiales por depto: movimiento y consumo · Obra 812 Vive La Vara"],["Corte al",fechaHoy()],
-    ["Queda en el depto o sin registrar = Distribuido + Adicional + Recibido − Traspasado − Devuelto − Devuelto malo − Consumo final. En una ficha cerrada debe dar 0: si no da 0, falta registrar a dónde fue (o de dónde vino) esa diferencia."],
-    ["Desviación % = (Teórico − (Consumo final + Reproceso)) / Teórico. Positivo es ahorro, negativo es sobreconsumo. La corrección por daño (reproceso indirecto) va aparte: el daño vino de otra área."],[],H];
+function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","Estado","Distribuido de bodega","Adicional de bodega (ocupó más)","Recibido de otros deptos","Recibido desde","Traspasado a otros deptos","Traspasado hacia","Devuelto a bodega","Devuelto a bodega malo","Teórico","Consumo final","Consumo de ejecución","Desviación %","Pérdida en ejecución (material dañado)","Reproceso (tarea mal ejecutada)","Corrección por daño (daño de lo ya instalado)","Total consumo extra","Cuadre (queda en el depto o sin registrar)","Fecha cierre","Causa del sobreconsumo","Detalle (otra razón)"];
+  const A=[["Fichas de materiales por depto · Obra 812 Vive La Vara"],["Corte al",fechaHoy()],
+    ["Desviación % = (Teórico − Consumo de ejecución) / Teórico. Consumo de ejecución = Consumo final; lo que pasa del Teórico solo cuenta si la causa es Necesidad de ejecución. El consumo extra no suma a la desviación. Cuadre = entró − salió − consumo final."],[],H];
   const L=filasFichas();
-  const n=v=>v?v:null;L.forEach(({d,i,m,T},k)=>{const R=A.length+1,r=m.r;
-    A.push([+d.t,+d.id.slice(1),d.tipo,i.n,i.u,m.con!=null?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),m.con,n(m.rep),n(m.rp),T||null,
-      {t:"n",f:`IF(AND(R${R}>0,O${R}<>""),(R${R}-(O${R}+P${R}))/R${R},"")`,v:T&&m.con!=null?(T-(m.con+m.rep))/T:"",z:"0.0%"},
-      {t:"n",f:`G${R}+H${R}+I${R}-K${R}-M${R}-N${R}-O${R}`,v:r1(m.ini+m.adic+m.rec-m.env-m.vb-m.vm-(m.con||0))},r.f?fCL(r.f):"",{t:"n",z:"0.##",f:`IF(AND(R${R}>0,O${R}<>""),MAX(0,O${R}+N(P${R})-R${R}),"")`,v:T&&m.con!=null?Math.max(0,r1(m.con+m.rep-T)):""},motCausa(r.mot,m.con!=null&&T&&m.con+m.rep>T),motDet(r.mot)])});
-  const ws=XLSX.utils.aoa_to_sheet(A);for(let R=7;R<=A.length;R++)["S","V"].forEach(k=>{const c=ws[k+R];if(c&&c.v==="")c.t="s"})
-  ws["!cols"]=[6,6,9,26,8,9,11,12,11,22,11,22,10,10,10,11,9,9,10,14,11,12,22,26].map(w=>({wch:w}));ws["!autofilter"]={ref:"A6:X"+A.length};ws["!merges"]=[{s:{r:2,c:0},e:{r:2,c:12}},{s:{r:3,c:0},e:{r:3,c:12}}];
+  const n=v=>v?v:null;L.forEach(({d,i,m,T},k)=>{const R=A.length+1,r=m.r,cer=m.con!=null,cau=motCausa(r.mot,cer&&T&&m.con>T),ej=cer?conEj(T,m.con,cau==="Sin causa registrada"?"x":r.mot):null,ex=cer?r1(m.con-ej):0,g=ex?grpMot(r.mot):"";
+    const pe=g==="pe"?ex:0,rp1=r1((m.rep||0)+(g==="rep"?ex:0)),rp2=r1((m.rp||0)+(g==="rp"?ex:0));
+    A.push([+d.t,+d.id.slice(1),d.tipo,i.n,i.u,cer?"Cerrada":"Abierta",m.ini,n(m.adic),n(m.rec),lisDep(m.recDe),n(m.env),lisDep(m.envA),n(m.vb),n(m.vm),T||null,cer?m.con:null,
+      cer?{t:"n",z:"0.##",f:`IF(OR(P${R}<=N(O${R}),Y${R}="Necesidad de ejecución"),P${R},N(O${R}))`,v:ej}:null,
+      cer&&T?{t:"n",z:"0.0%",f:`(O${R}-Q${R})/O${R}`,v:(T-ej)/T}:null,
+      cer?{t:"n",z:"0.##;-0.##;",f:`IF(OR(Y${R}="Tarea mal ejecutada",Y${R}="Daño de lo ya instalado"),0,P${R}-Q${R})`,v:pe}:null,
+      cer?{t:"n",z:"0.##;-0.##;",f:`${m.rep||0}+IF(Y${R}="Tarea mal ejecutada",P${R}-Q${R},0)`,v:rp1}:null,
+      cer?{t:"n",z:"0.##;-0.##;",f:`${m.rp||0}+IF(Y${R}="Daño de lo ya instalado",P${R}-Q${R},0)`,v:rp2}:null,
+      cer?{t:"n",z:"0.##;-0.##;",f:`S${R}+T${R}+U${R}`,v:r1(pe+rp1+rp2)}:null,
+      {t:"n",z:"0.##",f:`N(G${R})+N(H${R})+N(I${R})-N(K${R})-N(M${R})-N(N${R})-N(P${R})`,v:r1(m.ini+m.adic+m.rec-m.env-m.vb-m.vm-(m.con||0))},r.f?fCL(r.f):"",cau,motDet(r.mot)])});
+  const ws=XLSX.utils.aoa_to_sheet(A);
+  ws["!cols"]=[6,6,9,26,8,9,11,12,11,22,11,22,10,10,9,10,11,10,13,12,13,11,14,11,22,26].map(w=>({wch:w}));ws["!autofilter"]={ref:"A5:Z"+A.length};ws["!merges"]=[{s:{r:2,c:0},e:{r:2,c:12}}];
   XLSX.utils.book_append_sheet(wb,ws,"Fichas por depto");return L.length}
 // corregir una ficha mal registrada: total entregado, reabrir o borrar
 // aviso corto abajo de la pantalla que se va solo
@@ -1245,7 +1252,7 @@ function drawCorr(box,msg,cab,de){
 const MALC=["Dañado en obra","Llegó así","Defecto de fábrica (reclamable)"];
 function drawCierreRap(box,msg,cab,de){
   const I=ins(RP.i),key=RP.d+"|"+RP.i,r=S.reg[key],T=ficha(RP.d,RP.i),st=PASO(I.u),u=esc(I.u),D=r.dis,nf=v=>dec(v,v%1?(Number.isInteger(Math.round(v*1000)/100)?1:2):0);
-  const CZ=RP.cz||(RP.cz={inst:String(D),dst:{},mot:"",modo:"",q:"",pa:""}),inst=Math.max(0,+CZ.inst||0),sob=r1(D-inst),asig=r1(Object.values(CZ.dst).reduce((a,v)=>a+(+v||0),0)),dv=desv(T,inst);
+  const CZ=RP.cz||(RP.cz={inst:String(D),dst:{},mot:"",modo:"",q:"",pa:""}),inst=Math.max(0,+CZ.inst||0),sob=r1(D-inst),asig=r1(Object.values(CZ.dst).reduce((a,v)=>a+(+v||0),0)),dv=desv(T,conEj(T,inst,CZ.mot));
   const recs=S.mov.filter(m=>m.ins===RP.i&&m.a===RP.d),bod=deBodega(r);
   const cerr=d=>{const x=S.reg[d+"|"+RP.i];return x&&x.con>0};
   const cand=DEPTOS.filter(d=>d.t===de.t&&d.id!==RP.d&&!cerr(d.id)).sort((a,b)=>Math.abs(a.piso-de.piso)-Math.abs(b.piso-de.piso)||numD(a)-numD(b));
@@ -1371,7 +1378,7 @@ function drawCierre(){const box=$("v-cierre"),D=[...selD].sort(),L=selI.size?[..
     const draw=()=>{const exc=F.filter(f=>CZ[f.d+"|"+i].t&&calc(f).cn>ficha(f.d,i)),faltaAv=pN?F.filter(f=>!hecho(f.d,I.part)):[];
       c.innerHTML=`<div class="card-h"><b>${esc(I.n)}</b><span class="tag">${esc(I.u)}</span></div>
       <button class="lnk cza" style="margin-bottom:6px">Marcar las que faltan: no hubo traspaso</button>
-      ${F.map(f=>{const k=f.d+"|"+i,z=CZ[k],v=calc(f),T=ficha(f.d,i),dv=desv(T,v.cn),de=depO(f.d),al=pN&&hecho(f.d,I.part);
+      ${F.map(f=>{const k=f.d+"|"+i,z=CZ[k],v=calc(f),T=ficha(f.d,i),dv=desv(T,conEj(T,v.cn,G.mot)),de=depO(f.d),al=pN&&hecho(f.d,I.part);
         return`<div class="czr" data-k="${k}"><div><b>${lblD(de)}</b> <span class="cap2">${de.tipo}</span>${al?' <span class="pill bad">Avance ya terminado</span>':""}</div>
         <div class="cap2">Distribuido ${dec(f.r.dis,f.r.dis%1?1:0)}${v.inc?" + "+dec(v.inc,v.inc%1?1:0)+" recibido":""} · Teórico ${dec(T,T%1?1:0)}${z.t?" · Consumido "+dec(v.cn,v.cn%1?1:0)+' <span class="pill '+dv.cls+'">'+dv.txt+"</span>":""}</div>
         <div class="f st"><div class="l"><div>¿Hubo traspaso a otro depto?</div></div><div class="seg sn"><button data-t="no" class="${z.t==="no"?"on okb":""}">No</button><button data-t="si" class="${z.t==="si"?"on okb":""}">Sí</button></div></div>
@@ -1421,44 +1428,43 @@ function card(d,i){
   const others=TORRES.map(t=>`<optgroup label="Torre ${t}">${DEPTOS.filter(x=>x.t===t&&x.id!==d).map(x=>`<option value="${x.id}"${x.t===dep.t?"":""}>T${x.t} ${x.id.slice(1)}</option>`).join("")}</optgroup>`).join("");
   c.innerHTML=`
   <summary class="fsm"><span class="fst"><b>T${dep.t} · Depto ${d.slice(1)} <span class="cap2">tipo ${dep.tipo}</span></b><span class="cap2">${esc(I.n)} · ${etL(d)}</span></span><span class="fsum" id="fs-${d}-${i}"></span></summary>
-  <div class="f"><div class="l"><div>Teórico</div></div><span class="num">${dec(T,T%1?1:0)}</span></div>
-  ${repartir(d,i)!==T?`<div class="f"><div class="l"><div>Sugerido a repartir</div></div><span class="num">${dec(repartir(d,i),repartir(d,i)%1?1:0)}</span></div>`:""}
-  <div class="f" id="dr-${d}-${i}"${r.con>0?" hidden":""}><div class="l"><div>Distribuido</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="dis-${d}-${i}" value="${r.dis}"></div>
+  <div id="ro-${d}-${i}"></div>
+  <div class="f" id="dr-${d}-${i}"${r.con>0?" hidden":""}><div class="l"><div>Distribuido</div><div>Teórico ${dec(T,T%1?1:0)}${repartir(d,i)!==T?" · sugerido "+dec(repartir(d,i),repartir(d,i)%1?1:0):""}</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="dis-${d}-${i}" value="${r.dis}"></div>
   ${trazaTxt(d,i)?`<div class="cap2 traza">🔁 ${esc(trazaTxt(d,i))}</div>`:""}
   <div class="cap2" id="vl-${d}-${i}" style="padding:0 0 8px" hidden></div>
   ${r.est||r.lote==="total"?`<div class="cap2" style="padding:0 0 8px;color:var(--warn)">Ficha estimada: llegó un total al piso y se repartió según el Teórico de cada depto. Si sabes cuánto quedó aquí, corrígelo.</div>`:""}
-  <div class="f st" id="fr-${d}-${i}"${r.con>0?" hidden":""}><div class="l"><div>¿Terminó de usar el material?</div><div id="fh-${d}-${i}">Si dices sí, el consumido es igual a lo distribuido</div></div>
+  <div class="f st" id="fr-${d}-${i}"${r.con>0?" hidden":""}><div class="l"><div>¿Terminó de usar el material?</div><div id="fh-${d}-${i}"></div></div>
     <div class="seg sn" id="fn-${d}-${i}"><button data-v="1">Sí</button><button data-v="0">Todavía no</button></div></div>
   <div class="f" id="cf-${d}-${i}"><div class="l"><div>Consumo final</div><div id="ch-${d}-${i}"></div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" id="con-${d}-${i}" value="${r.con||""}" placeholder="0"></div>
-  <div class="f"><div class="l"><div>Desviación</div><div>(Teórico − Consumido) / Teórico</div></div><span class="pill" id="dv-${d}-${i}"></span></div>
-  <div class="motivo" id="mb-${d}-${i}"><div class="lbl">Consumo mayor a la ficha: elige el motivo</div><div class="chips" id="mc-${d}-${i}"></div></div>
+  <div class="f" id="dvr-${d}-${i}"><div class="l"><div>Desviación</div></div><span class="pill" id="dv-${d}-${i}"></span></div>
+  <div class="motivo" id="mb-${d}-${i}"><div class="lbl">Pasó el Teórico: ¿por qué?</div><div class="chips" id="mc-${d}-${i}"></div></div>
   <label class="ai" id="ma-${d}-${i}" style="border:none" hidden><input type="checkbox" id="mac-${d}-${i}" checked><span></span></label>
   <details class="masop" id="mo-${d}-${i}"><summary>⋯ Más opciones</summary>
   <details class="trd" id="tr-${d}-${i}"><summary>↔ Traspasar sobrante a otros deptos</summary>
     <div class="cap2" style="padding:6px 0">Resta aquí y suma a cada depto que elijas.</div><div id="tl-${d}-${i}"></div>
     <div class="fila" style="gap:10px;justify-content:space-between;margin-top:6px"><button class="lnk" id="ta-${d}-${i}">+ Otro depto</button><button class="small" id="tb-${d}-${i}">Traspasar</button></div></details>
   <div id="xt-${d}-${i}"></div>
-  ${r.con>0?`<button class="moi" id="cr-${d}-${i}">✏ Corregir o reabrir</button>`:""}</details>
+  <button class="moi" id="cr-${d}-${i}"${r.con>0?"":" hidden"}>✏ Corregir o reabrir</button></details>
   <div class="err" id="er-${d}-${i}"></div>
   <button class="save" id="sv-${d}-${i}">Guardar</button>
   <div class="ok" id="ok-${d}-${i}"></div>`;
   let mot=r.mot;
   const q=s=>c.querySelector("#"+s+"-"+d+"-"+i),hp=I.part&&hecho(d,I.part),pN=I.part&&(PROG.find(p=>p.id===I.part)||{}).n;
-  let fin=r.con>0||!!hp,editado=r.con>0&&r.con!==r.dis;
-  const setFin=()=>{q("fn").querySelectorAll("button").forEach(b=>b.className=(+b.dataset.v===(fin?1:0))?"on okb":"");q("cf").hidden=!fin;
+  let fin=r.con>0||!!hp,editado=r.con>0&&r.con!==r.dis,ver=r.con>0;
+  const setFin=()=>{q("fn").querySelectorAll("button").forEach(b=>b.className=(+b.dataset.v===(fin?1:0))?"on okb":"");q("cf").hidden=!fin||ver;q("dvr").hidden=!fin||ver;q("sv").hidden=ver;q("sv").textContent=fin&&!(r.con>0)?"Cerrar ficha":"Guardar";
     if(fin&&!editado)q("con").value=q("dis").value||"";q("fh").textContent=hp?"Avance: "+pN+" terminado el "+fCL(hp.f):"";
-    const ma=q("ma");ma.hidden=!(fin&&pN&&!hp&&puede("avance"));if(!ma.hidden)ma.querySelector("span").textContent='Marcar también "'+pN+'" terminado en Avance';
+    const ma=q("ma");ma.hidden=ver||!(fin&&pN&&!hp&&puede("avance"));if(!ma.hidden)ma.querySelector("span").textContent='Marcar también "'+pN+'" terminado en Avance';
     q("ch").textContent=editado?"Distinto de lo distribuido":""};
   q("fn").querySelectorAll("button").forEach(b=>b.onclick=()=>{fin=b.dataset.v==="1";setFin();upd()});
-  if(q("cr"))q("cr").onclick=()=>{q("dr").hidden=false;q("fr").hidden=false;q("cr").hidden=true;q("mo").open=false;q("dis").focus()};
+  if(q("cr"))q("cr").onclick=()=>{ver=false;q("dr").hidden=false;q("fr").hidden=false;q("cr").hidden=true;q("mo").open=false;setFin();upd();drawRO();q("dis").focus()};
   function upd(){{const vl=q("vl"),vv=valesDI(d,i),vp=valesPiso(d,i),sh=reglas(i).filter(x=>x.f||codCompartido(x.c)).map(x=>x.c);vl.hidden=!ADM.vales;vl.style.color="var(--muted)";
       if(!ADM.vales){}else if(vv){const df=r1(vv-((+q("dis").value||0)+trasNeto(d,i)+extQ(r)));vl.textContent="Vales iConstruye a este depto: "+dec(vv,vv%1?1:0)+" "+I.u+(Math.abs(df)<0.05?" · coincide con lo distribuido":" · difiere en "+(df>0?"+":"")+dec(df,df%1?1:0)+", revisar vale o traspaso");vl.style.color=Math.abs(df)<0.05?"var(--good)":"var(--bad)"}
       else if(vp){const ds=deptosPiso(dep.t,dep.piso),dp=r1(ds.reduce((a,x)=>a+(x.id===d?(+q("dis").value||0):((S.reg[x.id+"|"+i]||{}).dis||0)),0));vl.textContent="Vales al piso "+dep.piso+" de la torre "+dep.t+" sin depto: "+dec(vp,vp%1?1:0)+" "+I.u+" para "+ds.length+" deptos. Distribuido registrado en ese piso: "+dec(dp,dp%1?1:0)+"."}
       else if(sh.length&&!codsVale(i).length)vl.textContent="Los vales de "+sh.join(", ")+" mezclan varios productos en un mismo código: no se pueden asignar a este insumo.";
       else if(!insCods(i).length)vl.textContent="Este insumo aún no tiene código asociado.";else vl.textContent="Sin vales de bodega para este depto ni su piso."}
-    const con=fin?(+q("con").value||0):0,dv=desv(T,con),p=q("dv");p.textContent=dv.txt;p.className="pill "+dv.cls;
-    q("mb").hidden=!(con>T);
-    motivoUI(q("mc"),()=>mot,v=>{mot=v;q("er").textContent=""});
+    const con=fin?(+q("con").value||0):0,dv=desv(T,conEj(T,con,mot)),p=q("dv");p.textContent=dv.txt;p.className="pill "+dv.cls;
+    q("mb").hidden=ver||!(con>T);if(con>T)q("mb").querySelector(".lbl").textContent="Pasó el Teórico por "+dec(r1(con-T),r1(con-T)%1?1:0)+": ¿por qué?";
+    motivoUI(q("mc"),()=>mot,v=>{mot=v;q("er").textContent="";const c2=fin?(+q("con").value||0):0,d2=desv(T,conEj(T,c2,mot)),p2=q("dv");p2.textContent=d2.txt;p2.className="pill "+d2.cls;sumUpd()});
     q("ok").textContent="";}
   q("dis").addEventListener("input",()=>{q("er").textContent="";if(fin&&!editado)q("con").value=q("dis").value;upd()});
   q("con").addEventListener("input",()=>{q("er").textContent="";editado=q("con").value!==""&&+q("con").value!==(+q("dis").value||0);setFin();upd()});
@@ -1477,7 +1483,7 @@ function card(d,i){
     const f=new Date().toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"});L.forEach(x=>{const R=rec(x.a,i);R.dis=r1(R.dis+x.n);R.rec=r1((R.rec||0)+x.n);if(!R.fd)R.fd=hoy();S.mov.unshift({f,ins:i,de:d,a:x.a,q:x.n})});
     persist();const txt=L.map(x=>x.n+" al "+x.a.slice(1)+" T"+x.a[0]).join(", ");registrar("Materiales","Traspaso de "+I.n+" desde el depto "+d.slice(1)+" T"+d[0]+": "+txt,{k:"trasM",ins:i,de:d,prevDe,lst});
     q("tl").innerHTML="";addTr();q("tr").open=false;q("ok").textContent="Traspasados "+tot+" "+I.u+": "+txt;sumUpd()};
-  const sumUpd=()=>{const ds=+q("dis").value||0,cn=fin?(+q("con").value||0):0,dv=desv(T,cn?cn+extQ(r,"rep"):0);q("fs").innerHTML=`<span class="cap2">Teórico ${dec(T,T%1?1:0)} · Rep. ${dec(ds,ds%1?1:0)}${cn?" · Real "+dec(cn,cn%1?1:0):""}</span>${cn?`<span class="pill ${dv.cls}">${dv.txt}</span>`:'<span class="pill neu">'+(ds?"En uso":"Sin registro")+"</span>"}`};
+  const sumUpd=()=>{const ds=+q("dis").value||0,cn=fin?(+q("con").value||0):0,dv=desv(T,cn?conEj(T,cn,mot):0);q("fs").innerHTML=`${cn?`<span class="pill ${dv.cls}">${dv.txt}</span>`:'<span class="pill neu">'+(ds?"En uso":"Sin registro")+"</span>"}`};
   c.addEventListener("input",()=>setTimeout(sumUpd,0));c.addEventListener("click",()=>setTimeout(sumUpd,0));
   q("sv").onclick=()=>{const dis=q("dis").value,con=fin?(+q("con").value||0):0;
     if(dis===""){q("er").textContent="Completa el distribuido";return}
@@ -1485,27 +1491,30 @@ function card(d,i){
     if(fin&&!con){q("er").textContent="Si terminó, el consumido no puede ser 0";return}
     const prevR=clon(r);if(+dis!==r.dis){delete r.lote;delete r.est}if(+dis>0&&!r.fd)r.fd=hoy();r.dis=+dis;if(con!==r.con)delete r.est;if(con&&con!==r.con)r.f=hoy();if(!con)r.f="";r.con=con;r.mot=con>T?mot:"";persist();registrar("Materiales","Ficha de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": distribuido "+r.dis+", consumido "+(r.con||0),{k:"reg",key:d+"|"+i,prev:prevR});let av="";if(fin&&con&&pN&&!hp&&!q("ma").hidden&&q("mac").checked){setHecho(d,I.part,hoy());av=" · también quedó terminado en Avance";q("ma").hidden=true}q("ok").textContent="Guardado"+av;};
   const drawExt=()=>{const X=q("xt");if(!(r.con>0)){X.innerHTML="";return}const E=r.ext||[],qr=extQ(r,"rep"),qp=extQ(r,"rp"),u=esc(I.u),nf=v=>dec(v,v%1?2:0);let tp="",ch="";
-    const tn={rep:"Reproceso",rp:"Corrección por daño"};
-    X.innerHTML=`<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><div class="lbl" style="margin-bottom:4px">Consumo después del cierre</div>
+    const tn={rep:"Tarea mal ejecutada",rp:"Daño de lo ya instalado"},exC=r.con>T?r1(r.con-conEj(T,r.con,r.mot)):0,gC=exC?grpMot(r.mot):"",xA={pe:gC==="pe"?exC:0,rep:qr+(gC==="rep"?exC:0),rp:qp+(gC==="rp"?exC:0)},xT=r1(xA.pe+xA.rep+xA.rp);
+    X.innerHTML=`<div style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px">${E.length?'<div class="lbl" style="margin-bottom:4px">Consumo después del cierre</div>':""}
       ${E.length?E.map(x=>`<div class="hrow"><div><div style="font-size:14px">${tn[x.t]} · ${nf(x.q)} ${u}</div><div class="cap2">${fCL(x.f)}${x.c?" · "+esc(x.c):""}${x.nota?" · "+esc(x.nota):""}</div></div>${puede("materiales")?`<button class="lnk" data-xq="${x.id}">Quitar</button>`:""}</div>`).join(""):''}
-      ${qr?`<div class="f"><div class="l"><div>Desviación con reprocesos</div><div>(Teórico − (Consumido + reproceso)) / Teórico</div></div><span class="pill ${desv(T,r.con+qr).cls}">${desv(T,r.con+qr).txt}</span></div>`:""}
-      ${qp?`<div class="cap2" style="padding:4px 0">Corrección por daño aparte (reproceso indirecto): ${nf(qp)} ${u}${T?" ("+dec(qp/T*100,1)+"% del Teórico)":""}. No cuenta en la desviación de la partida.</div>`:""}
       ${puede("materiales")?`<details class="trd xtd"><summary class="lnk">+ Registrar consumo extra</summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">
         <div class="f" style="border:none;padding:0"><div class="l"><div>Cantidad</div></div><input type="number" min="0" step="${PASO(I.u)}" data-q4="1" inputmode="decimal" class="xq" placeholder="0"></div>
-        <div class="seg xs"><button data-t="rep">Reproceso</button><button data-t="rp">Corrección por daño</button></div>
+        <div class="seg xs"><button data-t="rep">Tarea mal ejecutada</button><button data-t="rp">Daño de lo ya instalado</button></div>
         <div class="cap2 xh">Elige el tipo.</div><div class="chips xc" style="gap:6px"></div>
         <textarea class="xn" rows="2" placeholder="Nota"></textarea><div class="err xe" style="text-align:left"></div><button class="small xg" style="align-self:flex-start">Guardar consumo extra</button></div></details>`:""}</div>`;
-    X.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const prev=clon(r),x=E.find(z=>z.id===b.dataset.xq);r.ext=E.filter(z=>z!==x);if(!r.ext.length)delete r.ext;persist();registrar("Materiales","Se quitó un consumo extra de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": "+x.q+" "+I.u,{k:"reg",key:d+"|"+i,prev});drawExt();sumUpd()});
-    const D=X.querySelector(".xtd");if(!D)return;const pC=()=>{D.querySelector(".xc").innerHTML=tp==="rp"?S.cRP.map(k=>`<button class="chip sm${k===ch?" on":""}" data-c="${esc(k)}">${esc(k)}</button>`).join(""):"";D.querySelectorAll(".xc [data-c]").forEach(b=>b.onclick=()=>{ch=ch===b.dataset.c?"":b.dataset.c;pC()})};
+    X.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const prev=clon(r),x=E.find(z=>z.id===b.dataset.xq);r.ext=E.filter(z=>z!==x);if(!r.ext.length)delete r.ext;persist();registrar("Materiales","Se quitó un consumo extra de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": "+x.q+" "+I.u,{k:"reg",key:d+"|"+i,prev});drawExt();drawRO();sumUpd()});
+    const D=X.querySelector(".xtd");if(!D)return;const pC=()=>{D.querySelector(".xc").innerHTML="";D.querySelectorAll(".xc [data-c]").forEach(b=>b.onclick=()=>{ch=ch===b.dataset.c?"":b.dataset.c;pC()})};
     D.querySelectorAll(".xs button").forEach(b=>b.onclick=()=>{tp=b.dataset.t;D.querySelectorAll(".xs button").forEach(z=>z.className=z.dataset.t===tp?"on okb":"");
-      D.querySelector(".xh").textContent=tp==="rep"?"Suma a la ficha y cuenta en la desviación.":"Daño desde otra área: va aparte, no cuenta en la desviación."+(S.cRP.length?" Elige una causa o escríbela.":" Escribe la causa.");
-      D.querySelector(".xn").placeholder=tp==="rp"?"¿Qué lo dañó?":"Nota (opcional)";ch="";pC();D.querySelector(".xe").textContent=""});
+      D.querySelector(".xh").textContent=(tp==="rep"?"Se rehízo porque quedó mal hecho.":"Se reparó algo ya instalado que se dañó (otra área o no se sabe).")+" Va aparte como consumo extra, no cuenta en la desviación.";
+      D.querySelector(".xn").placeholder="Nota (opcional)";ch="";pC();D.querySelector(".xe").textContent=""});
     D.querySelector(".xg").onclick=()=>{const qv=+D.querySelector(".xq").value||0,nota=D.querySelector(".xn").value.trim(),er=t=>D.querySelector(".xe").textContent=t;
-      if(!(qv>0))return er("Escribe la cantidad");if(!tp)return er("Elige si es reproceso o corrección por daño");if(tp==="rp"&&!ch&&!nota)return er("Escribe qué lo dañó");
+      if(!(qv>0))return er("Escribe la cantidad");if(!tp)return er("Elige qué pasó");
       const prev=clon(r);r.ext=[...E,{id:Math.random().toString(36).slice(2,9),f:hoy(),q:r1(qv),t:tp,c:ch,nota,por:ME.nombre||ME.uid||""}];persist();
-      registrar("Materiales","Consumo extra de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": "+r1(qv)+" "+I.u+" · "+tn[tp]+([ch,nota].filter(Boolean).length?" ("+[ch,nota].filter(Boolean).join(": ")+")":""),{k:"reg",key:d+"|"+i,prev});drawExt();sumUpd()}};
-  {const sv0=q("sv").onclick;q("sv").onclick=()=>{sv0();drawExt()}}
-  drawExt();
+      registrar("Materiales","Consumo extra de "+I.n+", depto "+d.slice(1)+" T"+d[0]+": "+r1(qv)+" "+I.u+" · "+tn[tp]+([ch,nota].filter(Boolean).length?" ("+[ch,nota].filter(Boolean).join(": ")+")":""),{k:"reg",key:d+"|"+i,prev});drawExt();drawRO();sumUpd()}};
+  const drawRO=()=>{const X=q("ro");if(!ver||!(r.con>0)){X.innerHTML="";return}const u=esc(I.u),nf=v=>dec(v,Math.round(v*100)%10?2:v%1?1:0),ej=conEj(T,r.con,r.mot),dv=desv(T,ej),ex=r.con>T?r1(r.con-T):0;
+    const exC=r.con>T?r1(r.con-ej):0,gC=exC?grpMot(r.mot):"",xA={pe:gC==="pe"?exC:0,rep:extQ(r,"rep")+(gC==="rep"?exC:0),rp:extQ(r,"rp")+(gC==="rp"?exC:0)},xT=r1(xA.pe+xA.rep+xA.rp);
+    X.innerHTML=`<div class="fro3"><div><small>Teórico</small><span class="num">${dec(T,T%1?1:0)}</span></div><div><small>Consumo final</small><span class="num">${nf(r.con)}</span></div><div><small>Desviación</small><span class="num" style="color:var(--${dv.cls==="bad"?"bad":dv.cls==="good"?"good":"muted"})">${dv.txt}</span></div></div>
+      ${ex?`<div class="f"><div class="l"><div>Pasó ${nf(ex)} ${u}</div><div>${esc(motBase(r.mot)||"Sin motivo registrado")}</div></div></div>`:""}
+      ${xT?`<div class="f"><div class="l"><div>Consumo extra</div><div>${[["pe","material dañado"],["rep","tarea mal ejecutada"],["rp","daño de lo ya instalado"]].filter(z=>xA[z[0]]).map(z=>nf(xA[z[0]])+" "+z[1]).join(" · ")}</div></div><span class="pill bad">${nf(xT)} ${u}</span></div>`:""}`};
+  {const sv0=q("sv").onclick;q("sv").onclick=()=>{sv0();drawExt();if(r.con>0&&!q("er").textContent){const okT=q("ok").textContent;ver=true;q("dr").hidden=true;q("fr").hidden=true;if(q("cr"))q("cr").hidden=false;setFin();upd();toastOk(okT.replace(/^Guardado/,"Ficha cerrada"))}drawRO()}}
+  drawExt();drawRO();
   setFin();upd();sumUpd();if(!puede("materiales")){c.querySelectorAll("input,select,button").forEach(x=>x.disabled=true);c.insertAdjacentHTML("beforeend",'<div class="cap2">Tu perfil puede ver las fichas pero no modificarlas.</div>')}return c;
 }
 
@@ -3114,8 +3123,8 @@ const esReq=m=>m==="Necesidad de ejecución";
 
 /* ---------- cálculos ---------- */
 function filas(){const out=[];DEPTOS.forEach(d=>INS.forEach(i=>{const r=S.reg[d.id+"|"+i.id];if(!r)return;
-  const T=ficha(d.id,i.id),cP=conP(r),ex=cP-T,merma=r.con&&ex>0&&!esReq(r.mot)?ex:0,req=r.con&&ex>0&&esReq(r.mot)?ex:0;
-  out.push({d,i,r,T,cP,rp:extQ(r,"rp"),merma,req,v:r.con?(T-cP)/T*100:null})}));return out}
+  const T=ficha(d.id,i.id),cP=r.con?r1(r.con+extQ(r,"rep")+extQ(r,"rp")):0,ej=r.con?conEj(T,r.con,r.mot):0,merma=r.con?r1(cP-ej):0,req=r.con&&ej>T?r1(ej-T):0;
+  out.push({d,i,r,T,cP,ej,rp:extQ(r,"rp"),merma,req,v:r.con&&T?(T-ej)/T*100:null})}));return out}
 function cerrados(id){return filas().filter(x=>x.i.id===id&&x.r.con).sort((a,b)=>(a.r.f||"9").localeCompare(b.r.f||"9"))}
 function porInsumo(){return INS.map(i=>{
   const fs=filas().filter(x=>x.i.id===i.id),cer=cerrados(i.id),o=ocIns(i.id),p=o.p;
@@ -3128,7 +3137,7 @@ function porInsumo(){return INS.map(i=>{
   const necCon=tPend*fCon,necSin=tPend*fSin,enObra=stock+enDeptos;
   const reqCon=Math.max(0,Math.ceil(necCon-enObra)),reqSin=Math.max(0,Math.ceil(necSin-enObra)),saldo=r1(o.disp-reqCon);
   const porDepto=pend.length?tPend/pend.length*fCon:null,cob=porDepto?stock/porDepto:null;
-  return{i,p,t,c,n:cer.length,v:t?(t-c)/t*100:null,req,mer,ufReq:req*p,ufMer:mer*p,avP,recib,recep,ida:recep==null?null:recep-avP,stock,cob,real:o.real,vis:o.real||fs.some(x=>x.r.dis||x.r.con),
+  return{i,p,t,c,n:cer.length,v:t?(t-(c-mer))/t*100:null,req,mer,ufReq:req*p,ufMer:mer*p,avP,recib,recep,ida:recep==null?null:recep-avP,stock,cob,real:o.real,vis:o.real||fs.some(x=>x.r.dis||x.r.con),
     fCon,fSin,pend:pend.length,reqCon,reqSin,saldo,ufSaldo:saldo*p,ufMerProy:(necCon-necSin)*p,cant:o.cant,disp:o.disp}})}
 function globales(){const todos=porInsumo(),pi=todos.filter(x=>x.vis),w=pi.map(x=>x.real?x.cant*x.p:0),W=w.reduce((a,b)=>a+b,0);
   const rec=W?pi.reduce((a,x,k)=>a+(x.recep||0)*w[k],0)/W:null,av=W?pi.reduce((a,x,k)=>a+x.avP*w[k],0)/W:null;
@@ -3136,7 +3145,7 @@ function globales(){const todos=porInsumo(),pi=todos.filter(x=>x.vis),w=pi.map(x
   return{pi,ocultos:todos.filter(x=>!x.vis).map(x=>x.i),et,e4:et[5],ida:rec==null?null:rec-av,bajo:pi.filter(x=>x.real&&x.cob!=null&&x.cob<MIN_DEPTOS).length,
     ufReq:pi.reduce((a,x)=>a+x.ufReq,0),ufMer:pi.reduce((a,x)=>a+x.ufMer,0),ufSobra:pi.reduce((a,x)=>a+Math.max(0,x.ufSaldo),0),ufFalta:pi.reduce((a,x)=>a+Math.min(0,x.ufSaldo),0),ufMerProy:pi.reduce((a,x)=>a+x.ufMerProy,0)}}
 function tendencia(id){const cer=cerrados(id);return cer.map((x,k)=>{const win=cer.slice(Math.max(0,k-VENTANA+1),k+1);
-  const t=win.reduce((a,y)=>a+y.T,0),c=win.reduce((a,y)=>a+y.r.con,0),m=win.reduce((a,y)=>a+y.merma,0);
+  const t=win.reduce((a,y)=>a+y.T,0),c=win.reduce((a,y)=>a+y.cP,0),m=win.reduce((a,y)=>a+y.merma,0);
   return{lab:x.d.id.slice(1)+" T"+x.d.t,est:!!x.r.est,f:x.r.f,T:x.T,con:x.r.con,merma:x.merma,uno:x.r.con/x.T,mmCon:c/t,mmSin:(c-m)/t}})}
 const dec=(v,n=1)=>{if(v==null||isNaN(v))return"–";const m=n===1&&Math.round(v*100)%10!==0?2:n;return v.toLocaleString("es-CL",{minimumFractionDigits:n,maximumFractionDigits:m})};
 const fmt=v=>v==null?"Sin consumo":(v>0?"+":"")+dec(v)+"%";
@@ -3181,7 +3190,7 @@ function drawResMat(){drawRend();
   $("resNota").textContent=(reales.length?"OC y guías del reporte cargado el "+fCL(ADM.oc.fecha)+" para "+reales.length+" de "+INS.length+" insumos.":"Aún no hay reporte de OC cargado: Cantidad OC, Disponible OC y UF salen en cero.")+(g.ocultos.length?" No se muestran por no tener OC ni registros: "+g.ocultos.map(i=>i.n).join(", ")+".":"")+(ADM.vales?" Stock en bodega calculado con los vales de iConstruye.":"")+" Corte acumulado a la fecha.";
   $("kpis").innerHTML=[
     ["Deptos terminados",g.e4+" de "+DEPTOS.length,"Programa a hoy: "+avProg(4,hoy())+" · diferencia "+(avReal(4,hoy())-avProg(4,hoy())),"var(--ink)"],
-    ["Merma a la fecha",uf(g.ufMer)+" UF","Rotura, defecto, mal uso, robo u otro, valorizado",g.ufMer?"var(--bad)":"var(--good)"],
+    ["Merma a la fecha",uf(g.ufMer)+" UF","Material dañado, tarea mal ejecutada y daño de lo ya instalado, valorizado",g.ufMer?"var(--bad)":"var(--good)"],
     ["IDA",fIda(g.ida),"% recepción OC − % avance de cada partida, ponderado en UF","var(--ink)"],
     ["Stock bajo mínimo",g.bajo+" de "+g.pi.filter(x=>x.real).length,"Insumos que cubren menos de "+MIN_DEPTOS+" deptos",g.bajo?"var(--bad)":"var(--good)"]
   ].map(k=>`<div class="kpi"><div class="kl">${k[0]}</div><div class="kv" style="color:${k[3]}">${k[1]}</div><div class="ks">${k[2]}</div></div>`).join("");
@@ -3239,7 +3248,7 @@ $("btnXls").onclick=async()=>{const e=$("errExp");e.style.color="";if(!RES.mat&&
   A.push([],["Detalle por depto: ver la hoja \"Fichas por depto\" (movimiento, traspasos, consumo final y desviación de cada ficha)."]);
   A.push([],["Traspasos"],["Fecha","Insumo","Cantidad","Desde depto","Hacia depto"]);
   S.mov.forEach(m=>A.push([m.f,ins(m.ins).n,m.q,"T"+m.de[0]+" "+m.de.slice(1),"T"+m.a[0]+" "+m.a.slice(1)]));
-  A.push([],["Desviación % = (Teórico − Consumido) / Teórico. Positivo es ahorro, negativo es sobreconsumo."],
+  A.push([],["Desviación % = (Teórico − Consumo de ejecución) / Teórico. Positivo es ahorro, negativo es sobreconsumo. Merma = consumo extra (material dañado, tarea mal ejecutada, daño de lo ya instalado)."],
     ["IDA (Índice de Desviación de Abastecimiento) = % recepción OC − % avance de la partida. El total se pondera en UF."],
     ["Factor con merma = Σ consumido / Σ Teórico. Factor sin merma = (Σ consumido − Σ merma) / Σ Teórico."],
     ["Requerimiento de obra = Teórico deptos pendientes × factor − stock bodega − material distribuido en esos deptos."],
@@ -3287,7 +3296,7 @@ $("btnPdf").onclick=async()=>{const e=$("errExp");e.style.color="";if(!RES.mat&&
   y=tabla(15,y+Math.max(1,pc.length)*7.5+6,[{h:"Insumo",w:55},{h:"Desviación",w:25,a:1},{h:"Requerimiento\n(cant.)",w:25,a:1},{h:"Requerimiento\n(UF)",w:25,a:1},{h:"Merma\n(cant.)",w:25,a:1},{h:"Merma\n(UF)",w:25,a:1}],
     [...pi.map(x=>[pu(x.i),{t:f(x.v),c:tn(x.v)},x.req,uf(x.ufReq),x.mer,{t:uf(x.ufMer),c:x.mer?RD:INK}]),
      [{t:"Total",b:1},"","",{t:uf(g.ufReq),b:1},"",{t:uf(g.ufMer),b:1,c:g.ufMer?RD:INK}]]);
-  notas(["Desviación = (Teórico - Consumido) / Teórico, con merma incluida. Positivo es ahorro, negativo es sobreconsumo. El Teórico es la cantidad con buen uso del material, sin merma.",
+  notas(["Desviación = (Teórico - Consumo de ejecución) / Teórico; la merma (consumo extra) va aparte. Positivo es ahorro, negativo es sobreconsumo. El Teórico es la cantidad con buen uso del material, sin merma.",
     "Requerimiento: sobreconsumo por necesidad de ejecución (la cantidad Teórica quedó corta). Merma: rotura, material defectuoso u otro."],y+3);
   /* página 2 */
   doc.addPage();cab("Materiales");H2("3. Tendencia de consumo por insumo",33);
