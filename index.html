@@ -467,7 +467,7 @@ body::before{background:var(--top)}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.46) · 13 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.47) · 14 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -709,7 +709,7 @@ window.addEventListener("error",function(e){ver((e.message||"Error")+(e.lineno?"
 
   const EXEC="https://script.google.com/macros/s/AKfycbz2cTs7o8b5VGcVUAg24fYP_Ak6NqxZ3btvEMUqXPHyWgF6U2FuJGrJ7cQRB6QZ7XJk/exec";
   async function run(fn,...a){let r;
-    try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),fn==="subirFoto"||fn==="guardarArchivo"||fn==="leerFoto"?120000:30000);
+    try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),fn==="escribir"&&String(a[2]||"").startsWith("vista/")?300000:fn==="subirFoto"||fn==="guardarArchivo"||fn==="leerFoto"?120000:30000);
       const res=await fetch(EXEC,{method:"POST",body:JSON.stringify({fn,args:a}),redirect:"follow",signal:ctl.signal});clearTimeout(to);
       if(!res.ok)throw new Error("HTTP "+res.status);r=await res.json()}
     catch(x){const e=new Error(String(x&&x.message||x));e.code="unavailable";throw e}
@@ -756,7 +756,7 @@ window.addEventListener("error",function(e){ver((e.message||"Error")+(e.lineno?"
     get(k){return new Promise(ok=>{if(!IDB.db){try{return ok(JSON.parse(ls.get("tp_"+k)))}catch(e){return ok(null)}}try{const q=IDB.db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result==null?null:q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}})},
     put(k,v){return new Promise(ok=>{if(!IDB.db){ls.set("tp_"+k,JSON.stringify(v));return ok()}try{const t=IDB.db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>ok();t.onerror=()=>ok()}catch(e){ok()}})}};
   let COLA=[],MAPA={},enviando=false,sinSenal=false,ultimoTexto="";
-  async function cargarCola(){await IDB.abrir();COLA=(await IDB.get("cola"))||[];MAPA=(await IDB.get("mapa"))||{};
+  async function cargarCola(){await IDB.abrir();COLA=((await IDB.get("cola"))||[]).filter(o=>!(o.p&&String(o.p).startsWith("vista/")));IDB.put("cola",COLA);MAPA=(await IDB.get("mapa"))||{};
     COLA.forEach(o=>{if(o.op==="foto")FC[o.id]="data:"+o.tipo+";base64,"+o.b64});pintar()}
   const guardarCola=()=>IDB.put("cola",COLA);
   let guardadoCache=false,tCache=null;
@@ -790,6 +790,7 @@ window.addEventListener("error",function(e){ver((e.message||"Error")+(e.lineno?"
   async function escribir(op,p,d){
     if(!permitido(op,p)){const e=new Error("Tu perfil no puede hacer este cambio.");e.code="permission_denied";throw e}
     if(op==="update"&&!DOCS[p]){const e=new Error("El documento no existe");e.code="invalid_argument";throw e}
+    if(p.startsWith("vista/")){if(SES)run("escribir",SES.token,op,p,conIds(clon(d))).catch(()=>{});return} // las vistas (planillas en vivo) van directo y no hacen fila
     const o={op,p,d:d===undefined?null:conIds(clon(d))};aplicarLocal(o);COLA.push(o);await guardarCola();avisar([p]);pintar();enviar()}
   function docRef(p){return{id:p.split("/").pop(),path:p,
     get:async()=>{if(pendiente(p))return snapDoc(p);try{const r=await run("leer",SES.token,p);if(!pendiente(p)){if(r.exists)DOCS[p]={v:r.v,d:r.d};else delete DOCS[p]}}catch(e){}return snapDoc(p)},
