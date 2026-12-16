@@ -64,7 +64,7 @@ main{max-width:720px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px
 .rpleg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px}.rpleg.ra{background:#fdeac2;border:2px solid #e0a12a}.rpleg.rv{background:#fbe3e1;border:2px solid #d6453a}
 .rpab{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;padding:14px 16px;border:2px solid #e0a12a;background:#fdf3d4;border-radius:14px;font:inherit;color:#5e430a;text-align:left;cursor:pointer}.rpab b{display:block;font-size:18px}.rpab.v{border-color:#d6453a;background:#fbe3e1;color:#7a1f17}.rpab .cap2{color:inherit;opacity:.85}
 .rpcab{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px}
-.rpl{padding:0 12px}.rpi{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.rpi:first-child{border-top:0}.rpi b{display:block;font-size:16px}.rpa{font-size:24px;color:var(--muted)}
+.rpl{padding:0 12px}.sem{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:10px;flex:none;vertical-align:-1px}.sem.r{background:#d6453a}.sem.a{background:#e0a12a}.sem.v{background:#2e8b57}.rpi .semw{display:flex;align-items:center}.fdep>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 2px}.fdep>summary::-webkit-details-marker{display:none}.rpi{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.rpi:first-child{border-top:0}.rpi b{display:block;font-size:16px}.rpa{font-size:24px;color:var(--muted)}
 .rpq{display:flex;align-items:center;gap:8px}.rpq input{flex:1;min-width:0;font-size:28px;font-weight:700;text-align:center;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}.rpm{width:54px;height:54px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:28px;color:var(--ink);cursor:pointer}.rpu{font-size:14px;color:var(--muted);min-width:44px}
 .rpav{display:block;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--ink)}.rpok{text-align:left;padding:10px 12px;border-radius:10px;background:var(--good-soft,#e6f2df)}
 .admlink{align-self:center;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer}
@@ -467,7 +467,7 @@ body::before{background:var(--top)}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.47) · 14 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.48) · 16 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -486,6 +486,7 @@ body::before{background:var(--top)}
     <button class="go sec" id="verLote">Reparto rápido: varios deptos de una vez</button>
     <button class="go sec" id="verCierre">Cierre rápido: cerrar fichas en uso</button>
     <div class="cap2" style="text-align:center">El reparto rápido llena las mismas fichas. Úsalo cuando entregas un total a varios deptos juntos.</div>
+    <details class="rcley"><summary>¿Qué significa cada color?</summary><div id="selLey"></div></details>
     </div>
   </section>
 
@@ -535,12 +536,12 @@ body::before{background:var(--top)}
     <div class="rcbox"><div class="rcseg" id="rcFT"></div><div class="rcpills" id="rcFE"></div><div id="rcRes"></div></div>
     <details class="lst" id="rcLst"><summary>📋 Estado de listados</summary><div id="rcLstB"></div></details>
     <div class="edifs" id="rcGrid"></div>
-    <details class="rcley"><summary>¿Qué significa cada color?</summary><div class="leyenda" id="rcLey"></div></details>
     <h2>2. Etapa a recibir</h2>
     <div class="chips" id="chRecEt"></div>
     <div id="recHist"></div>
     <div id="recForm"></div>
     <div class="cap2">Partidas de prueba. Cada revisión queda archivada en el depto y su PDF se puede descargar cuando quieras. La revisión siguiente trae solo las observaciones pendientes.</div>
+    <details class="rcley"><summary>¿Qué significa cada color?</summary><div class="leyenda" id="rcLey"></div></details>
   </section>
 
   <!-- ADMINISTRACIÓN -->
@@ -937,8 +938,8 @@ function pintarInicio(){const e=$("iniMat");if(!e)return;const r=rol(),D=datosHo
   document.querySelectorAll(".igrid .mm").forEach(b=>{const g=b.dataset.go,i=vis.indexOf(g);b.hidden=i<0;b.style.order=i<0?99:i;b.classList.toggle("prim",g===prim);
     const ic=b.querySelector(".mico");if(ic&&!ic.innerHTML)ic.innerHTML=ICO_M[g];
     if(g===prim&&!b.querySelector(".mtx")){const w=document.createElement("span");w.className="mtx";[...b.querySelectorAll(":scope>b,:scope>span:not(.mtx)")].forEach(x=>w.appendChild(x));b.appendChild(w)}});
-  const L={ADM:[[D.vj,"fichas abiertas hace más de 3 días","ficha abierta hace más de 3 días","bad"],[D.avi,"deptos listos para revisar","depto listo para revisar","bad"],[D.a,"fichas para cerrar","ficha para cerrar","bad"],[D.obs,"observaciones abiertas","observación abierta","acc"],[D.dAtr,"deptos con partidas atrasadas","depto con partidas atrasadas","acc"],[D.fot,"fotos de levantamiento por revisar","foto de levantamiento por revisar","acc"]],
-    SUP:[[D.vj,"fichas abiertas hace más de 3 días","ficha abierta hace más de 3 días","bad"],[D.a,"fichas para cerrar","ficha para cerrar","bad"],[D.u,"fichas en uso","ficha en uso","acc"],[D.obs,"observaciones abiertas","observación abierta","acc"]],
+  const L={ADM:[[D.vj,"fichas sin movimiento hace más de "+DIAS_FICHA+" días","ficha sin movimiento hace más de "+DIAS_FICHA+" días","bad"],[D.avi,"deptos listos para revisar","depto listo para revisar","bad"],[D.a,"fichas para cerrar","ficha para cerrar","bad"],[D.obs,"observaciones abiertas","observación abierta","acc"],[D.dAtr,"deptos con partidas atrasadas","depto con partidas atrasadas","acc"],[D.fot,"fotos de levantamiento por revisar","foto de levantamiento por revisar","acc"]],
+    SUP:[[D.vj,"fichas sin movimiento hace más de "+DIAS_FICHA+" días","ficha sin movimiento hace más de "+DIAS_FICHA+" días","bad"],[D.a,"fichas para cerrar","ficha para cerrar","bad"],[D.u,"fichas en uso","ficha en uso","acc"],[D.obs,"observaciones abiertas","observación abierta","acc"]],
     PT:[[D.dAtr,"deptos con partidas atrasadas","depto con partidas atrasadas","bad"],[D.dObs,"deptos con observaciones","depto con observaciones","acc"]],
     EC:[[D.avi,"deptos listos para revisar","depto listo para revisar","bad"],[D.obs,"observaciones abiertas","observación abierta","bad"],[D.dObs,"deptos con observaciones","depto con observaciones","acc"],[D.fot,"fotos por revisar","foto por revisar","acc"]],
     REV:[[D.avi,"deptos listos para revisar","depto listo para revisar","bad"],[D.obs,"observaciones abiertas","observación abierta","bad"],[D.dObs,"deptos con observaciones","depto con observaciones","acc"],[D.fot,"fotos por revisar","foto por revisar","acc"]]}[r]||[];
@@ -1088,9 +1089,10 @@ function estDep(d,all){const is=!all&&selI.size?[...selI]:INS.map(x=>x.id);let a
   return al?"al":ab?"ab":ce?"ce":""}
 let matTab="rap",TIPV={t:null,q:""};try{matTab=localStorage.getItem("matTab2")||"rap"}catch(e){}
 let RP={t:null,d:null,i:null,q:"",fin:null,mot:"",av:true,bus:"",msg:"",ft:null,fd:null,abOpen:false};
-const DIAS_FICHA=3,diasDesde=f=>f?Math.floor((new Date(hoy()+"T12:00")-new Date(f+"T12:00"))/864e5):null;
+const DIAS_FICHA=5,diasDesde=f=>f?Math.floor((new Date(hoy()+"T12:00")-new Date(f+"T12:00"))/864e5):null;
 const abiertas=d=>INS.map(I=>({I,r:S.reg[d+"|"+I.id]})).filter(x=>x.r&&x.r.dis>0&&!(x.r.con>0));
-const vencida=r=>{const n=diasDesde(r.fd);return n!=null&&n>DIAS_FICHA};
+const ultMov=r=>[r.fd,...(r.ent||[]).map(e=>e.f)].filter(f=>/^\d{4}-\d\d-\d\d$/.test(f||"")).sort().pop()||null; // última entrega: el rojo avisa fichas sin movimiento
+const vencida=r=>{const n=diasDesde(ultMov(r));return n!=null&&n>DIAS_FICHA};
 function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
   const nf=v=>dec(v,v%1?(Number.isInteger(Math.round(v*1000)/100)?1:2):0),uso=(d,i)=>{const r=S.reg[d+"|"+i];return r&&r.dis>0&&!(r.con>0)?r:null};
   const msg="";if(RP.msg){toastOk("✓ "+RP.msg.replace(/^Guardado: /,""));RP.msg=""}
@@ -1104,10 +1106,10 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
     const nT=t=>DEPTOS.filter(d=>d.t===t).reduce((a,d)=>a+abiertas(d.id).length,0),nV=DEPTOS.reduce((a,d)=>a+abiertas(d.id).filter(x=>vencida(x.r)).length,0);
     const nTot=DEPTOS.reduce((a,d)=>a+abiertas(d.id).length,0),det=RP.fd&&depO(RP.fd).t===RP.ft?abiertas(RP.fd):[],nf2=v=>dec(v,v%1?(Number.isInteger(Math.round(v*1000)/100)?1:2):0);
     box.innerHTML=`${msg}<div class="lbl">Registrar entrega · Torre</div><div class="chips" id="rpT"></div>${grilla(RP.t,"re",mEnt)}
-      <button class="rpab${nV?" v":""}" id="rpAb"><span><b>Fichas abiertas</b><span class="cap2">${nTot?nTot+(nTot===1?" ficha abierta":" fichas abiertas")+" en la obra"+(nV?" · "+nV+" hace más de "+DIAS_FICHA+" días":""):"No hay fichas abiertas"}</span></span><span class="rpa">${RP.abOpen?"▴":"▾"}</span></button>
+      <button class="rpab${nV?" v":""}" id="rpAb"><span><b>Fichas abiertas</b><span class="cap2">${nTot?nTot+(nTot===1?" ficha abierta":" fichas abiertas")+" en la obra"+(nV?" · "+nV+" sin movimiento hace más de "+DIAS_FICHA+" días":""):"No hay fichas abiertas"}</span></span><span class="rpa">${RP.abOpen?"▴":"▾"}</span></button>
       ${RP.abOpen?`<div class="chips" id="rpFT"></div>${grilla(RP.ft,"rf",mAb,z=>RP.fd&&depO(RP.fd).t===RP.ft&&depO(RP.fd).piso===z&&det.length?`<div class="card" id="rpDet" style="border:2px solid var(--accent);margin:4px 0 8px"><div class="card-h"><b style="font-size:17px">Depto ${RP.fd.slice(1)} · Torre ${depO(RP.fd).t}</b><span class="cap2">${det.length} ${det.length===1?"abierta":"abiertas"}</span></div>
-        ${det.map(x=>{const n=diasDesde(x.r.fd),v=vencida(x.r);return`<button class="rpi" data-i="${x.I.id}"><span><b>${esc(x.I.c||x.I.n)}</b><span class="cap2">${nf2(x.r.dis)} ${esc(x.I.u)} entregados · ${n==null?"sin fecha de entrega":n===0?"entregado hoy":"hace "+n+(n===1?" día":" días")}${v?' · <b style="color:var(--bad)">revisar</b>':""}</span></span><span class="rpa">›</span></button>`}).join("")}</div>`:"")}
-      <div class="cap2" style="text-align:center"><i class="rpleg ra"></i> fichas abiertas <i class="rpleg rv"></i> abierta hace más de ${DIAS_FICHA} días · el número es cuántas tiene. Toca un depto para ver sus fichas.</div>`:""}`;
+        ${det.map(x=>{const n=diasDesde(ultMov(x.r)),v=vencida(x.r);return`<button class="rpi" data-i="${x.I.id}"><span><b>${esc(x.I.c||x.I.n)}</b><span class="cap2">${nf2(x.r.dis)} ${esc(x.I.u)} entregados · ${n==null?"sin fecha de entrega":n===0?"última entrega hoy":"última entrega hace "+n+(n===1?" día":" días")}${v?' · <b style="color:var(--bad)">revisar</b>':""}</span></span><span class="rpa">›</span></button>`}).join("")}</div>`:"")}
+      `:""}${RP.abOpen?`<details class="rcley"><summary>¿Qué significa cada color?</summary><div class="cap2" style="margin-top:6px"><i class="rpleg ra"></i> fichas abiertas <i class="rpleg rv"></i> sin movimiento hace más de ${DIAS_FICHA} días · el número es cuántas tiene. Toca un depto para ver sus fichas.</div></details>`:""}`;
     chips($("rpT"),TORRES.map(t=>({id:t,label:"T"+t})),it=>it.id===RP.t,it=>{RP.t=it.id;RP.msg="";drawRap(1)});
     $("rpAb").onclick=()=>{RP.abOpen=!RP.abOpen;RP.msg="";drawRap(1);if(RP.abOpen){const g=$("rpFT");if(g)g.scrollIntoView({behavior:"smooth",block:"start"})}};
     if(RP.abOpen)chips($("rpFT"),TORRES.map(t=>{const n=nT(t);return{id:t,label:"T"+t+(n?" ("+n+")":"")}}),it=>it.id===RP.ft,it=>{RP.ft=it.id;RP.fd=null;drawRap(1)});
@@ -1119,12 +1121,18 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
   if(!RP.i){const q=nrm(RP.bus||""),enUso=INS.filter(I=>uso(RP.d,I.id)),frec=INS.filter(I=>esRep(I.id)&&!uso(RP.d,I.id)),
       res=q?INS.filter(I=>nrm(I.n+" "+(I.c||"")+" "+I.g).includes(q)&&(ficha(RP.d,I.id)||uso(RP.d,I.id))).slice(0,12):[];
     const fila=I=>{const r=S.reg[RP.d+"|"+I.id],T=ficha(RP.d,I.id),Sg=esRep(I.id)?repT(de.tipo,I.id):0;return`<button class="rpi" data-i="${I.id}"><span><b>${esc(I.c||I.n)}</b><span class="cap2">${r&&r.con>0?"Cerrada · "+nf(r.con)+" "+esc(I.u):r&&r.dis>0?"En uso · "+nf(r.dis)+" "+esc(I.u)+" entregados":Sg?"Sugerido "+nf(Sg)+" "+esc(I.u):"Teórico "+nf(T)+" "+esc(I.u)}</span></span><span class="rpa">›</span></button>`};
-    box.innerHTML=`${msg}${cab}<input class="txt" id="rpBus" placeholder="Escribe el insumo, por ejemplo yeso" value="${esc(RP.bus)}" autocomplete="off" style="font-size:17px;padding:14px">
+    const conF=INS.map(I=>({I,r:S.reg[RP.d+"|"+I.id]})).filter(x=>x.r&&(x.r.dis>0||x.r.con>0)).map(x=>{const cer=x.r.con>0,n=diasDesde(ultMov(x.r)),rojo=!cer&&vencida(x.r);return{...x,cer,n,c:cer?"v":rojo?"r":"a",o:cer?2:rojo?0:1}}).sort((a,b)=>a.o-b.o||(b.n||0)-(a.n||0));
+    const filaF=x=>{const T=ficha(RP.d,x.I.id),dv=x.cer?desv(T,conEj(T,x.r.con,x.r.mot)):null;return`<button class="rpi" data-i="${x.I.id}"><span class="semw"><i class="sem ${x.c}"></i><span><b>${esc(x.I.c||x.I.n)}</b><span class="cap2">${x.cer?"Ejecutada · "+nf(x.r.con)+" "+esc(x.I.u)+(T?" · desviación "+dv.txt:""):(x.c==="r"?'<b style="color:var(--bad);display:inline">Sin movimiento hace '+x.n+' días</b> · ':"En uso · ")+nf(x.r.dis)+" "+esc(x.I.u)+" entregados"+(x.c==="a"&&x.n!=null?" · última entrega "+(x.n===0?"hoy":"hace "+x.n+(x.n===1?" día":" días")):"")}</span></span></span><span class="rpa">›</span></button>`};
+    const nC=c=>conF.filter(x=>x.c===c).length,resF=[["r","sin movimiento hace más de "+DIAS_FICHA+" días"],["a","en uso"],["v","ejecutadas"]].filter(z=>nC(z[0])).map(z=>`<span style="white-space:nowrap;margin-left:10px"><i class="sem ${z[0]}" style="margin-right:4px"></i>${nC(z[0])}</span>`).join("");
+    const fichasD=conF.length?`<details class="card rpl fdep" id="rpFd"${RP.fdOpen===false?"":" open"}><summary><b style="font-size:16px">Fichas de este depto</b><span class="cap2">${resF} <span class="rpa">▾</span></span></summary>${conF.map(filaF).join("")}</details>`:"";
+    box.innerHTML=`${msg}${cab}<div class="lbl">Registrar otro material</div><input class="txt" id="rpBus" placeholder="Escribe el insumo, por ejemplo yeso" value="${esc(RP.bus)}" autocomplete="off" style="font-size:17px;padding:14px">
       ${q?`<div class="card rpl">${res.length?res.map(fila).join(""):'<div class="cap2" style="padding:10px">No encuentro ese insumo en la ficha de este depto.</div>'}</div>`:
-      `${enUso.length?`<div class="lbl">En uso en este depto</div><div class="card rpl">${enUso.map(fila).join("")}</div>`:""}${frec.length?`<div class="lbl">Frecuentes</div><div class="card rpl">${frec.map(fila).join("")}</div>`:""}`}`;
+      `${fichasD}${frec.length?`<div class="lbl">Frecuentes</div><div class="card rpl">${frec.map(fila).join("")}</div>`:""}`}
+      ${conF.length?`${'<details class="rcley"><summary>¿Qué significa cada color?</summary>'}<div class="cap2" style="margin-top:6px"><i class="sem r" style="margin-right:4px"></i>abierta y sin movimiento hace más de ${DIAS_FICHA} días <i class="sem a" style="margin:0 4px 0 10px"></i>en uso <i class="sem v" style="margin:0 4px 0 10px"></i>ejecutada · el número junto a cada color es cuántas fichas hay</div></details>`:""}`;
     const sb=$("rpBus");sb.oninput=()=>{RP.bus=sb.value;clearTimeout(drawRap.t);drawRap.t=setTimeout(()=>{const pos=sb.selectionStart;drawRap(1);const n=$("rpBus");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},200)};
     $("rpCd").onclick=()=>{RP.d=null;RP.msg="";drawRap(1)};
-    box.querySelectorAll(".rpi").forEach(b=>b.onclick=()=>{RP.i=b.dataset.i;RP.corr=false;RP.q="";RP.fin=null;RP.mot="";RP.av=true;RP.msg="";drawRap(1)});return}
+    box.querySelectorAll(".rpi").forEach(b=>b.onclick=()=>{RP.i=b.dataset.i;RP.corr=false;RP.q="";RP.fin=null;RP.mot="";RP.av=true;RP.msg="";drawRap(1)});
+    {const fd=$("rpFd");if(fd)fd.ontoggle=()=>{RP.fdOpen=fd.open}}return}
   // cierre minimalista de una ficha abierta (entrando desde Fichas abiertas)
   if(RP.corr&&S.reg[RP.d+"|"+RP.i])return drawCorr(box,msg,cab,de);
   {const r0=S.reg[RP.d+"|"+RP.i];if(RP.desdeAb&&r0&&r0.dis>0&&!(r0.con>0))return drawCierreRap(box,msg,cab,de)}
@@ -1158,7 +1166,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
     persist();registrar("Materiales",I.n+", "+lblD(de)+": "+(q?"entregados "+nf(q)+" "+I.u:"sin entrega nueva")+(RP.fin==="si"?" · ficha cerrada con "+nf(tot2):" · en uso ("+nf(tot2)+")"),{k:"reg",key,prev});
     if(RP.fin==="si"&&faltaAv&&RP.av)setHecho(RP.d,I.part,hoy());
     RP.msg="Guardado: "+(I.c||I.n)+" "+(q?nf(q)+" "+I.u+" ":"")+"en el depto "+RP.d.slice(1)+" de la torre "+de.t+(RP.fin==="si"?" · ficha cerrada":" · sigue en uso")+".";
-    if(RP.desdeAb){RP.abOpen=true;RP.ft=de.t;RP.fd=abiertas(RP.d).length?RP.d:null}RP.d=null;RP.i=null;RP.bus="";RP.q="";RP.fin=null;RP.desdeAb=false;drawRap(1);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}}}
+    RP.i=null;RP.bus="";RP.q="";RP.fin=null;RP.desdeAb=false;drawRap(1);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}}}
 const quienSoy=()=>(ME&&ME.nombre||ROLN[rol()]||"").trim();
 const deBodega=r=>r1((r.dis||0)+(r.env||0)+(r.vb||0)+(r.vm||0)-(r.rec||0));
 function movD(d,i){const r=S.reg[d+"|"+i]||{},adic=r1((r.ent||[]).filter(x=>x.mas||x.cierre).reduce((a,x)=>a+(+x.q||0),0)),bod=deBodega(r),grp=(L,k)=>{const o={};L.forEach(m=>o[m[k]]=r1((o[m[k]]||0)+m.q));return Object.entries(o).map(([x,q])=>({d:x,q}))};
@@ -1229,7 +1237,7 @@ function toastOk(t){let e=document.getElementById("toastOk");if(!e){e=document.c
 function drawCorr(box,msg,cab,de){
   const I=ins(RP.i),key=RP.d+"|"+RP.i,r=S.reg[key],u=esc(I.u),nf=v=>dec(v,v%1?1:0),bod=deBodega(r),cerr=r.con>0,mov=(r.rec||0)>0||(r.env||0)>0,
     cq=RP.cq==null?String(bod):RP.cq,nv=r1(+cq||0),dif=r1(nv-bod);
-  const salir=t=>{RP.corr=false;RP.cq=null;RP.cb=0;if(t)RP.msg=t;if(t){if(RP.desdeAb){RP.abOpen=true;RP.ft=de.t;RP.fd=abiertas(RP.d).length?RP.d:null}RP.d=null;RP.i=null;RP.desdeAb=false;RP.cz=null}drawRap(1)};
+  const salir=t=>{RP.corr=false;RP.cq=null;RP.cb=0;if(t)RP.msg=t;if(t){RP.i=null;RP.desdeAb=false;RP.cz=null}drawRap(1)};
   box.innerHTML=`${msg}${cab}<div class="card"><div class="card-h"><b style="font-size:18px">✏ Corregir ficha</b><button class="lnk" id="coX">Volver</button></div>
     ${cerr?"":`<div class="lbl">¿Cuánto se entregó en total desde bodega?</div>
     <div class="rpq"><button class="rpm" data-s="-1" aria-label="Menos">−</button><input type="number" id="coQ" min="0" step="${PASO(I.u)}" inputmode="decimal" value="${esc(cq)}"><span class="rpu">${u}</span><button class="rpm" data-s="1" aria-label="Más">+</button></div>
@@ -1259,7 +1267,7 @@ function drawCierreRap(box,msg,cab,de){
   const cand=DEPTOS.filter(d=>d.t===de.t&&d.id!==RP.d&&!cerr(d.id)).sort((a,b)=>Math.abs(a.piso-de.piso)-Math.abs(b.piso-de.piso)||numD(a)-numD(b));
   const vec=cand.filter(d=>d.piso===de.piso),nomDst=k=>k==="bb"?"Bodega":k==="bm"?"Bodega, malo":k.slice(1)+(k[0]!==de.t?" T"+k[0]:"");
   const origen=`<div class="cap2" style="padding:2px 0 0">Disponible <b>${nf(D)} ${u}</b>${r.rec>0?` · ${nf(bod)} de bodega + ${nf(r.rec)} de otros deptos${recs.length?" ("+[...new Set(recs.map(m=>m.de.slice(1)))].join(", ")+")":""}`:""}</div>`;
-  const back=()=>{RP.cz=null;RP.abOpen=true;RP.ft=de.t;RP.fd=abiertas(RP.d).length?RP.d:null;RP.d=null;RP.i=null;RP.desdeAb=false;drawRap(1);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}};
+  const back=()=>{RP.cz=null;RP.i=null;RP.desdeAb=false;drawRap(1);try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){}};
   if(CZ.modo){const pas=CZ.modo==="pasar";
     box.innerHTML=`${msg}${cab}<div class="card"><div class="card-h"><b style="font-size:18px">${esc(I.n)}</b></div>${origen}
       <div class="lbl" style="margin-top:12px">${pas?"¿Cuánto pasa a otro depto?":"¿Cuánto más se ocupó?"}</div>
@@ -1344,7 +1352,6 @@ function drawSel(){
   box.innerHTML=`<div class="selT"><label for="selTorre">Torre</label><select id="selTorre">${TORRES.map(t=>{const n=DEPTOS.filter(d=>d.t===t&&selD.has(d.id)).length;const na=cnt(t,"al");return`<option value="${t}"${t===pkSel.t?" selected":""}>Torre ${t} · ${DEPTOS.find(d=>d.t===t).ed}${n?" · "+n+" elegidos":""}${na?" · "+na+" alertas":""}</option>`}).join("")}</select></div>
     <div class="edif"><div class="eg">${pisos.map(p=>`<button class="pl plb" data-p="${p}" title="Elegir o quitar todo el piso ${p}">P${p}</button>`+[1,2,3,4,5,6,7,8].map(n=>{const d=dt.find(x=>x.piso===p&&+x.id.slice(1)===p*100+n);if(!d)return'<span class="emp"></span>';
       const e=ES[d.id],et={ab:"en uso, falta cerrar la ficha",ce:"fichas cerradas",al:"Avance terminado pero la ficha sigue en uso"}[e];return`<button class="dp ms${selD.has(d.id)?" on":""}${e==="al"?" al":""}${e==="ce"&&selI.size?" ce":""}" data-d="${d.id}" title="Depto ${d.id.slice(1)} · tipo ${d.tipo}${et?" · "+et:""}">${d.id.slice(1)}<small>${d.tipo}</small>${e==="ce"?(selI.size?'<i class="msk">✓</i>':""):e?`<i class="mse e-${e}"></i>`:""}</button>`}).join("")).join("")}</div>
-    <div class="leyenda" style="padding-top:10px"><span><i style="background:var(--warn);border-radius:50%"></i>En uso, sin cerrar (${cnt(pkSel.t,"ab")+cnt(pkSel.t,"al")})</span><span><i style="background:var(--bad);border-radius:50%"></i>Alerta: Avance terminado y ficha en uso (${cnt(pkSel.t,"al")})</span>${selI.size?`<span><b style="color:var(--good)">✓</b> Ficha ya cerrada, no entregar de nuevo (${cnt(pkSel.t,"ce")})</span>`:""}</div>
     <div class="cap2" style="padding-top:6px">${selI.size?"Colores según los "+selI.size+" insumos elegidos.":"Solo se marcan los deptos que necesitan acción. Elige insumos abajo para ver también cuáles ya tienen la ficha cerrada."} ${cnt(pkSel.t,"uso")?'<button class="lnk" id="selUso">Elegir los '+cnt(pkSel.t,"uso")+' deptos en uso</button>':""}</div>
     <div class="cap2" style="padding-top:8px">Toca un depto para elegirlo. Toca P1, P2… para elegir el piso completo.</div></div>`;
   const su=$("selUso");if(su)su.onclick=()=>{dt.filter(d=>ES[d.id]==="ab"||ES[d.id]==="al").forEach(d=>selD.add(d.id));$("errSel").textContent="";drawSel()};
@@ -1352,6 +1359,7 @@ function drawSel(){
   box.querySelectorAll(".dp[data-d]").forEach(b=>b.onclick=()=>{const d=b.dataset.d;selD.has(d)?selD.delete(d):selD.add(d);$("errSel").textContent="";drawSel()});
   box.querySelectorAll(".plb").forEach(b=>b.onclick=()=>{const L=dt.filter(d=>d.piso===+b.dataset.p),todos=L.every(d=>selD.has(d.id));L.forEach(d=>todos?selD.delete(d.id):selD.add(d.id));$("errSel").textContent="";drawSel()});
   const si=$("selInfo");si.innerHTML=selD.size?"<b>"+selD.size+" deptos elegidos:</b> "+[...selD].map(id=>lblD(DEPTOS.find(d=>d.id===id))).join(", ")+' <button class="lnk" id="selClr">Quitar todos</button>':"Aún no eliges deptos.";
+  {const L=$("selLey");if(L)L.innerHTML=`<div class="leyenda" style="margin-top:6px"><span><i style="background:var(--warn);border-radius:50%"></i>En uso, sin cerrar (${cnt(pkSel.t,"ab")+cnt(pkSel.t,"al")})</span><span><i style="background:var(--bad);border-radius:50%"></i>Alerta: Avance terminado y ficha en uso (${cnt(pkSel.t,"al")})</span>${selI.size?`<span><b style="color:var(--good)">✓</b> Ficha ya cerrada, no entregar de nuevo (${cnt(pkSel.t,"ce")})</span>`:""}</div>`}
   if(selD.size)$("selClr").onclick=()=>{selD.clear();drawSel()};
   const bx=$("chIns");bx.innerHTML="";GINS.forEach(g=>{const L=INS.filter(i=>i.g===g),n=L.filter(i=>selI.has(i.id)).length,todos=n===L.length,dd=document.createElement("details");dd.className="acc";if(accAbierto.has(g))dd.open=true;
     dd.innerHTML=`<summary><span class="axn">${esc(g)}</span><span class="axc${n?" on":""}">${n?n+" de "+L.length+" elegidos":L.length+" insumos"}</span></summary>
@@ -2342,7 +2350,7 @@ function drawAvB(){const box=$("admAvB");if(!box)return;const B=avBloque();
     registrar("Avance","Avance en bloque: torre "+t+nm+", etapa "+AVB.k+": "+B.L.length+" partidas terminadas con la fecha del programa",null);
     AVB.ult={t,prev};AVB.msg="Listo: "+B.L.length+" partidas marcadas en torre "+t+nm+", etapa "+AVB.k+".";refrescar();drawAvB()};
   const u=$("avbUndo");if(u)u.onclick=()=>{const {t,prev}=AVB.ult;AV[t]=prev;persistAv(t);registrar("Avance","Se deshizo el último avance en bloque de la torre "+t,null);AVB.ult=null;AVB.msg="Se deshizo el bloque.";refrescar();drawAvB()}}
-const TEMAS=[{id:"avisos",n:"Deptos listos para revisar",c:"🔔 Deptos listos"},{id:"obs",n:"Observaciones y fotos por revisar",c:"Observaciones"},{id:"fichas",n:"Fichas abiertas hace más de 3 días",c:"Fichas +3 días"},{id:"avance",n:"Deptos con partidas atrasadas",c:"Atrasos de avance"}];
+const TEMAS=[{id:"avisos",n:"Deptos listos para revisar",c:"🔔 Deptos listos"},{id:"obs",n:"Observaciones y fotos por revisar",c:"Observaciones"},{id:"fichas",n:"Fichas sin movimiento hace más de 5 días",c:"Fichas +5 días"},{id:"avance",n:"Deptos con partidas atrasadas",c:"Atrasos de avance"}];
 const TEMAS_BASE={ADM:["avisos","obs","fichas","avance"],EC:["avisos","obs"],REV:["avisos","obs"],SUP:["fichas","obs"],PT:["avisos","obs","fichas","avance"]};
 function drawNot(){const box=$("admNot");if(!box)return;const C=JSON.parse(JSON.stringify(ADM.notif||{})),PF=["SUP","PT","EC","REV","ADM"];C.perfil=C.perfil||{};C.persona=C.persona||{};
   const tP=r=>C.perfil[r]||TEMAS_BASE[r]||[],G=(window.TEPI&&TEPI.gente)||{},PR=(window.TEPI&&TEPI.perfiles)||{},gente=Object.keys(G).map(r=>({r,n:G[r],p:PR[r]||""})).sort((a,b)=>(a.p+a.n).localeCompare(b.p+b.n));
