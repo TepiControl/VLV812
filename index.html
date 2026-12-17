@@ -401,6 +401,7 @@ body::before{background:var(--top)}
 .eqpin{display:grid;place-items:center}.eqpin.ok{background:var(--good)}
 .eqpinr{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;font-size:11px}
 .eqcon{padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.eqcon.cerr{opacity:.65}.eqcon.toastE{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--bad);color:#fff;font-weight:700;font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.camsh{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}.camb{width:100%;background:var(--surface);border-radius:18px 18px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}.camb button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:15px;font:700 17px var(--body);cursor:pointer}.camb .camx{border:0;color:var(--muted);font-weight:600}
 .flash{outline:3px solid var(--accent)}
 .eqresp{margin-top:6px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
 .eqcnew{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:12px}.eqcnew textarea{width:100%;box-sizing:border-box;resize:vertical}
@@ -538,7 +539,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.51) · 17 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.52) · 17 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -1322,6 +1323,10 @@ function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","
 // corregir una ficha mal registrada: total entregado, reabrir o borrar
 // aviso corto abajo de la pantalla que se va solo
 document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("img[data-vf],img.thumb,.plf img");if(im&&!im.closest(".fvw")){e.preventDefault();verFoto(im.currentSrc||im.src)}});
+// Fotos: en el celular, al tocar "＋" o "Levantar con foto" se elige Cámara o Galería (Android a veces abre solo la galería)
+document.addEventListener("click",e=>{const lb=e.target.closest&&e.target.closest("label");if(!lb||!/android|iphone|ipad/i.test(navigator.userAgent))return;const inp=lb.querySelector('input[type=file][data-cam="1"]');if(!inp||e.target===inp)return;
+  e.preventDefault();const sh=document.createElement("div");sh.className="camsh";sh.innerHTML='<div class="camb"><button data-c="cam">📷 Cámara</button><button data-c="gal">🖼 Galería</button><button data-c="no" class="camx">Cancelar</button></div>';document.body.appendChild(sh);
+  sh.onclick=ev=>{const b=ev.target.closest("button");if(!b&&ev.target!==sh)return;sh.remove();if(!b||b.dataset.c==="no")return;if(b.dataset.c==="cam")inp.setAttribute("capture","environment");else inp.removeAttribute("capture");inp.click();setTimeout(()=>inp.removeAttribute("capture"),1500)}},true);
 function toastErr(t){const e=document.createElement("div");e.className="toastE";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
 function toastOk(t){let e=document.getElementById("toastOk");if(!e){e=document.createElement("div");e.id="toastOk";e.setAttribute("role","status");document.body.appendChild(e)}
   e.textContent=t;e.className="on";clearTimeout(toastOk.t);toastOk.t=setTimeout(()=>e.className="",3200)}
