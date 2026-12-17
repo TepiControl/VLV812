@@ -400,7 +400,8 @@ body::before{background:var(--top)}
 .eqpin{position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;border-radius:50% 50% 50% 0;rotate:-45deg;border:2px solid #fff;background:var(--bad);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .eqpin{display:grid;place-items:center}.eqpin.ok{background:var(--good)}
 .eqpinr{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;font-size:11px}
-.eqcon{padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.eqcon.cerr{opacity:.65}.eqcon.flash{outline:3px solid var(--accent)}
+.eqcon{padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.eqcon.cerr{opacity:.65}.eqcon.toastE{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--bad);color:#fff;font-weight:700;font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+.flash{outline:3px solid var(--accent)}
 .eqresp{margin-top:6px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;font-size:14px}
 .eqcnew{margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:12px}.eqcnew textarea{width:100%;box-sizing:border-box;resize:vertical}
 .eqimg{max-width:100%;border-radius:10px;display:block}
@@ -459,9 +460,9 @@ body::before{background:var(--top)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1f3f2;--ink:#13211d;--muted:#46534e;--line:#c6cec9;--accent:#0b2a24;--accent-soft:#e4eeea}}
 :root[data-theme="dark"]{--accent:#5fd39a;--accent-soft:#1d3a32}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#5fd39a;--accent-soft:#1d3a32}
-  :root:not([data-theme="light"]) .chip.on,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .go,:root:not([data-theme="light"]) .lstk2 button.on,:root:not([data-theme="light"]) #v-mat .chip.on,:root:not([data-theme="light"]) #v-ava .chip.on,:root:not([data-theme="light"]) #v-rec .chip.on{color:#0b2a24}
+  :root:not([data-theme="light"]) .chip.on,:root:not([data-theme="light"]) .seg button.on:not(.okb):not(.bad),:root:not([data-theme="light"]) .go,:root:not([data-theme="light"]) .lstk2 button.on,:root:not([data-theme="light"]) #v-mat .chip.on,:root:not([data-theme="light"]) #v-ava .chip.on,:root:not([data-theme="light"]) #v-rec .chip.on{color:#0b2a24}
   :root:not([data-theme="light"]) .bigbtn{border-color:var(--line)}}
-:root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .seg button.on,:root[data-theme="dark"] .go,:root[data-theme="dark"] .card,:root[data-theme="dark"] .bigbtn{color:inherit}
+:root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .seg button.on:not(.okb):not(.bad),:root[data-theme="dark"] .go,:root[data-theme="dark"] .card,:root[data-theme="dark"] .bigbtn{color:inherit}
 body{font-size:17px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 body::before{background:var(--hdr)}
 .top{background:var(--hdr);color:#fff;border-bottom:0;padding-block:14px}
@@ -490,9 +491,11 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .ob2 .tx{font-size:16.5px;font-weight:600;line-height:1.35}.ob2 .sb{font-size:13px;color:var(--muted);margin-top:2px}.lvb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;border:2px solid #2e8b57;border-radius:12px;color:#1f7a4c;font-weight:700;font-size:14.5px;cursor:pointer;background:transparent}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lvb{color:#7de0a8;border-color:#5fd39a}}
 .ob2 .cm{font-size:12px;font-weight:700;color:#1e6b52;background:#e3f1e8;border-radius:999px;padding:2px 9px;display:inline-block;margin-top:6px}.ob2 .ce{background:#fdf3e1;color:#8a5a06}.ob2 .cr{background:#fdecea;color:#a2321f}
 .ofs{display:flex;gap:7px;overflow-x:auto;margin:10px 0 2px 36px;padding-bottom:2px}.ofs .fi{flex:none;width:72px;text-align:center}.ofs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}.ofs small{font-size:10.5px;color:var(--muted);display:block;line-height:1.2;margin-top:2px}
+.fdel{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);background:var(--bad);color:#fff;font-size:12px;line-height:1;cursor:pointer;padding:0}
+.flash{outline:3px solid var(--bad);outline-offset:3px;border-radius:14px;animation:flashk 1.2s ease 2}@keyframes flashk{50%{outline-color:transparent}}
 .ofs .fa{flex:none;width:72px;height:72px;border-radius:10px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--muted);cursor:pointer}
 .oba{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0 36px}.oba .small{font-size:13.5px}
-.fvw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center}.fvw img{max-width:96vw;max-height:88vh;border-radius:8px}
+.fvw{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden}.fvw img{max-width:96vw;max-height:86vh;border-radius:8px;transform-origin:center;user-select:none;-webkit-user-select:none;transition:transform .05s}.fvx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}.fvh{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#cfd8d4;font-size:13px}
 .fed{position:fixed;inset:0;z-index:70;background:#111;display:flex;flex-direction:column;color:#fff}.fed .fh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font:700 16px var(--body)}.fed .fh button{background:none;border:0;color:#fff;font:600 15px var(--body);cursor:pointer;padding:6px}
 .fed .fc{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}.fed canvas{max-width:100%;max-height:100%;touch-action:none}
 .fed .ft{display:flex;justify-content:space-around;padding:8px 6px 4px}.fed .ft button{background:none;border:0;color:#cfd8d4;font:600 11.5px var(--body);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:10px;cursor:pointer}.fed .ft button b{font-size:21px;line-height:1}.fed .ft button.on{background:#2b3c36;color:#fff}
@@ -500,6 +503,8 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .fed .fg{padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px))}.fed .fg button{width:100%;background:var(--hdr2);color:#0b2a24;border:0;border-radius:14px;padding:14px;font:800 16px var(--body);cursor:pointer}.fed input{margin:0 14px 6px;padding:10px 12px;border-radius:10px;border:0;font:16px var(--body)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ltc.tot,:root:not([data-theme="light"]) .plt.on{background:var(--accent-soft)}}
 :root[data-theme="dark"] .ltc.tot,:root[data-theme="dark"] .plt.on{background:var(--accent-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on:not(.okb):not(.bad){background:var(--accent);border-color:var(--accent);color:#0b2a24}}
+:root[data-theme="dark"] .seg button.on:not(.okb):not(.bad){background:var(--accent);border-color:var(--accent);color:#0b2a24}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
 .tabbar button{flex:1;max-width:110px;background:none;border:0;color:var(--muted);font:600 11.5px var(--body);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px}
 .tabbar button svg{width:25px;height:25px}
@@ -533,7 +538,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.50) · 17 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.51) · 17 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -1316,6 +1321,8 @@ function xlsFichas(wb){const H=["Torre","Depto","Tipología","Insumo","Unidad","
   XLSX.utils.book_append_sheet(wb,ws,"Fichas por depto");return L.length}
 // corregir una ficha mal registrada: total entregado, reabrir o borrar
 // aviso corto abajo de la pantalla que se va solo
+document.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest("img[data-vf],img.thumb,.plf img");if(im&&!im.closest(".fvw")){e.preventDefault();verFoto(im.currentSrc||im.src)}});
+function toastErr(t){const e=document.createElement("div");e.className="toastE";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
 function toastOk(t){let e=document.getElementById("toastOk");if(!e){e=document.createElement("div");e.id="toastOk";e.setAttribute("role","status");document.body.appendChild(e)}
   e.textContent=t;e.className="on";clearTimeout(toastOk.t);toastOk.t=setTimeout(()=>e.className="",3200)}
 function drawCorr(box,msg,cab,de){
@@ -1961,7 +1968,15 @@ function comprimir(file,max=1280,q=.72){return new Promise((ok,no)=>{const img=n
   img.onerror=()=>no(new Error("img"));img.src=URL.createObjectURL(file)})}
 const aDataURL=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)});
 const fotoSrc=it=>it.foto?(window.TEPI?TEPI.fotoUrl(it.foto):"/_blob/"+it.foto):(it.fotoData||"");
-function verFoto(src){if(!src)return;const v=document.createElement("div");v.className="fvw";v.innerHTML=`<img src="${src}" alt="Foto">`;v.onclick=()=>v.remove();document.body.appendChild(v)}
+function verFoto(src){if(!src)return;const v=document.createElement("div");v.className="fvw";v.innerHTML=`<img src="${src}" alt="Foto" draggable="false"><button class="fvx" aria-label="Cerrar">✕</button><div class="fvh">Pellizca o toca dos veces para acercar</div>`;document.body.appendChild(v);
+  const im=v.querySelector("img"),P=new Map();let s=1,x=0,y=0,d0=0,s0=1,last=0,mv=false;const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  const lim=()=>{if(s<=1){s=1;x=0;y=0}ap()};
+  v.onpointerdown=e=>{if(e.target.closest(".fvx"))return;v.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=false;if(P.size===2){const [a,b]=[...P.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);s0=s}};
+  v.onpointermove=e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>3)mv=true;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2){const [a,b]=[...P.values()];s=Math.min(6,Math.max(1,s0*Math.hypot(a.x-b.x,a.y-b.y)/d0));ap()}else if(s>1){x+=dx;y+=dy;ap()}};
+  v.onpointerup=v.onpointercancel=e=>{P.delete(e.pointerId);if(P.size)return;lim();const t=Date.now();if(!mv&&!e.target.closest(".fvx")){if(t-last<300){s=s>1?1:2.5;x=0;y=0;ap();last=0}else last=t}};
+  v.onwheel=e=>{e.preventDefault();s=Math.min(6,Math.max(1,s*(e.deltaY<0?1.15:.87)));lim()};
+  v.querySelector(".fvx").onclick=()=>v.remove()}
 // Editor: flecha, círculo, texto y trazo libre sobre la foto. Devuelve la foto marcada (JPEG) o null si se cancela.
 function editarFoto(file){return new Promise(async fin=>{let img;try{const b=await comprimir(file,1600,.9);img=new Image();img.src=URL.createObjectURL(b);await img.decode()}catch(e){fin(null);return}
   const W=img.naturalWidth,H=img.naturalHeight,L=Math.max(4,Math.round(Math.max(W,H)/220)),C=["#e53935","#fdd835","#ffffff","#1e88e5"];let tool="flecha",col=C[0],sh=[],cur=null;
@@ -2010,7 +2025,7 @@ function drawRec(){
       ${its.length?levHtml(l):'<div class="cap2" style="padding:6px 0">Todo quedó levantado. Falta cerrar la etapa para calidad.</div>'}${avBtn}
       <div id="recBtns" style="margin-top:10px"></div></div>`;
     else if(apr)pz=`<div class="card" style="border:2px solid var(--good)"><div class="card-h" style="border:none;padding-bottom:0"><b style="font-size:16px">${PNk?"Etapa cerrada con pendientes no restrictivos":"Etapa aprobada"}</b><span class="pill good">${fCL((S.etapaF[recD]||{})[recK])}</span></div>${rv.length?'<button class="small" id="recActa" style="margin-top:10px">PDF de cierre de la etapa</button>':""}<div id="recExt"></div></div>`;
-    else if(!l)pz=`<div class="card"><div class="card-h"><b style="font-size:16px">Aún no se revisa esta etapa</b></div><div class="cap2" style="padding:4px 0 10px">Al iniciar la revisión 1 se revisan todas las partidas de la etapa.</div>${avBan}${avBtn}<div id="recBtns"></div><div id="recExt"></div></div>`;
+    else if(!l)pz=`<div class="card"><div class="card-h"><b style="font-size:16px">Aún no se revisa esta etapa</b></div>${avBan}${avBtn}<div id="recBtns"></div><div id="recExt"></div></div>`;
     else pz=`<div class="card" style="border:2px solid ${pc?"var(--bad)":"var(--good)"}"><div class="card-h"><b style="font-size:16px">Pendientes de la revisión ${l.rev}</b><span class="pill ${pc?"bad":"good"}">${pc?pc+(pc===1?" abierto":" abiertos"):"sin pendientes"}</span></div>
       <div class="cap2" style="padding:2px 0 6px">Revisión del ${fCL(l.fecha)} · ${esc(l.por)}${l.ext?" · hecha antes de la app":""}</div>${avBan}
       ${its.length?levHtml(l):'<div class="cap2" style="padding:6px 0">Todo quedó levantado. Falta aprobar la etapa.</div>'}${avBtn}
@@ -2167,14 +2182,14 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
       c.innerHTML=`<b>Tienes un borrador de la revisión ${n}</b> guardado el ${new Date(B.t).toLocaleString("es-CL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} (${nGrupos(B.D)} ${B.D.n===1?"partidas o recintos marcados":"ítems marcados"}).<div class="fila" style="margin-top:10px;gap:10px"><button class="go" style="flex:1">Continuar borrador</button><button class="small">Descartar</button></div>`;
       const [bc,bd]=c.querySelectorAll("button");bc.onclick=()=>{draft=conUrl(B.D);drawForm(l)};bd.onclick=()=>{if(!bd.dataset.ok){bd.dataset.ok=1;bd.textContent="Toca de nuevo para descartar";return}IDB.del(kk);c.remove()};wrap.prepend(c)})}return}
   const D=draft,RC=recList(),PA=partRec(recK);let html=`<h2>Revisión ${D.n} ${etChip(recK)}${D.n>1?" · solo pendientes de la revisión "+(D.n-1):""}</h2><div class="cap2" id="recBorr">Lo que marques se guarda solo en este equipo como borrador hasta que guardes la revisión.</div>`;
+  const tiraF=(o,key)=>{const L=[...(o.url?[[o.url,"m"]]:[]),...(o.ext||[]).map((e,i)=>[e.url,i])].filter(z=>z[0]);return`<div class="ofs" style="margin:2px 0 0">${L.map(z=>`<div class="fi" style="position:relative"><img src="${z[0]}" alt="Foto" data-vf="1"><button class="fdel" data-fd="${key}|${z[1]}" aria-label="Quitar foto">✕</button></div>`).join("")}<label class="fa" title="Agregar foto">＋<input type="file" accept="image/*" id="${key}-f" data-cam="1" hidden></label></div>`};
   const selX=(key,suf,v,L,ph,ot,pho)=>{const otra=ot||(v&&!L.includes(v));return`<select id="${key}-${suf}"><option value="">${ph}</option>${L.map(p=>`<option${!otra&&p===v?" selected":""}>${esc(p)}</option>`).join("")}<option value="__otra"${otra?" selected":""}>Otra…</option></select>${otra?`<input class="txt" id="${key}-${suf}o" placeholder="${pho}" value="${esc(v||"")}" style="flex:1;min-width:140px">`:""}`};
   const selP=(key,v,o)=>selX(key,"p",v,PA,"Partida…",o&&o.pOtra,"Escribe la partida");
   const selR=(key,v,o)=>selX(key,"r",v,RC,"Recinto (opcional)",o&&o.rOtra,"Escribe el recinto");
   const obsHtml=(o,key,dim)=>`<div class="obs"><div class="fila" style="flex-wrap:wrap;gap:6px">${dim!=="rec"?selP(key,o.partida,o):""}${dim!=="par"?selR(key,o.recinto,o):""}</div>
     <textarea id="${key}-t" placeholder="Describe la observación">${esc(o.texto)}</textarea>
     <label class="ai" style="border:none;padding:2px 0"><input type="checkbox" id="${key}-h"${o.hab?" checked":""}><span>Se puede levantar con foto</span></label>
-    <div class="fila"><label class="small fb">${o.url?"Cambiar foto":"Tomar o subir foto"}<input type="file" accept="image/*" id="${key}-f" hidden></label><button class="lnk" id="${key}-x">Quitar</button></div>
-    ${o.url?`<img class="thumb" src="${o.url}" alt="Foto de la observación">`:""}</div>`;
+    ${tiraF(o,key)}<button class="lnk" id="${key}-x" style="align-self:flex-start;font-size:13.5px">Quitar esta observación</button></div>`;
   if(D.n===1){html+=recK===FK?`<div class="cap2">Marca cada recinto. Con observación: toca los puntos que no cumplen y agrega foto o nota.</div>`:`<div class="card"><div style="font-size:14px">Revisar por</div><div class="seg" style="padding-top:6px"><button id="mPar" class="${D.modo==="partida"?"on okb":""}">Partida</button><button id="mRec" class="${D.modo==="recinto"?"on okb":""}">Recinto</button></div><div class="cap2" style="padding-top:6px">Cada observación guarda su partida y su recinto. Cambiar el orden borra lo marcado en esta revisión.</div></div>`;
     D.grupos.forEach((g,gi)=>{html+=`<div class="card"><div class="card-h"><b>${esc(g.nombre)}</b></div><div class="seg" style="padding-top:10px">
       <button id="g${gi}-ok" class="${g.estado==="ok"?"on okb":""}">Sin observación</button><button id="g${gi}-ob" class="${g.estado==="ob"?"on bad":""}">Con observación</button>${D.modo==="recinto"||recK===FK?`<button id="g${gi}-na" class="${g.estado==="na"?"on okb":""}">No aplica</button>`:""}</div>
@@ -2186,7 +2201,7 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
       <div style="padding:8px 0;font-size:15px">${esc(it.texto)}</div>${fotoSrc(it)?`<img class="thumb" src="${fotoSrc(it)}" alt="Foto anterior">`:""}
       ${it.viaFoto?'<div class="ok" style="text-align:left">Levantada con foto, aceptada por el administrador.</div>':`<div class="seg" style="padding-top:10px"><button id="v${ii}-lv" class="${it.estado==="lv"?"on okb":""}">Levantada</button><button id="v${ii}-pe" class="${it.estado==="pe"?"on bad":""}">Sigue pendiente</button></div>`}
       ${it.estado==="pe"?`<div class="obs" style="margin-top:10px"><textarea id="v${ii}-c" placeholder="Comentario (opcional)">${esc(it.comentario)}</textarea>
-      <div class="fila"><label class="small fb">${it.url?"Cambiar foto nueva":"Foto nueva (opcional)"}<input type="file" accept="image/*" id="v${ii}-f" hidden></label></div>${it.url?`<img class="thumb" src="${it.url}" alt="Foto nueva">`:""}</div>`:""}</div>`});
+      ${tiraF(it,"v"+ii)}</div>`:""}</div>`});
     D.nuevas.forEach((o,oi)=>html+=`<div class="card"><div class="card-h"><b>Observación nueva</b></div>${obsHtml(o,"n"+oi,"ambos")}</div>`);
     html+=`<button class="small" id="addNueva" style="align-self:flex-start">+ Observación nueva</button>`}
   let por="";try{por=localStorage.getItem("rec812por")||""}catch(e){}
@@ -2199,7 +2214,8 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
   const ataObs=(o,key,onX)=>{q(key+"-t").oninput=e=>{o.texto=e.target.value;err("")};if(q(key+"-h"))q(key+"-h").onchange=e=>{o.hab=e.target.checked};if(q(key+"-p"))q(key+"-p").onchange=e=>{const v=e.target.value;if(v==="__otra"){o.pOtra=true;o.partida="";drawForm(l);const i=q(key+"-po");if(i)i.focus();return}o.pOtra=false;o.partida=v;err("");drawForm(l)};
     if(q(key+"-r"))q(key+"-r").onchange=e=>{const v=e.target.value;if(v==="__otra"){o.rOtra=true;o.recinto="";drawForm(l);const i=q(key+"-ro");if(i)i.focus();return}o.rOtra=false;o.recinto=v;drawForm(l)};
     if(q(key+"-po"))q(key+"-po").oninput=e=>{o.partida=e.target.value.trim();err("")};if(q(key+"-ro"))q(key+"-ro").oninput=e=>{o.recinto=e.target.value.trim()};
-    q(key+"-f").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{o.blob=await comprimir(f);if(o.url)URL.revokeObjectURL(o.url);o.url=URL.createObjectURL(o.blob);drawForm(l)}catch(x){err("No se pudo leer la foto. Prueba con otra imagen.")}};
+    q(key+"-f").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const b=await editarFoto(f);if(!b)return;const bl=await comprimir(b);if(!o.blob){o.blob=bl;o.url=URL.createObjectURL(bl)}else{o.ext=o.ext||[];o.ext.push({blob:bl,url:URL.createObjectURL(bl)})}guardarBorrador();drawForm(l)}catch(x){err("No se pudo leer la foto. Prueba con otra imagen.")}};
+    box.querySelectorAll(`[data-fd^="${key}|"]`).forEach(b=>b.onclick=()=>{const w=b.dataset.fd.split("|")[1];if(w==="m"){if(o.ext&&o.ext.length){const n=o.ext.shift();o.blob=n.blob;o.url=n.url}else{o.blob=null;o.url=null}}else o.ext.splice(+w,1);guardarBorrador();drawForm(l)});
     q(key+"-x").onclick=onX};
   const cambiaModo=m=>{if(D.modo===m)return;D.porModo=D.porModo||{};D.porModo[D.modo]=D.grupos;D.modo=m;D.grupos=D.porModo[m]||mkGrupos(m);guardarBorrador();drawForm(l)};
   if(D.n===1){if(q("mPar")){q("mPar").onclick=()=>cambiaModo("partida");q("mRec").onclick=()=>cambiaModo("recinto")}
@@ -2211,7 +2227,8 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
       if(g.estado==="ob"){g.obs.forEach((o,oi)=>ataObs(o,"g"+gi+"o"+oi,()=>{g.obs.splice(oi,1);if(!g.obs.length)g.estado=null;drawForm(l)}));q("g"+gi+"-add").onclick=()=>{g.obs.push(nueva(g));drawForm(l)}}});
     D.nuevas.forEach((o,oi)=>ataObs(o,"n"+oi,()=>{D.nuevas.splice(oi,1);drawForm(l)}));q("addNueva").onclick=()=>{D.nuevas.push({partida:"",recinto:"",texto:"",blob:null,url:null});drawForm(l)}}
   else{D.prev.forEach((it,ii)=>{if(!it.viaFoto){q("v"+ii+"-lv").onclick=()=>{it.estado="lv";err("");drawForm(l)};q("v"+ii+"-pe").onclick=()=>{it.estado="pe";err("");drawForm(l)}}
-      if(it.estado==="pe"){q("v"+ii+"-c").oninput=e=>it.comentario=e.target.value;q("v"+ii+"-f").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{it.blob=await comprimir(f);it.url=URL.createObjectURL(it.blob);drawForm(l)}catch(x){err("No se pudo leer la foto.")}}}});
+      if(it.estado==="pe"){q("v"+ii+"-c").oninput=e=>it.comentario=e.target.value;q("v"+ii+"-f").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const b=await editarFoto(f);if(!b)return;const bl=await comprimir(b);if(!it.blob){it.blob=bl;it.url=URL.createObjectURL(bl)}else{it.ext=it.ext||[];it.ext.push({blob:bl,url:URL.createObjectURL(bl)})}guardarBorrador();drawForm(l)}catch(x){err("No se pudo leer la foto.")}};
+        box.querySelectorAll(`[data-fd^="v${ii}|"]`).forEach(b=>b.onclick=()=>{const w=b.dataset.fd.split("|")[1];if(w==="m"){if(it.ext&&it.ext.length){const n=it.ext.shift();it.blob=n.blob;it.url=n.url}else{it.blob=null;it.url=null}}else it.ext.splice(+w,1);guardarBorrador();drawForm(l)})}});
     D.nuevas.forEach((o,oi)=>ataObs(o,"n"+oi,()=>{D.nuevas.splice(oi,1);drawForm(l)}));
     q("addNueva").onclick=()=>{D.nuevas.push({partida:"",recinto:"",texto:"",blob:null,url:null});drawForm(l)}}
   q("recPor").oninput=e=>{D.por=e.target.value;err("")};if(q("recHabT"))q("recHabT").onclick=()=>{const L=todasObs(),t=L.every(o=>o.hab);L.forEach(o=>o.hab=!t);guardarBorrador();drawForm(l)};
@@ -2220,26 +2237,31 @@ function drawForm(l){const box=$("recForm");box.innerHTML="";const rb=$("recBtns
   q("recSave").onclick=()=>guardarRevision(l)}
 
 async function guardarRevision(l){const D=draft,box=$("recForm"),err=t=>{box.querySelector("#recErr").textContent=t};
+  // si falta algo: mensaje y la pantalla baja a lo primero que falta (de arriba hacia abajo)
+  const falta=(t,sel)=>{err(t);const el=sel&&box.querySelector(sel);const c=el?(el.closest(".obs")||el.closest(".card")||el):box.querySelector("#recErr");box.querySelectorAll(".flash").forEach(x=>x.classList.remove("flash"));
+    if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),2600)}if(el&&el.focus&&/TEXTAREA|INPUT|SELECT/.test(el.tagName))setTimeout(()=>el.focus({preventScroll:true}),400);toastErr&&toastErr(t)};
   const por=(D.por??box.querySelector("#recPor").value).trim();
-  if(D.n===1){if(D.grupos.some(g=>!g.estado))return err(D.modo==="partida"?"Marca todas las partidas como sin o con observación":"Marca todos los recintos: sin observación, con observación o no aplica");
-    if(D.grupos.some(g=>g.estado==="ob"&&g.obs.some(o=>!o.texto.trim())))return err("Escribe el texto de cada observación");
-    if(D.modo==="recinto"&&D.grupos.some(g=>g.estado==="ob"&&g.obs.some(o=>!o.partida)))return err("Elige la partida de cada observación");
-    if((D.nuevas||[]).some(o=>!o.texto.trim()))return err("Escribe el texto de cada observación fuera de la lista");if((D.nuevas||[]).some(o=>!o.partida))return err("Elige o escribe la partida de cada observación fuera de la lista")}
-  else{if(D.prev.some(it=>!it.estado))return err("Marca cada pendiente como levantada o sigue pendiente");
-    if(D.nuevas.some(o=>!o.texto.trim()))return err("Escribe el texto de cada observación nueva");if(D.nuevas.some(o=>!o.partida))return err("Elige la partida de cada observación nueva")}
-  if(!por)return err("Escribe quién hace la revisión");
+  const fo=(arr,f)=>{for(let i=0;i<arr.length;i++){const r=f(arr[i],i);if(r)return r}return null};
+  let F=null;
+  if(D.n===1){F=fo(D.grupos,(g,gi)=>!g.estado?[D.modo==="partida"?"Falta marcar esta partida: sin o con observación":"Falta marcar este recinto: sin observación, con observación o no aplica","#g"+gi+"-ok"]
+      :g.estado==="ob"?fo(g.obs,(o,oi)=>!o.texto.trim()?["Falta escribir el texto de esta observación","#g"+gi+"o"+oi+"-t"]:D.modo==="recinto"&&!o.partida?["Falta elegir la partida de esta observación","#g"+gi+"o"+oi+"-p"]:null):null)
+    ||fo(D.nuevas||[],(o,oi)=>!o.texto.trim()?["Falta escribir el texto de esta observación","#n"+oi+"-t"]:!o.partida?["Falta elegir la partida de esta observación","#n"+oi+"-p"]:null)}
+  else{F=fo(D.prev,(it,ii)=>!it.estado?["Falta marcar este pendiente: levantada o sigue pendiente","#v"+ii+"-lv"]:null)
+    ||fo(D.nuevas,(o,oi)=>!o.texto.trim()?["Falta escribir el texto de esta observación nueva","#n"+oi+"-t"]:!o.partida?["Falta elegir la partida de esta observación nueva","#n"+oi+"-p"]:null)}
+  if(F)return falta(F[0],F[1]);
+  if(!por)return falta("Escribe quién hace la revisión","#recPor");
   try{localStorage.setItem("rec812por",por)}catch(e){}
   const btn=box.querySelector("#recSave");btn.disabled=true;btn.textContent="Guardando fotos y revisión…";
-  try{const items=[],lev=[],okP=[],na=[],habs=[];
+  try{const items=[],lev=[],okP=[],na=[],habs=[],extF=async o=>{const r=[];for(const e of o.ext||[])if(e.blob){const f=await subirFoto(e.blob);r.push({foto:f.foto||null,fotoData:f.fotoData||null,f:hoy(),por:ME.uid})}return r.length?{fotos:r}:{}};
     if(D.n===1){for(const g of D.grupos){if(g.estado==="ok"){okP.push(g.nombre);continue}if(g.estado==="na"){na.push(g.nombre);continue}
-        for(const o of g.obs){const iid=rid();if(o.hab)habs.push(iid);items.push({id:iid,partida:o.partida,recinto:o.recinto||"",texto:o.texto.trim(),desde:1,...(o.blob?await subirFoto(o.blob):{})})}}
-      for(const o of D.nuevas||[]){const iid=rid();if(o.hab)habs.push(iid);items.push({id:iid,partida:o.partida,recinto:o.recinto||"",texto:o.texto.trim(),desde:1,...(o.blob?await subirFoto(o.blob):{})})}}
-    else{for(const it of D.prev){const base={id:it.id,partida:it.partida,recinto:it.recinto||"",texto:it.texto,desde:it.desde};if(it.foto)base.foto=it.foto;if(it.fotoData)base.fotoData=it.fotoData;
+        for(const o of g.obs){const iid=rid();if(o.hab)habs.push(iid);items.push({id:iid,partida:o.partida,recinto:o.recinto||"",texto:o.texto.trim(),desde:1,...(o.blob?await subirFoto(o.blob):{}),...await extF(o)})}}
+      for(const o of D.nuevas||[]){const iid=rid();if(o.hab)habs.push(iid);items.push({id:iid,partida:o.partida,recinto:o.recinto||"",texto:o.texto.trim(),desde:1,...(o.blob?await subirFoto(o.blob):{}),...await extF(o)})}}
+    else{for(const it of D.prev){const base={id:it.id,partida:it.partida,recinto:it.recinto||"",texto:it.texto,desde:it.desde};if(it.foto)base.foto=it.foto;if(it.fotoData)base.fotoData=it.fotoData;if(it.fotos)base.fotos=it.fotos;
         if(it.estado==="lv"){lev.push({partida:it.partida,recinto:it.recinto||"",texto:it.texto,desde:it.desde,via:it.viaFoto?"foto":"terreno"});continue}
         if(it.comentario.trim())base.comentario=it.comentario.trim();
-        if(it.blob){const f=await subirFoto(it.blob);if(f.foto)base.fotoNueva=f.foto;if(f.fotoData)base.fotoNuevaData=f.fotoData}
+        if(it.blob){const f=await subirFoto(it.blob);if(f.foto)base.fotoNueva=f.foto;if(f.fotoData)base.fotoNuevaData=f.fotoData}{const x2=await extF(it);if(x2.fotos)base.fotos=[...(base.fotos||[]),...x2.fotos]}
         items.push(base)}
-      for(const o of D.nuevas){const iid=rid();if(o.hab)habs.push(iid);items.push({id:iid,partida:o.partida,recinto:o.recinto||"",texto:o.texto.trim(),desde:D.n,...(o.blob?await subirFoto(o.blob):{})})}}
+      for(const o of D.nuevas){const iid=rid();if(o.hab)habs.push(iid);items.push({id:iid,partida:o.partida,recinto:o.recinto||"",texto:o.texto.trim(),desde:D.n,...(o.blob?await subirFoto(o.blob):{}),...await extF(o)})}}
     const doc={depto:recD,etapa:recK,rev:D.n,fecha:hoy(),por,modo:D.n===1?D.modo:(l&&l.modo)||"partida",items,levantadas:lev,okPartidas:okP,noAplica:na,...(recQ?{cal:true}:{})};
     const id=revIdOf(doc);if(S.avisos[avisoK(recD,recK)]){delete S.avisos[avisoK(recD,recK)];S.avisos={...S.avisos};persist()}await guardarRec(id,doc);for(const h of habs)await guardarLev(levId(id,h),{rev:id,item:h,d:recD,etapa:recK,hab:true});
     await registrar("Revisiones",dNom(recD)+" etapa "+recK+": revisión "+(recQ?"de calidad ":"")+D.n+" guardada ("+items.length+" pendientes)",{k:"rev",id});
@@ -3175,7 +3197,6 @@ function atarLev(l){const box=$("recHist"),rI=revIdOf(l),nom=dNom(recD)+" etapa 
   box.querySelectorAll("[data-fl]").forEach(inp=>inp.onchange=async e=>{const f=e.target.files[0];if(!f)return;const id=inp.dataset.fl,x=LEV[id]||{};
     try{const bl=await comprimir(f),up=await subirFoto(bl),doc={...x,estado:"enviada",fe:hoy(),por:ME.uid,foto:up.foto||null,fotoData:up.fotoData||null,mot:null};
       await cambiarLev(id,doc,nom+" · "+tituloIt(it(id))+": se envió foto de levantamiento");drawRec()}catch(x2){err("No se pudo subir la foto. Revisa la conexión.")}});
-  box.querySelectorAll("img[data-vf]").forEach(im=>im.onclick=()=>verFoto(im.src));
   box.querySelectorAll("[data-af]").forEach(inp=>inp.onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const bl=await editarFoto(f);if(!bl)return;
     try{const up=await subirFoto(bl),prev=clon(REC[rI]),doc=clon(REC[rI]),x=doc.items.find(y=>y.id===inp.dataset.af);if(!x)return;x.fotos=[...(x.fotos||[]),{foto:up.foto||null,fotoData:up.fotoData||null,f:hoy(),por:ME.uid}];
       await guardarRec(rI,doc);await registrar("Fotos",nom+" · "+tituloIt(x)+": se agregó una foto",{k:"rec",id:rI,prev});drawRec()}catch(x2){err("No se pudo guardar la foto. Revisa la conexión.")}});
