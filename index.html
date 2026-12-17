@@ -9,7 +9,7 @@
 <meta charset="utf-8">
 <title>Tepi Control - VLV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: app de una columna pensada para celular, con barra superior fija y tarjetas por depto e insumo */
 :root{
@@ -303,6 +303,16 @@ body::before{background:var(--top)}
 .traza{padding:0 0 8px;color:var(--ink)}
 #toastOk{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100% - 32px);background:var(--accent);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 4px 16px #0003;opacity:0;pointer-events:none;transition:.25s;z-index:99}
 #toastOk.on{opacity:1;transform:translate(-50%,0)}
+.pltl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px}.plt .ic{font-size:24px}.plt b{font-size:15px}.plt .n{font-size:26px;font-weight:800;line-height:1}.plt .n.r{color:var(--bad)}.plt.on{border:2px solid var(--accent);background:#eef5f1}.plt small{color:var(--muted);font-size:12px}
+.plc{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10px}.plh{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line)}.plh b{font-size:15.5px}
+.plx{padding:10px 14px 0;font-size:15px}.plg{padding:2px 14px 0;font-size:12.5px;color:var(--muted)}.plf{display:flex;gap:8px;padding:10px 14px}.plf>div{flex:1}.plf img{width:100%;height:110px;object-fit:cover;border-radius:10px;background:var(--line);display:block}.plf small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+.plbt{display:flex;gap:8px;padding:4px 14px 14px;flex-wrap:wrap}.plbt button{flex:1;padding:11px;border-radius:12px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}.plbt .ok{background:var(--accent);color:#fff;border:1px solid var(--accent)}.plbt .no{background:var(--surface);color:var(--bad);border:1px solid #d9b3ad}.plbt input{flex-basis:100%;margin-top:2px}
+.plr{display:flex;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:12px 14px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.plr:first-child{border-top:0}.plr .m{flex:1}.plr b{font-size:15px;display:block}.plr small{font-size:13px;color:var(--muted)}.plr .ch{color:var(--muted);font-size:20px}
+.smf{width:13px;height:13px;border-radius:50%;margin-right:12px;flex:none;display:inline-block}.smf.v{background:#2e8b57}.smf.a{background:#e0a12a}.smf.r{background:#d6453a}
+.lstk2{display:flex;gap:6px;flex-wrap:wrap;padding:12px 12px 4px}.lstk2 button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:14px;cursor:pointer}.lstk2 button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ltc{margin:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}.ltc.tot{background:#f1eee6}.lth{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:12px 14px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.lth b{font-size:17px}.lth .ch{color:var(--muted)}
+.ltn{display:flex;padding:8px 14px 0}.ltn div{flex:1}.ltn .n{font-size:22px;font-weight:800}.ltn .n.r{color:var(--bad)}.ltn small{display:block;font-size:11.5px;color:var(--muted)}.ltbar{height:8px;border-radius:6px;background:#eee8dc;margin:10px 14px 14px;overflow:hidden;display:flex}.ltbar i{display:block;height:100%}
+.ltd{border-top:1px solid var(--line)}.ltd .plr{padding:11px 14px}.ltob{padding:4px 14px 10px 39px}.ltob div{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.ltob div small{display:block;color:var(--muted);font-size:12px}.ltx{display:flex;gap:14px;padding:10px 14px 12px;border-top:1px solid var(--line);font-size:14px}
 .lst{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .lst>summary{cursor:pointer;padding:12px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between}.lst>summary::after{content:"▾";color:var(--muted)}.lst[open]>summary::after{content:"▴"}.lst>summary::-webkit-details-marker{display:none}
 .lstk{padding:0 10px 10px}.lstk button.w{flex:2 1 0;font-size:13px}
@@ -442,6 +452,42 @@ body::before{background:var(--top)}
 .pzav{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#2f9e5b;color:#fff;font-weight:700;font-size:13px;margin-left:-4px;border:2px solid var(--surface)}
 .pzt tr.pzhd td,.pzt td.pzhn{background:#e9ecef;color:#5f676b;font-size:18px;font-weight:700;text-align:center;min-width:0!important;height:auto;padding:4px 8px}
 .pzcald.fuera{background:#fafaf8}.pzcald.dom{background:#fbf6f4}.pzcald.hoy{background:#e3eef6;color:#1f5f8b}
+
+/* ===== Tema "Terreno" (V1.49): letra Inter, alto contraste y menú abajo ===== */
+:root{--display:"Inter",system-ui,-apple-system,sans-serif;--body:"Inter",system-ui,-apple-system,sans-serif;--mono:"Inter",system-ui,-apple-system,sans-serif;--hdr:#0b2a24;--hdr2:#7de0a8}
+:root:not([data-theme="dark"]){--bg:#f1f3f2;--ink:#13211d;--muted:#46534e;--line:#c6cec9;--accent:#0b2a24;--accent-soft:#e4eeea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#5fd39a;--hdr:#0b2a24}}
+body{font-size:17px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+body::before{background:var(--hdr)}
+.top{background:var(--hdr);color:#fff;border-bottom:0;padding-block:14px}
+.top h1{font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff}
+.top .tag{color:var(--hdr2);font-weight:600;font-size:12.5px;font-family:var(--body)}
+.back{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:12px;font-weight:600;padding:8px 12px}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.card{border:1.5px solid #2b3c36;border-radius:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{border-color:var(--line)}}
+.card-h b,.bigbtn b{font-weight:800;letter-spacing:-.02em}
+.chip{border:2px solid var(--accent);font-weight:600}
+.seg button{border:2px solid var(--line);border-radius:12px;font-weight:600}
+.seg button.on{border-color:var(--accent)}
+.go{border-radius:14px;font-weight:800;letter-spacing:-.01em}
+.pill{font-family:var(--body);font-weight:700}
+.pill.good{background:var(--good);color:#fff}.pill.bad{background:var(--bad);color:#fff}
+.bigbtn{border:1.5px solid #2b3c36;border-radius:18px}
+.cap2,.lbl{letter-spacing:0}
+/* menú abajo */
+#rpT,#rpFT{flex-wrap:nowrap;gap:5px}#rpT .chip,#rpFT .chip{flex:1;min-width:0;padding:8px 0;text-align:center}
+#v-mat .chip.on,#v-ava .chip.on,#v-rec .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.trow{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin-bottom:8px}.trow .trl{font:700 12px var(--body);color:var(--muted);letter-spacing:.04em;margin-right:4px}.trow .chip{flex:1;min-width:0;padding:8px 0;text-align:center;position:relative}
+.trn{position:absolute;top:-7px;right:-4px;font-style:normal;font-size:10.5px;line-height:16px;min-width:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:#fff;border:1.5px solid var(--surface)}.trn.r{background:var(--bad)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+.tabbar button{flex:1;max-width:110px;background:none;border:0;color:var(--muted);font:600 11.5px var(--body);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px}
+.tabbar button svg{width:25px;height:25px}
+.tabbar button.on{color:var(--accent)}.tabbar button.on svg{stroke-width:2.4}
+.tabbar button .bd{position:absolute;margin-left:22px;margin-top:-2px;background:var(--bad);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;min-width:16px;line-height:16px}
+.tabmas{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:21;background:var(--surface);border:1.5px solid #2b3c36;border-radius:16px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.tabmas button{background:none;border:0;text-align:left;padding:12px 14px;font:600 16px var(--body);color:var(--ink);border-radius:10px;cursor:pointer}
+.tabmas button:active{background:var(--accent-soft)}
 </style>
 
 <header class="top">
@@ -467,7 +513,7 @@ body::before{background:var(--top)}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.48) · 16 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.49) · 17 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -534,6 +580,7 @@ body::before{background:var(--top)}
   <section id="v-rec" hidden style="display:flex;flex-direction:column;gap:14px">
     <h2>1. Estado de los deptos</h2>
     <div class="rcbox"><div class="rcseg" id="rcFT"></div><div class="rcpills" id="rcFE"></div><div id="rcRes"></div></div>
+    <div id="rcPL"></div>
     <details class="lst" id="rcLst"><summary>📋 Estado de listados</summary><div id="rcLstB"></div></details>
     <div class="edifs" id="rcGrid"></div>
     <h2>2. Etapa a recibir</h2>
@@ -869,6 +916,8 @@ window.addEventListener("error",function(e){ver((e.message||"Error")+(e.lineno?"
 })();
 </script>
 
+<nav class="tabbar" id="tabbar" hidden></nav>
+<div class="tabmas" id="tabMas" hidden></div>
 <script>
 const NUEVO=true;
 const PNRAB=new Set();let RVSAB=false;
@@ -1009,11 +1058,27 @@ const extQ=(r,t)=>r1(((r&&r.ext)||[]).filter(x=>!t||x.t===t).reduce((a,x)=>a+(+x
 function desv(t,c){if(!c)return{txt:"Sin consumo",cls:"neu"};if(!t)return{txt:"No aplica",cls:"neu"};const v=(t-c)/t*100;return{txt:(v>0?"+":"")+v.toFixed(1)+"%",cls:v<0?"bad":"good"}}
 
 let tendI="yeso",selD=new Set(),selI=new Set(),avaD=null,resI="todos",hist=[];
+const TAB_ICO={inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  ava:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
+  mat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>',
+  mas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'};
+const TAB_DE={fichas:"mat",lote:"mat",cierre:"mat",piz:"mas",eq:"mas",res:"mas",adm:"mas"};
+function pintarTabs(){const bar=$("tabbar");if(!bar)return;if(typeof ME==="undefined"||!ME||!ME.rol){bar.hidden=true;return}
+  const r=rol(),vis={ADM:["mat","ava","rec","eq","res"],SUP:["mat","rec","ava"],PT:["ava","rec","mat"],EC:["rec","ava","mat"],REV:["rec","ava","mat"]}[r]||["mat","ava","rec"];
+  const base=["ava","rec","mat"].filter(k=>vis.includes(k)),mas=[["eq","Equipo"],["res","Resumen"]].filter(x=>vis.includes(x[0])).concat(ME.rol==="ADM"?[["adm","Administración"]]:[]);
+  const items=[["inicio","Inicio"]].concat(base.map(k=>[k,{ava:"Avance",rec:"Recepción",mat:"Materiales"}[k]])).concat(mas.length?[["mas","Más"]]:[]);
+  const act=TAB_DE[cur]||cur;
+  bar.innerHTML=items.map(([k,n])=>`<button data-tab="${k}" class="${act===k?"on":""}" aria-label="${n}">${TAB_ICO[k]}<span>${n}</span></button>`).join("");bar.hidden=false;
+  const M=$("tabMas");M.innerHTML=mas.map(([k,n])=>`<button data-tab="${k}">${n}</button>`).join("");
+  bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.tab;if(k==="mas"){M.hidden=!M.hidden;return}M.hidden=true;if(k!==cur)show(k)});
+  M.querySelectorAll("button").forEach(b=>b.onclick=()=>{M.hidden=true;show(b.dataset.tab)})}
+document.addEventListener("click",e=>{const M=$("tabMas");if(M&&!M.hidden&&!e.target.closest("#tabMas")&&!e.target.closest('[data-tab="mas"]'))M.hidden=true});
 const VIEWS={inicio:"Tepi Control VLV",mat:"Materiales",fichas:"Fichas",lote:"Reparto rápido",cierre:"Cierre rápido",ava:"Avance",rec:"Recepción de etapa",piz:"Pizarras",eq:"Equipo",res:"Resumen",adm:"Administración"};
 function show(v,push=true){if((v==="adm"||v==="res")&&ME.rol!=="ADM")v="inicio";
   if(push&&cur)hist.push(cur);cur=v;
   for(const k in VIEWS)$("v-"+k).hidden=k!==v;
-  $("ttl").textContent=VIEWS[v];if(v!=="ava"&&typeof drawSheet==="function"){rgSel=null;drawSheet()}$("back").hidden=v==="inicio";
+  $("ttl").textContent=VIEWS[v];try{pintarTabs()}catch(e){}if(v!=="ava"&&typeof drawSheet==="function"){rgSel=null;drawSheet()}$("back").hidden=v==="inicio"||(!$("tabbar").hidden&&["mat","ava","rec","eq","res","adm"].includes(v));
   ({mat:drawSel,fichas:drawFichas,lote:drawLote,cierre:drawCierre,ava:drawAva,res:drawRes,rec:drawRec,piz:drawPiz,eq:()=>{if(rol()!=="ADM"){show("inicio");return}drawEq()},adm:drawAdm})[v]?.();try{pzPresencia();pzPintarOn()}catch(e){}
   window.scrollTo(0,0);
 }
@@ -1349,13 +1414,13 @@ function drawSel(){
   $("matReg").hidden=matTab!=="reg";$("matTip").hidden=matTab!=="tip";$("matRap").hidden=matTab!=="rap";if(matTab==="tip"){drawTip();return}if(matTab==="rap"){drawRap();return}
   if(!pkSel.t)pkSel.t=TORRES[0];const box=$("chDeptos"),dt=DEPTOS.filter(d=>d.t===pkSel.t),pisos=[...new Set(dt.map(d=>d.piso))].sort((a,b)=>b-a);
   const ES={};DEPTOS.forEach(d=>ES[d.id]=estDep(d.id));const cnt=(t,e)=>DEPTOS.filter(d=>d.t===t&&(e==="uso"?(ES[d.id]==="ab"||ES[d.id]==="al"):ES[d.id]===e)).length;
-  box.innerHTML=`<div class="selT"><label for="selTorre">Torre</label><select id="selTorre">${TORRES.map(t=>{const n=DEPTOS.filter(d=>d.t===t&&selD.has(d.id)).length;const na=cnt(t,"al");return`<option value="${t}"${t===pkSel.t?" selected":""}>Torre ${t} · ${DEPTOS.find(d=>d.t===t).ed}${n?" · "+n+" elegidos":""}${na?" · "+na+" alertas":""}</option>`}).join("")}</select></div>
+  box.innerHTML=`<div class="trow"><span class="trl">TORRE</span>${TORRES.map(t=>{const n=DEPTOS.filter(d=>d.t===t&&selD.has(d.id)).length,na=cnt(t,"al");return`<button class="chip${t===pkSel.t?" on":""}" data-st="${t}" title="Torre ${t} · ${DEPTOS.find(d=>d.t===t).ed}">${t}${n?`<i class="trn">${n}</i>`:na?'<i class="trn r">!</i>':""}</button>`}).join("")}</div>
     <div class="edif"><div class="eg">${pisos.map(p=>`<button class="pl plb" data-p="${p}" title="Elegir o quitar todo el piso ${p}">P${p}</button>`+[1,2,3,4,5,6,7,8].map(n=>{const d=dt.find(x=>x.piso===p&&+x.id.slice(1)===p*100+n);if(!d)return'<span class="emp"></span>';
       const e=ES[d.id],et={ab:"en uso, falta cerrar la ficha",ce:"fichas cerradas",al:"Avance terminado pero la ficha sigue en uso"}[e];return`<button class="dp ms${selD.has(d.id)?" on":""}${e==="al"?" al":""}${e==="ce"&&selI.size?" ce":""}" data-d="${d.id}" title="Depto ${d.id.slice(1)} · tipo ${d.tipo}${et?" · "+et:""}">${d.id.slice(1)}<small>${d.tipo}</small>${e==="ce"?(selI.size?'<i class="msk">✓</i>':""):e?`<i class="mse e-${e}"></i>`:""}</button>`}).join("")).join("")}</div>
     <div class="cap2" style="padding-top:6px">${selI.size?"Colores según los "+selI.size+" insumos elegidos.":"Solo se marcan los deptos que necesitan acción. Elige insumos abajo para ver también cuáles ya tienen la ficha cerrada."} ${cnt(pkSel.t,"uso")?'<button class="lnk" id="selUso">Elegir los '+cnt(pkSel.t,"uso")+' deptos en uso</button>':""}</div>
     <div class="cap2" style="padding-top:8px">Toca un depto para elegirlo. Toca P1, P2… para elegir el piso completo.</div></div>`;
   const su=$("selUso");if(su)su.onclick=()=>{dt.filter(d=>ES[d.id]==="ab"||ES[d.id]==="al").forEach(d=>selD.add(d.id));$("errSel").textContent="";drawSel()};
-  $("selTorre").onchange=e=>{pkSel.t=e.target.value;drawSel()};
+  box.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{pkSel.t=b.dataset.st;drawSel()});
   box.querySelectorAll(".dp[data-d]").forEach(b=>b.onclick=()=>{const d=b.dataset.d;selD.has(d)?selD.delete(d):selD.add(d);$("errSel").textContent="";drawSel()});
   box.querySelectorAll(".plb").forEach(b=>b.onclick=()=>{const L=dt.filter(d=>d.piso===+b.dataset.p),todos=L.every(d=>selD.has(d.id));L.forEach(d=>todos?selD.delete(d.id):selD.add(d.id));$("errSel").textContent="";drawSel()});
   const si=$("selInfo");si.innerHTML=selD.size?"<b>"+selD.size+" deptos elegidos:</b> "+[...selD].map(id=>lblD(DEPTOS.find(d=>d.id===id))).join(", ")+' <button class="lnk" id="selClr">Quitar todos</button>':"Aún no eliges deptos.";
@@ -1953,17 +2018,41 @@ let rcT="todo",rcE="todas",LST={k:0,t:null,d:null};
 function lstData(k){const out=[];TORRES.forEach(t=>{const dt=DEPTOS.filter(d=>d.t===t),en=k===FK?dt.filter(d=>revs(d.id,FK).length):dt.filter(d=>estD(d.id)==="E"+k);if(!en.length)return;
   const ab=en.map(d=>{const rv=revs(d.id,k),l=rv[rv.length-1],apr=k===FK?!!(S.fun||{})[d.id]:(S.etapa[d.id]??-1)>=k;if(!l||apr)return null;const its=l.items.filter(it=>!levAcept(revIdOf(l),it.id));return its.length?{d,l,its}:null}).filter(Boolean).sort((a,b)=>+a.d.id-b.d.id);
   out.push({t,en:en.length,ab,obs:ab.reduce((a,x)=>a+x.its.length,0)})});return out}
+const semD=n=>n==null?"v":n>5?"r":n>3?"a":"v",haceD=n=>n==null?"sin fecha":n===0?"hoy":n===1?"hace 1 día":"hace "+n+" días";
+let PL={v:null,rech:null};
+function drawPL(){const box=$("rcPL");if(!box)return;if(!(puede("revision")||rol()==="ADM")){box.innerHTML="";return}
+  const F=Object.entries(LEV).filter(([id,x])=>x&&x.estado==="enviada").map(([id,x])=>{const r=REC[x.rev],it=r&&r.items.find(i=>i.id===x.item);return r&&it?{id,x,r,it}:null}).filter(Boolean).sort((a,b)=>(a.x.fe||"").localeCompare(b.x.fe||""));
+  const A=Object.entries(S.avisos||{}).map(([k,v])=>{const [d,kk,q]=k.split("|"),et=+kk,dp=DEPTOS.find(z=>z.id===d),rv=revs(d,et,!!q),l=rv[rv.length-1],n=diasDesde(v&&v.f);return dp?{k,d,dp,et,q:!!q,v:v||{},n,obs:l?pendCount(l):0}:null}).filter(Boolean).sort((a,b)=>(b.n??-1)-(a.n??-1));
+  const nR=A.filter(a=>semD(a.n)==="r").length;
+  const tile=(id,ic,t,n,sub,rojo)=>`<button class="plt${PL.v===id?" on":""}" data-pl="${id}"><span class="ic">${ic}</span><span class="n${rojo?" r":""}">${n}</span><b>${t}</b><small>${sub}</small></button>`;
+  let h=`<div class="lbl">Por levantar</div><div class="pltl">${tile("fot","📷","Fotos por revisar",F.length,F.length?"toca para revisar":"nada pendiente",false)}${tile("avi","🔔","Deptos avisados",A.length,nR?nR+" hace más de 5 días":A.length?"del más atrasado al más nuevo":"nada pendiente",nR>0)}</div>`;
+  const src=x=>x.foto?"/_blob/"+x.foto:(x.fotoData||"");
+  if(PL.v==="fot")h+=F.length?F.map(f=>{const dp=depO(f.r.depto);return`<div class="plc"><div class="plh"><b>T${dp.t} · Depto ${f.r.depto.slice(1)} · ${f.r.etapa===FK?"Func.":"E"+f.r.etapa}</b><small class="cap2">enviada ${haceD(diasDesde(f.x.fe))}</small></div>
+      <div class="plx">${esc(f.it.texto)}</div><div class="plg">${esc([f.it.partida,f.it.recinto].filter(Boolean).join(" · "))}</div>
+      <div class="plf"><div>${fotoSrc(f.it)?`<img src="${fotoSrc(f.it)}" alt="Foto de la observación">`:'<div style="height:110px;border-radius:10px;background:var(--line);display:flex;align-items:center;justify-content:center" class="cap2">sin foto</div>'}<small>Observación</small></div><div>${src(f.x)?`<img src="${src(f.x)}" alt="Foto de levantamiento">`:""}<small>Levantamiento</small></div></div>
+      <div class="plbt"><button class="no" data-plr="${f.id}">✕ Rechazar</button><button class="ok" data-pla="${f.id}">✓ Aceptar</button>${PL.rech===f.id?`<input class="txt" data-plm="${f.id}" placeholder="¿Por qué se rechaza? (toca Rechazar de nuevo)">`:""}</div></div>`}).join(""):`<div class="plc"><div class="plr cap2" style="cursor:default">No hay fotos de levantamiento por revisar.</div></div>`;
+  if(PL.v==="avi")h+=`<div class="plc">${A.length?A.map(a=>`<button class="plr" data-pld="${a.k}"><i class="smf ${semD(a.n)}"></i><span class="m"><b>T${a.dp.t} · ${a.d.slice(1)} · ${a.et===FK?"Func.":"E"+a.et}${a.q?" · calidad":""}</b><small>Avisado ${haceD(a.n)}${a.obs?" · "+a.obs+" obs":""}${a.v.por?" · "+esc(a.v.por):""}</small></span><span class="ch">›</span></button>`).join(""):'<div class="plr cap2" style="cursor:default">No hay deptos avisados.</div>'}</div>`;
+  h+=`<div class="err" id="plE"></div>`;box.innerHTML=h;
+  box.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{PL.v=PL.v===b.dataset.pl?null:b.dataset.pl;PL.rech=null;drawPL()});
+  const nomF=f=>dNom(f.r.depto)+" etapa "+f.r.etapa+" · "+tituloIt(f.it);
+  box.querySelectorAll("[data-pla]").forEach(b=>b.onclick=async()=>{const f=F.find(z=>z.id===b.dataset.pla);try{b.disabled=true;await cambiarLev(f.id,{...LEV[f.id],estado:"aceptada",fr:hoy(),rp:ME.uid},nomF(f)+": levantamiento con foto aceptado");toastOk("Levantamiento aceptado: sale del listado");drawRec()}catch(e){$("plE").textContent="No se pudo guardar. Revisa la conexión."}});
+  box.querySelectorAll("[data-plr]").forEach(b=>b.onclick=async()=>{const id=b.dataset.plr;if(PL.rech!==id){PL.rech=id;drawPL();const i=box.querySelector(`[data-plm="${id}"]`);if(i)i.focus();return}
+    const f=F.find(z=>z.id===id),mo=((box.querySelector(`[data-plm="${id}"]`)||{}).value||"").trim();if(!mo){$("plE").textContent="Escribe por qué se rechaza, así quien sube la foto sabe qué corregir.";return}
+    try{await cambiarLev(id,{...LEV[id],estado:"rechazada",mot:mo,fr:hoy(),rp:ME.uid},nomF(f)+": foto de levantamiento rechazada");PL.rech=null;toastOk("Foto rechazada");drawRec()}catch(e){$("plE").textContent="No se pudo guardar. Revisa la conexión."}});
+  box.querySelectorAll("[data-pld]").forEach(b=>b.onclick=()=>{const a=A.find(z=>z.k===b.dataset.pld);if(draft&&!confirmarSalir())return;recD=a.d;recK=a.et;recQ=a.q;draft=null;recAviso="";drawRec();try{$("chRecEt").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}})}
 function drawLst(){const box=$("rcLstB");if(!box)return;const det=$("rcLst");if(!det.dataset.b){det.dataset.b=1;det.ontoggle=()=>{if(det.open)drawLst()}}if(!det.open)return;
   const K=funVis?[...ETAPAS,FK]:ETAPAS;if(!K.includes(LST.k))LST.k=0;const k=LST.k,D=lstData(k),T={en:0,ab:0,obs:0};D.forEach(x=>{T.en+=x.en;T.ab+=x.ab.length;T.obs+=x.obs});
   const col2=k===FK?"Deptos revisados":"Deptos en E"+k;
-  box.innerHTML=`<div class="rcseg lstk"><span class="rcl">Etapa</span>${K.map(x=>`<button class="${x===k?"on":""}${x===FK?" w":""}" data-lk="${x}">${x===FK?"🔧 Func.":"E"+x}</button>`).join("")}</div>
-  ${D.length?`<table class="lstt"><colgroup><col style="width:17%"><col style="width:25%"><col style="width:27%"><col style="width:23%"><col style="width:8%"></colgroup><tr><th>Torre</th><th>${col2}</th><th>Con listado abierto</th><th>Obs. pendientes</th><th></th></tr>
-  ${D.map(x=>`<tr class="${LST.t===x.t?"on":""}${x.ab.length?" lk":""}" data-lt="${x.t}"><td>T${x.t}</td><td>${x.en}</td><td>${x.ab.length}</td><td class="${x.obs?"r":""}">${x.obs}</td><td>${x.ab.length?(LST.t===x.t?"▾":"▸"):""}</td></tr>${LST.t===x.t&&x.ab.length?`<tr class="lstd"><td colspan="5">
-    <div class="lstx"><span>${x.ab.length} depto${x.ab.length>1?"s":""} · ${x.obs} observaci${x.obs>1?"ones":"ón"}</span><span><button class="small" data-lx="pdf">⬇ PDF</button> <button class="small" data-lx="xls">⬇ Excel</button></span></div><div class="err" id="lstE" style="text-align:left"></div>
-    ${x.ab.map(a=>`<div class="lstdp"><button class="lstdh" data-ld="${a.d.id}"><b>${a.d.id.slice(1)}</b><i>${a.its.length}</i><span>${LST.d===a.d.id?"▾":"▸"}</span></button>${LST.d===a.d.id?a.its.map(it=>`<div class="lsto">${esc([it.recinto,it.partida].filter(Boolean).join(" · "))}${it.recinto||it.partida?" · ":""}${esc(it.texto)}</div>`).join("")+`<button class="lnk lsta" data-la="${a.d.id}">Abrir en recepción</button>`:""}</div>`).join("")}</td></tr>`:""}`).join("")}
-  ${D.length>1?`<tr class="tot"><td>Total</td><td>${T.en}</td><td>${T.ab}</td><td class="${T.obs?"r":""}">${T.obs}</td><td></td></tr>`:""}</table>`:`<div class="cap2" style="padding:10px 2px">No hay deptos ${k===FK?"con revisión de funcionalidad":"en etapa "+k}.</div>`}`;
+  const nE=k===FK?"revisados":"en E"+k,card=(x,tot)=>{const sin=Math.max(0,x.en-x.ab.length),ab=tot?x.ab:x.ab.length,pa=x.en?Math.round(ab/x.en*100):0,abierto=!tot&&LST.t===x.t;
+      return`<div class="ltc${tot?" tot":""}">${tot?`<div class="lth" style="cursor:default"><b>Total${k===FK?" funcionalidad":" etapa "+k}</b></div>`:`<button class="lth" data-lt="${x.t}"><b>Torre ${x.t}</b><span class="ch">${x.ab.length?(abierto?"▾":"▸"):""}</span></button>`}
+      <div class="ltn"><div><span class="n">${x.en}</span><small>deptos ${nE}</small></div><div><span class="n">${ab}</span><small>con listado</small></div><div><span class="n${x.obs?" r":""}">${x.obs}</span><small>obs pendientes</small></div></div>
+      <div class="ltbar"><i style="width:${pa}%;background:#e0a12a"></i><i style="width:${100-pa}%;background:#2e8b57"></i></div>
+      ${abierto&&x.ab.length?`<div class="ltd">${x.ab.map(a=>{const n=diasDesde(a.l.fecha);return`<button class="plr" data-ld="${a.d.id}"><i class="smf ${semD(n)}"></i><span class="m"><b>${a.d.id.slice(1)}</b><small>${a.its.length} obs · listado ${haceD(n)}</small></span><span class="ch">${LST.d===a.d.id?"▾":"›"}</span></button>${LST.d===a.d.id?`<div class="ltob">${a.its.map(it=>`<div>${esc(it.texto)}<small>${esc([it.partida,it.recinto].filter(Boolean).join(" · "))}</small></div>`).join("")}<button class="lnk lsta" data-la="${a.d.id}" style="margin:6px 0 0">Abrir en recepción</button></div>`:""}`}).join("")}
+        <div class="ltx"><span class="cap2">Descargar torre ${x.t}:</span><button class="lnk" data-lx="pdf">PDF</button><button class="lnk" data-lx="xls">Excel</button></div><div class="err" id="lstE" style="text-align:left;padding:0 14px"></div></div>`:""}</div>`};
+  box.innerHTML=`<div class="lstk2">${K.map(x=>`<button class="${x===k?"on":""}" data-lk="${x}">${x===FK?"🔧 Func.":"E"+x}</button>`).join("")}</div>
+  ${D.length?card({en:T.en,ab:T.ab,obs:T.obs},true)+(D.filter(x=>x.ab.length).map(x=>card(x,false)).join("")||`<div class="cap2" style="padding:4px 14px 10px">Ninguna torre tiene listados abiertos en ${k===FK?"funcionalidad":"etapa "+k}.</div>`):`<div class="cap2" style="padding:10px 14px">No hay deptos ${k===FK?"con revisión de funcionalidad":"en etapa "+k}.</div>`}<div style="height:4px"></div>`;
   box.querySelectorAll("[data-lk]").forEach(b=>b.onclick=()=>{LST.k=+b.dataset.lk;LST.t=null;LST.d=null;drawLst()});
-  box.querySelectorAll("tr.lk[data-lt]").forEach(r=>r.onclick=()=>{LST.t=LST.t===r.dataset.lt?null:r.dataset.lt;LST.d=null;drawLst()});
+  box.querySelectorAll("[data-lt]").forEach(r=>r.onclick=()=>{const x=D.find(z=>z.t===r.dataset.lt);if(!x||!x.ab.length)return;LST.t=LST.t===r.dataset.lt?null:r.dataset.lt;LST.d=null;drawLst()});
   box.querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{LST.d=LST.d===b.dataset.ld?null:b.dataset.ld;drawLst()});
   box.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>{if(draft&&!confirmarSalir())return;recD=b.dataset.la;recK=k;recQ=false;draft=null;recAviso="";drawRec();try{$("chRecEt").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}});
   box.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>lstExport(k,LST.t,b.dataset.lx))}
@@ -1998,7 +2087,7 @@ function drawEdif(){
   $("rcFun").onclick=()=>{funVis=!funVis;try{localStorage.setItem("funVis",funVis?"1":"0")}catch(e){}if(!funVis&&LST.k===FK)LST.k=0;drawRec()};
   $("rcFE").querySelectorAll("[data-re]").forEach(b=>b.onclick=()=>{rcE=rcE===b.dataset.re?"todas":b.dataset.re;drawRec()});
   $("rcRes").innerHTML=`<div class="cap2">${N} deptos${rcE!=="todas"?` · se destacan ${nOk} · <button class="lnk" id="rcVerT">ver todos</button>`:" · toca un estado para destacarlo"}</div>`;
-  const vt=$("rcVerT");if(vt)vt.onclick=()=>{rcE="todas";drawRec()};drawLst();
+  const vt=$("rcVerT");if(vt)vt.onclick=()=>{rcE="todas";drawRec()};drawPL();drawLst();
   $("rcGrid").innerHTML=ts.map(t=>{const dt=DEPTOS.filter(d=>d.t===t),pisos=[...new Set(dt.map(d=>d.piso))].sort((a,b)=>b-a);
     return`<div class="edif"><div class="card-h" style="padding-bottom:6px"><b>Torre ${t} · ${dt[0].ed}</b><span class="tag">${dt.filter(d=>estD(d.id)==="RF").length} de ${dt.length} en RF</span></div><div class="eg">${pisos.map(p=>`<span class="pl">P${p}</span>`+[1,2,3,4,5,6,7,8].map(n=>{
       const d=dt.find(x=>x.piso===p&&+x.id.slice(1)===p*100+n);if(!d)return'<span class="emp"></span>';const e=estD(d.id),o=pendD(d.id),pn=pendNR(d.id);
@@ -2936,7 +3025,7 @@ async function nombres(ids){const out={};ids.forEach(i=>out[i]=i==="local"?"Prue
   if(ME.nombre&&!out[ME.uid])out[ME.uid]=ME.nombre;return out}
 function pintarPerfil(){const q=$("quien");if(q)q.textContent=(ME.nombre?ME.nombre+". ":"")+"Entraste con perfil "+ROLN[ME.rol]+(verComo?". Estás probando la app como "+ROLN[verComo]+".":".");
   const b=$("vcBan");if(b){b.hidden=!verComo;b.textContent=verComo?"Estás viendo la app como "+ROLN[verComo]+". Vuelve a tu perfil en Administración, sección Perfiles.":""}
-  $("btnAdm").hidden=ME.rol!=="ADM";iniCache.v=null;try{pintarInicio()}catch(e){}}
+  $("btnAdm").hidden=ME.rol!=="ADM";iniCache.v=null;try{pintarInicio()}catch(e){}try{pintarTabs()}catch(e){}}
 let perT=null;
 async function drawPerf(){const box=$("admPerf");if(!box)return;const R=ADM.roles||{lista:{},ecAutoriza:false},L=R.lista||{},ids=Object.keys(L),nm=await nombres(ids);
   box.innerHTML=`<div style="font-size:14px">Tu perfil: <b>${ROLN[ME.rol]}</b>${ME.dueno?" (dueña de la app)":""}</div>
@@ -3028,8 +3117,9 @@ function levHtml(l){const rI=revIdOf(l);
       ${st==="rechazada"&&x.mot?`<div class="cap2" style="color:var(--bad)">Motivo del rechazo: ${esc(x.mot)}</div>`:""}
       <div class="fila">${rol()==="ADM"&&st!=="aceptada"&&st!=="enviada"?`<button class="small" data-hab="${id}" data-it="${it.id}">${x.hab?"Quitar permiso de foto":"Permitir levantar con foto"}</button>`:""}
       ${x.hab&&puede("subirFoto")&&st!=="aceptada"&&st!=="enviada"?`<label class="small fb">Subir foto de levantamiento<input type="file" accept="image/*" data-fl="${id}" hidden></label>`:""}
-      ${st==="enviada"&&(rol()==="ADM"||rol()==="REV")?`<button class="small hecho" data-acep="${id}">Aceptar levantamiento</button><input class="txt" data-mot="${id}" placeholder="Motivo si rechazas" style="flex:1;min-width:150px"><button class="small" data-rech="${id}">Rechazar</button>`:""}</div></div>`},N3=3,its=l.items;
-  return`<div style="display:flex;flex-direction:column;gap:8px">${its.slice(0,N3).map((it,i)=>one(it,i)).join("")}${its.length>N3?`<details class="vtodo"><summary class="lnk" style="padding:4px 0;cursor:pointer;list-style:none">Ver ${its.length-N3} pendiente${its.length-N3>1?"s":""} más ▾</summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">${its.slice(N3).map((it,i)=>one(it,i+N3)).join("")}</div></details>`:""}<div class="err" id="levErr"></div></div>`}
+      ${st==="enviada"&&(rol()==="ADM"||rol()==="REV")?`<button class="small hecho" data-acep="${id}">Aceptar levantamiento</button><input class="txt" data-mot="${id}" placeholder="Motivo si rechazas" style="flex:1;min-width:150px"><button class="small" data-rech="${id}">Rechazar</button>`:""}</div></div>`},N3=3,its=l.items.filter(it=>!levAcept(rI,it.id));
+  const nLv=l.items.length-its.length;
+  return`<div style="display:flex;flex-direction:column;gap:8px">${nLv?`<div class="cap2">✓ ${nLv} levantada${nLv>1?"s":""} con foto: ${nLv>1?"salieron":"salió"} del listado y ${nLv>1?"quedan registradas":"queda registrada"} en la próxima revisión.</div>`:""}${its.slice(0,N3).map((it,i)=>one(it,i)).join("")}${its.length>N3?`<details class="vtodo"><summary class="lnk" style="padding:4px 0;cursor:pointer;list-style:none">Ver ${its.length-N3} pendiente${its.length-N3>1?"s":""} más ▾</summary><div style="display:flex;flex-direction:column;gap:8px;padding-top:8px">${its.slice(N3).map((it,i)=>one(it,i+N3)).join("")}</div></details>`:""}<div class="err" id="levErr"></div></div>`}
 function atarLev(l){const box=$("recHist"),rI=revIdOf(l),nom=dNom(recD)+" etapa "+recK,err=t=>{const e=$("levErr");if(e)e.textContent=t};
   const it=id=>l.items.find(x=>levId(rI,x.id)===id);
   box.querySelectorAll("[data-hab]").forEach(b=>b.onclick=async()=>{const id=b.dataset.hab,x=LEV[id]||{rev:rI,item:b.dataset.it,d:recD,etapa:recK};
