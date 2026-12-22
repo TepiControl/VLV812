@@ -506,6 +506,8 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 :root[data-theme="dark"] .ltc.tot,:root[data-theme="dark"] .plt.on{background:var(--accent-soft)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on:not(.okb):not(.bad){background:var(--accent);border-color:var(--accent);color:#0b2a24}}
 :root[data-theme="dark"] .seg button.on:not(.okb):not(.bad){background:var(--accent);border-color:var(--accent);color:#0b2a24}
+.admtil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.admtil button{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 4px;font:700 13.5px var(--body);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.admtil button span{font-size:24px}.admtil button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.admgr{display:flex;flex-direction:column;gap:10px}.admsec{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.admsec>summary{list-style:none;cursor:pointer;padding:15px 16px;font:700 16px var(--body);display:flex;justify-content:space-between;align-items:center}.admsec>summary::-webkit-details-marker{display:none}.admsec>summary::after{content:"›";font-size:22px;color:var(--muted);transition:transform .15s}.admsec[open]>summary::after{transform:rotate(90deg)}.admsec[open]>summary{border-bottom:1px solid var(--line)}.admin{display:flex;flex-direction:column;gap:10px;padding:12px}.admin>.card{border:0;padding:0;background:none}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
 .tabbar button{flex:1;max-width:110px;background:none;border:0;color:var(--muted);font:600 11.5px var(--body);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px}
 .tabbar button svg{width:25px;height:25px}
@@ -539,7 +541,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.53) · 22 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.54) · 22 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -620,7 +622,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   <section id="v-piz" hidden></section>
   <section id="v-eq" hidden></section>
   <section id="v-adm" hidden style="display:flex;flex-direction:column;gap:12px">
-    <div class="note">Solo tú ves esta sección. Lo que cargues aquí actualiza la app para todos.</div>
+    <div class="admtil" id="admTil"></div>
     <h2>Perfiles</h2>
     <div class="card" id="admPerf"></div>
     <h2>1. Programa de terminaciones</h2>
@@ -1099,11 +1101,23 @@ function pintarTabs(){const bar=$("tabbar");if(!bar)return;if(typeof ME==="undef
   bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.tab;if(k==="mas"){M.hidden=!M.hidden;return}M.hidden=true;if(k!==cur)show(k)});
   M.querySelectorAll("button").forEach(b=>b.onclick=()=>{M.hidden=true;show(b.dataset.tab)})}
 document.addEventListener("click",e=>{const M=$("tabMas");if(M&&!M.hidden&&!e.target.closest("#tabMas")&&!e.target.closest('[data-tab="mas"]'))M.hidden=true});
+// Administración ordenada: grupos con botones grandes y cada sección plegable (se arma una vez a partir de los títulos)
+const ADMG=[["car","📥","Cargar datos",/Reporte de OC|Vales de iConstruye|Programa de terminaciones/],["mat","📦","Materiales",/Asociar códigos|Vales vs fichas|Conteo de stock|Fichas: Teórico|corrección por daño/],["obra","🏗","Obra",/Ritmo por partida|Torres liberadas|Avance en bloque|Recintos para revisar/],["eq","👥","Equipo",/Perfiles|Notificaciones/],["otr","🧰","Otros",/./]];
+let admG="car";
+function ordenarAdm(){const V=$("v-adm");if(!V||V.dataset.ord)return;V.dataset.ord=1;const kids=[...V.children].filter(e=>e.id!=="admTil");const secs=[];let cur=null;
+  kids.forEach(e=>{if(e.tagName==="H2"){cur={t:e.textContent.replace(/^\d+\.\s*/,"").trim(),n:[]};secs.push(cur);e.remove()}else if(cur)cur.n.push(e)});
+  const box={};ADMG.forEach(g=>{const d=document.createElement("div");d.className="admgr";d.dataset.g=g[0];V.appendChild(d);box[g[0]]=d});
+  const ord=t=>/Reporte de OC/.test(t)?0:/Vales de iConstruye/.test(t)?1:2;
+  secs.sort((a,b)=>ord(a.t)-ord(b.t)).forEach(x=>{const g=ADMG.find(g=>g[3].test(x.t))[0],d=document.createElement("details");d.className="admsec";if(/Reporte de OC/.test(x.t))d.open=true;
+    d.innerHTML=`<summary>${esc(x.t)}</summary>`;const w=document.createElement("div");w.className="admin";x.n.forEach(n=>w.appendChild(n));d.appendChild(w);box[g].appendChild(d)});
+  pintaAdmTil()}
+function pintaAdmTil(){const T=$("admTil");if(!T)return;T.innerHTML=ADMG.map(g=>`<button class="${admG===g[0]?"on":""}" data-ag="${g[0]}"><span>${g[1]}</span>${g[2]}</button>`).join("");
+  T.querySelectorAll("[data-ag]").forEach(b=>b.onclick=()=>{admG=b.dataset.ag;pintaAdmTil()});document.querySelectorAll("#v-adm .admgr").forEach(d=>d.hidden=d.dataset.g!==admG)}
 const VIEWS={inicio:"Tepi Control VLV",mat:"Materiales",fichas:"Fichas",lote:"Reparto rápido",cierre:"Cierre rápido",ava:"Avance",rec:"Recepción de etapa",piz:"Pizarras",eq:"Equipo",res:"Resumen",adm:"Administración"};
 function show(v,push=true){if((v==="adm"||v==="res")&&ME.rol!=="ADM")v="inicio";
   if(push&&cur)hist.push(cur);cur=v;
   for(const k in VIEWS)$("v-"+k).hidden=k!==v;
-  $("ttl").textContent=VIEWS[v];try{pintarTabs()}catch(e){}if(v!=="ava"&&typeof drawSheet==="function"){rgSel=null;drawSheet()}$("back").hidden=v==="inicio"||(!$("tabbar").hidden&&["mat","ava","rec","eq","res","adm"].includes(v));
+  $("ttl").textContent=VIEWS[v];try{pintarTabs()}catch(e){}if(v==="adm")try{ordenarAdm()}catch(e){}if(v!=="ava"&&typeof drawSheet==="function"){rgSel=null;drawSheet()}$("back").hidden=v==="inicio"||(!$("tabbar").hidden&&["mat","ava","rec","eq","res","adm"].includes(v));
   ({mat:drawSel,fichas:drawFichas,lote:drawLote,cierre:drawCierre,ava:drawAva,res:drawRes,rec:drawRec,piz:drawPiz,eq:()=>{if(rol()!=="ADM"){show("inicio");return}drawEq()},adm:drawAdm})[v]?.();try{pzPresencia();pzPintarOn()}catch(e){}
   window.scrollTo(0,0);
 }
