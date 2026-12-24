@@ -508,6 +508,31 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 :root[data-theme="dark"] .seg button.on:not(.okb):not(.bad){background:var(--accent);border-color:var(--accent);color:#0b2a24}
 .admtil{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.admtil button{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 4px;font:700 13.5px var(--body);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.admtil button span{font-size:24px}.admtil button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
 .admgr{display:flex;flex-direction:column;gap:10px}.admsec{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.admsec>summary{list-style:none;cursor:pointer;padding:15px 16px;font:700 16px var(--body);display:flex;justify-content:space-between;align-items:center}.admsec>summary::-webkit-details-marker{display:none}.admsec>summary::after{content:"›";font-size:22px;color:var(--muted);transition:transform .15s}.admsec[open]>summary::after{transform:rotate(90deg)}.admsec[open]>summary{border-bottom:1px solid var(--line)}.admin{display:flex;flex-direction:column;gap:10px;padding:12px}.admin>.card{border:0;padding:0;background:none}
+.rg-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.rg-k>div{background:var(--surface-2,var(--bg));border-radius:12px;padding:10px 12px}.rg-k span{display:block;font-size:12.5px;color:var(--muted)}.rg-k b{font-size:22px}
+.rg-r{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}.rg-r>i{width:11px;height:11px;border-radius:50%;margin-top:5px}.rg-r b{font-weight:700}.rg-r div div{color:var(--muted);font-size:13.5px}
+.rg-t{font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;border:1.5px solid}.cvt{padding:4px 0}.cvt-r{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px;padding:6px 0}.cvt-r>span:last-child{text-align:right;font-weight:700}
+.cvt-b{position:relative;height:16px}.cvt-b i{position:absolute;top:0;bottom:0;border-radius:3px}.cvt-b b{position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1.5px solid var(--muted)}
+.cvt-l{display:grid;grid-template-columns:minmax(0,38%) 1fr 1fr 64px;gap:8px;font-size:12px;color:var(--muted)}.cvt-l span:first-child{grid-column:2;text-align:right;padding-right:6px}.cvt-l span:last-child{grid-column:3;padding-left:6px}
+.rg-tb{font-size:13px;white-space:nowrap}.rg-tb td,.rg-tb th{padding:7px 8px}.rg-tb th{white-space:normal;min-width:64px;vertical-align:bottom}
+.msel{border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface,transparent)}.msel>summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;gap:10px}.msel>summary::-webkit-details-marker{display:none}.msel>summary::after{content:"⌄";color:var(--muted)}
+.msel>div{padding:0 14px 6px}.msel label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer}.msel input{width:19px;height:19px;accent-color:var(--accent)}
+.rg-mc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.rg-mt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.rg-mt b{font-size:16px}.rg-mt span{font-size:12.5px;color:var(--muted)}
+.tp-r{display:grid;grid-template-columns:44px minmax(0,1fr) 52px 66px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.tp-r>b{text-align:right}.tp-r small{font-size:12px;color:var(--muted)}
+.tp-h{font-size:12px;color:var(--muted);border-top:0;padding-top:0}.tp-h span:nth-child(n+3){text-align:right}.tp-t{border-top:1.5px solid var(--ink);font-weight:700}
+.tp-b{height:7px;background:var(--line);border-radius:4px;overflow:hidden}.tp-b i{display:block;height:100%;background:var(--accent)}
+.tp-x{margin-top:6px}.tp-x>summary{cursor:pointer;font-size:13.5px;color:var(--muted);padding:6px 0}.tp-x .tw{margin:6px 0}
+.mut{color:var(--muted);font-size:.9em}
+.rg-d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.rg-pie{display:flex;justify-content:space-between;padding:7px 2px;border-top:1px solid var(--line);font-size:14px}.rg-pie span{color:var(--muted)}.rg-pie.tot{border-top:1.5px solid var(--ink)}.rg-pie.tot span{color:var(--ink);font-weight:700}
+.rg-key{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:4px}.rg-key i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:3px}.rg-key i.dt{height:0;border-top:2px dotted}.rg-key i.ds{height:0;border-top:2.5px dashed}
+:root{--pond:#6a5acd}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--pond:#a99cf2}}
+.arm-o{grid-template-columns:22px minmax(0,1fr) auto;cursor:default}.arm-o b{color:var(--accent)}.arm-o small{color:var(--muted);font-weight:400}.arm-o button{width:34px;height:30px;margin-left:6px;border-radius:9px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}.arm-o button:disabled{opacity:.3;cursor:default}
+.arm-g{font-size:12.5px;color:var(--muted);margin:14px 0 4px;font-weight:700}.arm-g:first-child{margin-top:0}
+.arm-r{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer}.arm-r input{width:20px;height:20px;accent-color:var(--accent)}.arm-n{color:var(--muted);cursor:default}
+.arm-s{width:100%;margin-top:8px;font:inherit;font-size:14px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface,transparent);color:var(--ink)}
+.arm-b{width:100%;margin-top:14px;padding:13px;border-radius:14px;border:0;background:var(--accent);color:#fff;font:700 15px var(--body);cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .arm-b,:root:not([data-theme=light]) #v-res .chip.on{background:var(--accent);border-color:var(--accent);color:#0b2a24}}:root[data-theme=dark] .arm-b{color:#0b2a24}:root[data-theme=dark] #v-res .chip.on{background:var(--accent);border-color:var(--accent);color:#0b2a24}
+.rg-tr{color:var(--bad)}.rg-ta{color:var(--warn)}.rg-tm{color:var(--good)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);display:flex;justify-content:space-around;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
 .tabbar button{flex:1;max-width:110px;background:none;border:0;color:var(--muted);font:600 11.5px var(--body);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px}
 .tabbar button svg{width:25px;height:25px}
@@ -541,7 +566,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.54) · 22 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.55) · 24 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -686,33 +711,30 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
   <!-- RESUMEN -->
   <section id="v-res" hidden style="display:flex;flex-direction:column;gap:12px">
-    <div style="font-size:14px">Elige qué revisar y exportar</div>
-    <div class="chips" id="resAreas"></div>
-    <div class="exp">
-      <button id="btnPdf"><b>PDF gerencia</b><span>Informe con las áreas elegidas</span></button>
-      <button id="btnXls"><b>Excel terreno</b><span>Una hoja por área elegida</span></button>
-    </div>
-    <div class="err" id="errExp"></div>
-    <div class="note" id="resNada" hidden>Elige al menos un área.</div>
+    <div class="admtil" id="resTil"></div>
+    <div class="note" id="resNada" hidden></div>
     <div id="resMat" style="display:flex;flex-direction:column;gap:12px">
-    <h2 style="font-size:22px;color:var(--ink);text-transform:none;letter-spacing:0">Materiales</h2>
+    <div class="card" id="resGer"></div>
+    <details class="admsec"><summary>Indicadores por material</summary><div class="admin"><div class="tw"><table class="t1 rg-tb" id="tInd"></table></div></div></details>
+    <details class="admsec"><summary>Consumo vs Teórico</summary><div class="admin" id="secCvt"></div></details>
+    <details class="admsec"><summary>Tendencia de rendimiento</summary><div class="admin"><div id="chTr"></div><div id="svTr"></div></div></details>
+    <details class="admsec"><summary>Rendimiento por tipología</summary><div class="admin"><div id="chTp"></div><div id="tTip"></div></div></details>
+    <details class="admsec" id="secMas"><summary>Más detalle</summary><div class="admin">
     <div class="note" id="resNota"></div>
-    <h2>1. Indicadores clave</h2>
+    <h2>Indicadores clave</h2>
     <div class="kpis" id="kpis"></div>
     <div class="tw cards"><table class="t1" id="tAbas"></table></div>
     <div class="cap2">Avance de la partida: Teórico de los deptos donde la partida asociada está terminada en Avance, dividido por el Teórico de todos los deptos (yeso: Yesos; plancha: Tabiques 2da cara; cerámica y adhesivo: Cerámica piso). IDA (Índice de Desviación de Abastecimiento) = % recepción OC − % avance de la partida: positivo es sobrestock, negativo es sobreconsumo.</div>
-    <h2>2. Consumo vs Teórico</h2>
-    <div class="chart"><div id="chBar"></div><div class="cap">(Teórico − Consumo de ejecución) / Teórico. El consumo extra va aparte. Verde ahorro, rojo sobreconsumo.</div></div>
-    <div class="tw cards"><table class="t1" id="tCausa"></table></div>
-    <div class="cap2">Requerimiento: sobreconsumo por necesidad de ejecución. Merma: rotura, material defectuoso u otro.</div>
-    <h2>3. Tendencia de consumo por insumo</h2>
+    <div id="cvtBox"><div class="chart"><div id="chBar"></div></div>
+    <div class="tw cards"><table class="t1" id="tCausa"></table></div></div>
+    <h2>Tendencia por depto</h2>
     <div class="chips" id="chTendIns"></div>
     <div class="chart"><div id="chTend"></div><div class="tw" id="tipTend" style="margin-top:10px"></div><div class="cap">Sacos (o unidades) usados por cada unidad Teórica, deptos en el orden en que se cerraron. Las líneas son el promedio de los últimos 5 deptos: si se alejan del factor con que proyectamos, hay que ajustar la proyección.</div></div>
     <h2>Yeso, nivelación y puentes por tipología</h2>
     <div class="tw cards"><table class="t1" id="tRend"></table></div>
     <div class="fila" style="gap:10px;flex-wrap:wrap"><button class="small" id="btnRend">Descargar registro por depto (Excel)</button><span class="cap2" id="rendMsg"></span></div>
     <div class="cap2">m² de la ficha de cada tipología (yeso: muros; nivelación y primer: piso). Rendimiento = uso real / m², ponderado: suma del uso real / suma de los m² de los deptos ejecutados.</div>
-    <h2>4. Proyección y compras</h2>
+    <h2>Proyección y compras</h2>
     <div class="tw cards"><table class="t1" id="tProy"></table></div>
     <div class="cap2">Factor con merma = Σ consumido / Σ Teórico. Factor sin merma = (Σ consumido − Σ merma) / Σ Teórico. Requerimiento de obra = Teórico de deptos pendientes × factor − stock en bodega − material ya distribuido en esos deptos. Saldo sin usar de OC = Disponible OC − Requerimiento de obra con merma; si es negativo, falta comprar. Comparación contra presupuesto: pendiente hasta cargar el presupuesto por partida.</div>
     <h2>Detalle por depto</h2>
@@ -721,6 +743,8 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     <h2>Traspasos registrados</h2>
     <div class="log" id="log"></div>
     <button class="reset" id="reset">Volver a los datos de ejemplo de materiales</button>
+    </div></details>
+    <details class="rcley"><summary>¿Cómo se calcula?</summary><div class="cap2" id="leyMat"></div></details>
     </div>
     <div id="resAv" style="display:flex;flex-direction:column;gap:12px">
       <h2 style="font-size:22px;color:var(--ink);text-transform:none;letter-spacing:0">Avance</h2>
@@ -744,6 +768,14 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
       <h2>Etapas aprobadas vs programa</h2><div class="tw cards"><table class="t1" id="reProg"></table></div>
       <h2>Deptos con observaciones pendientes</h2><div class="tw cards"><table class="t1" id="rePend"></table></div>
       <h2>Etapas cerradas con pendientes no restrictivos</h2><div class="tw cards"><table class="t1" id="rePnr"></table></div>
+    </div>
+    <div class="resfin">
+      <div class="exp" style="margin-top:4px">
+        <button id="btnArmar"><b>Armar presentación</b><span>PowerPoint con las láminas que elijas</span></button>
+        <button id="btnXls"><b>Excel de detalle</b><span>Materiales, avance y etapamiento</span></button>
+      </div>
+      <div class="card" id="armPanel" hidden></div>
+      <div class="err" id="errExp"></div>
     </div>
   </section>
 </main>
@@ -950,7 +982,7 @@ const NUEVO=true;
 const PNRAB=new Set();let RVSAB=false;
 const DEPTOS=[{id:"1103",t:"1",ed:"B1",piso:1,tipo:"D"},{id:"1104",t:"1",ed:"B1",piso:1,tipo:"V"},{id:"1105",t:"1",ed:"B1",piso:1,tipo:"V"},{id:"1106",t:"1",ed:"B1",piso:1,tipo:"D"},{id:"1107",t:"1",ed:"B1",piso:1,tipo:"E"},{id:"1108",t:"1",ed:"B1",piso:1,tipo:"E"},{id:"1201",t:"1",ed:"B1",piso:2,tipo:"E"},{id:"1202",t:"1",ed:"B1",piso:2,tipo:"E"},{id:"1203",t:"1",ed:"B1",piso:2,tipo:"D"},{id:"1204",t:"1",ed:"B1",piso:2,tipo:"V"},{id:"1205",t:"1",ed:"B1",piso:2,tipo:"V"},{id:"1206",t:"1",ed:"B1",piso:2,tipo:"D"},{id:"1207",t:"1",ed:"B1",piso:2,tipo:"E"},{id:"1208",t:"1",ed:"B1",piso:2,tipo:"E"},{id:"1301",t:"1",ed:"B1",piso:3,tipo:"E"},{id:"1302",t:"1",ed:"B1",piso:3,tipo:"E"},{id:"1303",t:"1",ed:"B1",piso:3,tipo:"D"},{id:"1304",t:"1",ed:"B1",piso:3,tipo:"V"},{id:"1305",t:"1",ed:"B1",piso:3,tipo:"V"},{id:"1306",t:"1",ed:"B1",piso:3,tipo:"D"},{id:"1307",t:"1",ed:"B1",piso:3,tipo:"E"},{id:"1308",t:"1",ed:"B1",piso:3,tipo:"E"},{id:"1401",t:"1",ed:"B1",piso:4,tipo:"E"},{id:"1402",t:"1",ed:"B1",piso:4,tipo:"E"},{id:"1403",t:"1",ed:"B1",piso:4,tipo:"D"},{id:"1404",t:"1",ed:"B1",piso:4,tipo:"V"},{id:"1405",t:"1",ed:"B1",piso:4,tipo:"V"},{id:"1406",t:"1",ed:"B1",piso:4,tipo:"D"},{id:"1407",t:"1",ed:"B1",piso:4,tipo:"E"},{id:"1408",t:"1",ed:"B1",piso:4,tipo:"E"},{id:"2101",t:"2",ed:"A1",piso:1,tipo:"E"},{id:"2102",t:"2",ed:"A1",piso:1,tipo:"E"},{id:"2103",t:"2",ed:"A1",piso:1,tipo:"C"},{id:"2104",t:"2",ed:"A1",piso:1,tipo:"V"},{id:"2105",t:"2",ed:"A1",piso:1,tipo:"V"},{id:"2106",t:"2",ed:"A1",piso:1,tipo:"C"},{id:"2107",t:"2",ed:"A1",piso:1,tipo:"E"},{id:"2108",t:"2",ed:"A1",piso:1,tipo:"E"},{id:"2201",t:"2",ed:"A1",piso:2,tipo:"E"},{id:"2202",t:"2",ed:"A1",piso:2,tipo:"E"},{id:"2203",t:"2",ed:"A1",piso:2,tipo:"C"},{id:"2204",t:"2",ed:"A1",piso:2,tipo:"V"},{id:"2205",t:"2",ed:"A1",piso:2,tipo:"V"},{id:"2206",t:"2",ed:"A1",piso:2,tipo:"C"},{id:"2207",t:"2",ed:"A1",piso:2,tipo:"E"},{id:"2208",t:"2",ed:"A1",piso:2,tipo:"E"},{id:"2301",t:"2",ed:"A1",piso:3,tipo:"E"},{id:"2302",t:"2",ed:"A1",piso:3,tipo:"E"},{id:"2303",t:"2",ed:"A1",piso:3,tipo:"C"},{id:"2304",t:"2",ed:"A1",piso:3,tipo:"V"},{id:"2305",t:"2",ed:"A1",piso:3,tipo:"V"},{id:"2306",t:"2",ed:"A1",piso:3,tipo:"C"},{id:"2307",t:"2",ed:"A1",piso:3,tipo:"E"},{id:"2308",t:"2",ed:"A1",piso:3,tipo:"E"},{id:"2401",t:"2",ed:"A1",piso:4,tipo:"E"},{id:"2402",t:"2",ed:"A1",piso:4,tipo:"E"},{id:"2403",t:"2",ed:"A1",piso:4,tipo:"C"},{id:"2404",t:"2",ed:"A1",piso:4,tipo:"V"},{id:"2405",t:"2",ed:"A1",piso:4,tipo:"V"},{id:"2406",t:"2",ed:"A1",piso:4,tipo:"C"},{id:"2407",t:"2",ed:"A1",piso:4,tipo:"E"},{id:"2408",t:"2",ed:"A1",piso:4,tipo:"E"},{id:"3101",t:"3",ed:"B2",piso:1,tipo:"E"},{id:"3102",t:"3",ed:"B2",piso:1,tipo:"E"},{id:"3103",t:"3",ed:"B2",piso:1,tipo:"D"},{id:"3104",t:"3",ed:"B2",piso:1,tipo:"V"},{id:"3105",t:"3",ed:"B2",piso:1,tipo:"V"},{id:"3106",t:"3",ed:"B2",piso:1,tipo:"D"},{id:"3201",t:"3",ed:"B2",piso:2,tipo:"E"},{id:"3202",t:"3",ed:"B2",piso:2,tipo:"E"},{id:"3203",t:"3",ed:"B2",piso:2,tipo:"D"},{id:"3204",t:"3",ed:"B2",piso:2,tipo:"V"},{id:"3205",t:"3",ed:"B2",piso:2,tipo:"V"},{id:"3206",t:"3",ed:"B2",piso:2,tipo:"D"},{id:"3207",t:"3",ed:"B2",piso:2,tipo:"E"},{id:"3208",t:"3",ed:"B2",piso:2,tipo:"E"},{id:"3301",t:"3",ed:"B2",piso:3,tipo:"E"},{id:"3302",t:"3",ed:"B2",piso:3,tipo:"E"},{id:"3303",t:"3",ed:"B2",piso:3,tipo:"D"},{id:"3304",t:"3",ed:"B2",piso:3,tipo:"V"},{id:"3305",t:"3",ed:"B2",piso:3,tipo:"V"},{id:"3306",t:"3",ed:"B2",piso:3,tipo:"D"},{id:"3307",t:"3",ed:"B2",piso:3,tipo:"E"},{id:"3308",t:"3",ed:"B2",piso:3,tipo:"E"},{id:"3401",t:"3",ed:"B2",piso:4,tipo:"E"},{id:"3402",t:"3",ed:"B2",piso:4,tipo:"E"},{id:"3403",t:"3",ed:"B2",piso:4,tipo:"D"},{id:"3404",t:"3",ed:"B2",piso:4,tipo:"V"},{id:"3405",t:"3",ed:"B2",piso:4,tipo:"V"},{id:"3406",t:"3",ed:"B2",piso:4,tipo:"D"},{id:"3407",t:"3",ed:"B2",piso:4,tipo:"E"},{id:"3408",t:"3",ed:"B2",piso:4,tipo:"E"},{id:"4101",t:"4",ed:"C",piso:1,tipo:"E"},{id:"4102",t:"4",ed:"C",piso:1,tipo:"E"},{id:"4103",t:"4",ed:"C",piso:1,tipo:"D"},{id:"4104",t:"4",ed:"C",piso:1,tipo:"V"},{id:"4105",t:"4",ed:"C",piso:1,tipo:"V"},{id:"4106",t:"4",ed:"C",piso:1,tipo:"D"},{id:"4107",t:"4",ed:"C",piso:1,tipo:"E"},{id:"4108",t:"4",ed:"C",piso:1,tipo:"E"},{id:"4201",t:"4",ed:"C",piso:2,tipo:"E"},{id:"4202",t:"4",ed:"C",piso:2,tipo:"E"},{id:"4203",t:"4",ed:"C",piso:2,tipo:"D"},{id:"4204",t:"4",ed:"C",piso:2,tipo:"V"},{id:"4205",t:"4",ed:"C",piso:2,tipo:"V"},{id:"4206",t:"4",ed:"C",piso:2,tipo:"D"},{id:"4207",t:"4",ed:"C",piso:2,tipo:"E"},{id:"4208",t:"4",ed:"C",piso:2,tipo:"E"},{id:"4301",t:"4",ed:"C",piso:3,tipo:"E"},{id:"4302",t:"4",ed:"C",piso:3,tipo:"E"},{id:"4303",t:"4",ed:"C",piso:3,tipo:"D"},{id:"4304",t:"4",ed:"C",piso:3,tipo:"V"},{id:"4305",t:"4",ed:"C",piso:3,tipo:"V"},{id:"4306",t:"4",ed:"C",piso:3,tipo:"D"},{id:"4307",t:"4",ed:"C",piso:3,tipo:"E"},{id:"4308",t:"4",ed:"C",piso:3,tipo:"E"},{id:"5101",t:"5",ed:"A1",piso:1,tipo:"E"},{id:"5102",t:"5",ed:"A1",piso:1,tipo:"E"},{id:"5103",t:"5",ed:"A1",piso:1,tipo:"C"},{id:"5104",t:"5",ed:"A1",piso:1,tipo:"V"},{id:"5105",t:"5",ed:"A1",piso:1,tipo:"V"},{id:"5106",t:"5",ed:"A1",piso:1,tipo:"C"},{id:"5107",t:"5",ed:"A1",piso:1,tipo:"E"},{id:"5108",t:"5",ed:"A1",piso:1,tipo:"E"},{id:"5201",t:"5",ed:"A1",piso:2,tipo:"E"},{id:"5202",t:"5",ed:"A1",piso:2,tipo:"E"},{id:"5203",t:"5",ed:"A1",piso:2,tipo:"C"},{id:"5204",t:"5",ed:"A1",piso:2,tipo:"V"},{id:"5205",t:"5",ed:"A1",piso:2,tipo:"V"},{id:"5206",t:"5",ed:"A1",piso:2,tipo:"C"},{id:"5207",t:"5",ed:"A1",piso:2,tipo:"E"},{id:"5208",t:"5",ed:"A1",piso:2,tipo:"E"},{id:"5301",t:"5",ed:"A1",piso:3,tipo:"E"},{id:"5302",t:"5",ed:"A1",piso:3,tipo:"E"},{id:"5303",t:"5",ed:"A1",piso:3,tipo:"C"},{id:"5304",t:"5",ed:"A1",piso:3,tipo:"V"},{id:"5305",t:"5",ed:"A1",piso:3,tipo:"V"},{id:"5306",t:"5",ed:"A1",piso:3,tipo:"C"},{id:"5307",t:"5",ed:"A1",piso:3,tipo:"E"},{id:"5308",t:"5",ed:"A1",piso:3,tipo:"E"},{id:"5401",t:"5",ed:"A1",piso:4,tipo:"E"},{id:"5402",t:"5",ed:"A1",piso:4,tipo:"E"},{id:"5403",t:"5",ed:"A1",piso:4,tipo:"C"},{id:"5404",t:"5",ed:"A1",piso:4,tipo:"V"},{id:"5405",t:"5",ed:"A1",piso:4,tipo:"V"},{id:"5406",t:"5",ed:"A1",piso:4,tipo:"C"},{id:"5407",t:"5",ed:"A1",piso:4,tipo:"E"},{id:"5408",t:"5",ed:"A1",piso:4,tipo:"E"},{id:"6101",t:"6",ed:"A1",piso:1,tipo:"E"},{id:"6102",t:"6",ed:"A1",piso:1,tipo:"E"},{id:"6103",t:"6",ed:"A1",piso:1,tipo:"C"},{id:"6104",t:"6",ed:"A1",piso:1,tipo:"V"},{id:"6105",t:"6",ed:"A1",piso:1,tipo:"V"},{id:"6106",t:"6",ed:"A1",piso:1,tipo:"C"},{id:"6107",t:"6",ed:"A1",piso:1,tipo:"E"},{id:"6108",t:"6",ed:"A1",piso:1,tipo:"E"},{id:"6201",t:"6",ed:"A1",piso:2,tipo:"E"},{id:"6202",t:"6",ed:"A1",piso:2,tipo:"E"},{id:"6203",t:"6",ed:"A1",piso:2,tipo:"C"},{id:"6204",t:"6",ed:"A1",piso:2,tipo:"V"},{id:"6205",t:"6",ed:"A1",piso:2,tipo:"V"},{id:"6206",t:"6",ed:"A1",piso:2,tipo:"C"},{id:"6207",t:"6",ed:"A1",piso:2,tipo:"E"},{id:"6208",t:"6",ed:"A1",piso:2,tipo:"E"},{id:"6301",t:"6",ed:"A1",piso:3,tipo:"E"},{id:"6302",t:"6",ed:"A1",piso:3,tipo:"E"},{id:"6303",t:"6",ed:"A1",piso:3,tipo:"C"},{id:"6304",t:"6",ed:"A1",piso:3,tipo:"V"},{id:"6305",t:"6",ed:"A1",piso:3,tipo:"V"},{id:"6306",t:"6",ed:"A1",piso:3,tipo:"C"},{id:"6307",t:"6",ed:"A1",piso:3,tipo:"E"},{id:"6308",t:"6",ed:"A1",piso:3,tipo:"E"},{id:"6401",t:"6",ed:"A1",piso:4,tipo:"E"},{id:"6402",t:"6",ed:"A1",piso:4,tipo:"E"},{id:"6403",t:"6",ed:"A1",piso:4,tipo:"C"},{id:"6404",t:"6",ed:"A1",piso:4,tipo:"V"},{id:"6405",t:"6",ed:"A1",piso:4,tipo:"V"},{id:"6406",t:"6",ed:"A1",piso:4,tipo:"C"},{id:"6407",t:"6",ed:"A1",piso:4,tipo:"E"},{id:"6408",t:"6",ed:"A1",piso:4,tipo:"E"},{id:"7101",t:"7",ed:"A2",piso:1,tipo:"DV"},{id:"7102",t:"7",ed:"A2",piso:1,tipo:"DV"},{id:"7103",t:"7",ed:"A2",piso:1,tipo:"C"},{id:"7104",t:"7",ed:"A2",piso:1,tipo:"V"},{id:"7105",t:"7",ed:"A2",piso:1,tipo:"V"},{id:"7106",t:"7",ed:"A2",piso:1,tipo:"C"},{id:"7201",t:"7",ed:"A2",piso:2,tipo:"E"},{id:"7202",t:"7",ed:"A2",piso:2,tipo:"E"},{id:"7203",t:"7",ed:"A2",piso:2,tipo:"C"},{id:"7204",t:"7",ed:"A2",piso:2,tipo:"V"},{id:"7205",t:"7",ed:"A2",piso:2,tipo:"V"},{id:"7206",t:"7",ed:"A2",piso:2,tipo:"C"},{id:"7207",t:"7",ed:"A2",piso:2,tipo:"E"},{id:"7208",t:"7",ed:"A2",piso:2,tipo:"E"},{id:"7301",t:"7",ed:"A2",piso:3,tipo:"E"},{id:"7302",t:"7",ed:"A2",piso:3,tipo:"E"},{id:"7303",t:"7",ed:"A2",piso:3,tipo:"C"},{id:"7304",t:"7",ed:"A2",piso:3,tipo:"V"},{id:"7305",t:"7",ed:"A2",piso:3,tipo:"V"},{id:"7306",t:"7",ed:"A2",piso:3,tipo:"C"},{id:"7307",t:"7",ed:"A2",piso:3,tipo:"E"},{id:"7308",t:"7",ed:"A2",piso:3,tipo:"E"},{id:"7401",t:"7",ed:"A2",piso:4,tipo:"E"},{id:"7402",t:"7",ed:"A2",piso:4,tipo:"E"},{id:"7403",t:"7",ed:"A2",piso:4,tipo:"C"},{id:"7404",t:"7",ed:"A2",piso:4,tipo:"V"},{id:"7405",t:"7",ed:"A2",piso:4,tipo:"V"},{id:"7406",t:"7",ed:"A2",piso:4,tipo:"C"},{id:"7407",t:"7",ed:"A2",piso:4,tipo:"E"},{id:"7408",t:"7",ed:"A2",piso:4,tipo:"E"}];
 const INS=[{"id":"prf15","c":"Plancha RF 15","g":"Planchas","n":"Plancha RF 15 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0208"}],"part":"2TABIQUES2DACARA","a4":"MBLA0208"},{"id":"prf125","c":"Plancha RF 12,5","g":"Planchas","n":"Plancha RF 12,5 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0207"}],"part":"2TABIQUES2DACARA","a4":"MBLA0207"},{"id":"pst15","c":"Plancha ST 15","g":"Planchas","n":"Plancha ST 15 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0204"}],"part":"2TABIQUES2DACARA","a4":"MBLA0204"},{"id":"pst10","c":"Plancha ST 10","g":"Planchas","n":"Plancha ST 10 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0202"}],"part":"2TABIQUES2DACARA","a4":"MBLA0202"},{"id":"prh15","c":"Plancha RH 15","g":"Planchas","n":"Plancha RH 15 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0206"}],"part":"2TABIQUES2DACARA","a4":"MBLA0206"},{"id":"pvg","c":"Volcoglass 15,9","g":"Planchas","n":"Plancha Volcoglass 15,9 mm","u":"un","fac":2.88,"uc":"M2","cod":[{"c":"MBLA0101"}],"part":"0TABIQUESDELOGIAYTERRAZA"},{"id":"mc150","c":"Montante C 150","g":"Perfiles","n":"Montante C 150x40x12x0,85 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0304"}],"part":"2PRIMERACARA"},{"id":"mc90","c":"Montante C 90","g":"Perfiles","n":"Montante C 90x38x12x0,85 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0305"}],"part":"2PRIMERACARA","a4":"MARA0305"},{"id":"meco","c":"Montante M.ECO","g":"Perfiles","n":"Montante M.ECO 38x38x6x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0302"}],"part":"2PRIMERACARA","a4":"MARA0302"},{"id":"mnor","c":"Montante M.NOR","g":"Perfiles","n":"Montante M.NOR 60x38x6x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0303","f":"normal|0[.,]5"}],"part":"2PRIMERACARA","a4":"MARA0303"},{"id":"cu153","c":"Canal U 153","g":"Perfiles","n":"Canal U 153x30x1,00 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0205"}],"part":"2PRIMERACARA"},{"id":"cu92","c":"Canal U 92","g":"Perfiles","n":"Canal U 92x30x0,85 (barra 6,0 m)","u":"barras","fac":6,"uc":"ML","cod":[{"c":"MARA0204"}],"part":"2PRIMERACARA","a4":"MARA0204"},{"id":"ceco","c":"Canal U.ECO","g":"Perfiles","n":"Canal U.ECO 39x20x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0202"}],"part":"2PRIMERACARA","a4":"MARA0202"},{"id":"cnor","c":"Canal U.NOR","g":"Perfiles","n":"Canal U.NOR 61x20x0,5 (barra 3,0 m)","u":"barras","fac":3,"uc":"ML","cod":[{"c":"MARA0203"}],"part":"2PRIMERACARA","a4":"MARA0203"},{"id":"esq","c":"Esquinero","g":"Perfiles","n":"Esquinero 30x30x0,40 (tira 3,0 m)","u":"tiras","fac":3,"uc":"ML","cod":[{"c":"MARA0102","f":"esquinero"}],"part":"2PRIMERACARA","a4":"MARA0102"},{"id":"r212","c":"Lana R212","g":"Aislación","n":"Aislanglass R212 e=90 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R212"}],"part":"2TABIQUES2DACARA"},{"id":"r94","c":"Lana R94","g":"Aislación","n":"Aislanglass R94 e=40 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R94"},{"c":"MABA0601"}],"part":"2TABIQUES2DACARA","a4":"MABA0601"},{"id":"r141","c":"Lana R141","g":"Aislación","n":"Aislanglass R141 e=60 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R141"}],"part":"2TABIQUES2DACARA","a4":"MABA0603"},{"id":"r376","c":"Lana R376","g":"Aislación","n":"Aislanglass R376 e=160 mm","u":"m²","fac":1,"uc":"M2","cod":[{"c":"MABA0611","f":"R376"}],"part":"2TABIQUES2DACARA"},{"id":"p01","c":"Puerta P01","g":"Puertas","n":"P01 Acceso depto","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASDEACCESO","a4":"MAWB06xx?"},{"id":"p0203","c":"Puertas P02/P03","g":"Puertas","n":"P02/P03 Dormitorio y baño","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p04","c":"Puerta P04","g":"Puertas","n":"P04 Logia","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p09","c":"Puerta P09","g":"Puertas","n":"P09 Baño movilidad reducida","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p11","c":"Puerta P11","g":"Puertas","n":"P11 Dormitorio PMR","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"p10","c":"Puerta P10","g":"Puertas","n":"P10 Logia DV","u":"un","fac":1,"uc":"UNI","cod":[],"part":"4PUERTASINTERIORES","a4":"MAWB06xx?"},{"id":"puy","c":"Puente adh. yeso","g":"Yeso","n":"Puente adherente antes del yeso (tineta 20 kg)","u":"tinetas","fac":1,"uc":"KG (en el portal es tineta)","cod":[{"c":"MAIA1404"}],"part":"1PUENTEADHERENTE","a4":"MAIA1404"},{"id":"yeso","c":"Yeso","g":"Yeso","n":"Yeso (saco 25 kg)","u":"sacos","fac":1,"uc":"SC","cod":[{"c":"MBMA0102"},{"c":"MBMA0101"}],"part":"1YESOS","a4":"MBMA0101"},{"id":"pun","c":"Primer nivelación","g":"Nivelación","n":"Puente adherente, primer de nivelación (tineta 20 kg)","u":"tinetas","fac":1,"uc":"SC","cod":[{"c":"MAIE0525","f":"primer"}],"part":"1NIVELACIONPISO","a4":"MAIE0525"},{"id":"niv","c":"Nivelación","g":"Nivelación","n":"Nivelación de piso (saco 25 kg)","u":"sacos","fac":1,"uc":"SC","cod":[{"c":"MAIE0525","f":"autonivel","v":1}],"part":"1NIVELACIONPISO","a4":"MAIE0525"}];
-const FICHA={"E":{"prf15":3,"prf125":0,"pst15":30,"pst10":4,"prh15":4,"pvg":2,"mc150":0,"mc90":4,"meco":81,"mnor":5,"cu153":0,"cu92":1,"ceco":14,"cnor":2,"esq":12,"r212":3.5,"r94":40.0,"r141":1.6,"r376":0,"memb":3.5,"malla":3.5,"pasta":3.5,"cover":3.5,"textu":3.5,"p01":1,"p0203":4,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.1,"yeso":44.5,"pun":0.5,"niv":31.7},"C":{"prf15":8,"prf125":1,"pst15":16,"pst10":4,"prh15":4,"pvg":2,"mc150":2,"mc90":5,"meco":65,"mnor":12,"cu153":1,"cu92":1,"ceco":8,"cnor":2,"esq":14,"r212":4.1,"r94":21.6,"r141":4.9,"r376":0.4,"memb":4.1,"malla":4.1,"pasta":4.1,"cover":4.1,"textu":4.1,"p01":1,"p0203":3,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.1,"yeso":42.9,"pun":0.4,"niv":27.5},"V":{"prf15":7,"prf125":1,"pst15":18,"pst10":5,"prh15":5,"pvg":2,"mc150":2,"mc90":4,"meco":68,"mnor":9,"cu153":1,"cu92":1,"ceco":9,"cnor":2,"esq":12,"r212":3.7,"r94":24.2,"r141":4.7,"r376":0.4,"memb":3.7,"malla":3.7,"pasta":3.7,"cover":3.7,"textu":3.7,"p01":1,"p0203":3,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.2,"yeso":46.1,"pun":0.4,"niv":30.5},"DV":{"prf15":17,"prf125":0,"pst15":19,"pst10":4,"prh15":3,"pvg":0,"mc150":0,"mc90":0,"meco":62,"mnor":18,"cu153":0,"cu92":0,"ceco":11,"cnor":4,"esq":11,"r212":0,"r94":26.4,"r141":12.1,"r376":0,"memb":0,"malla":0,"pasta":0,"cover":0,"textu":0,"p01":1,"p0203":0,"p04":0,"p09":1,"p11":2,"p10":1,"puy":1.3,"yeso":50.2,"pun":0.5,"niv":36.6},"D":{"prf15":6,"prf125":1,"pst15":24,"pst10":5,"prh15":5,"pvg":2,"mc150":2,"mc90":4,"meco":87,"mnor":8,"cu153":1,"cu92":1,"ceco":12,"cnor":2,"esq":18,"r212":3.6,"r94":31.7,"r141":4.4,"r376":0.4,"memb":3.6,"malla":3.6,"pasta":3.6,"cover":3.6,"textu":3.6,"p01":1,"p0203":4,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.2,"yeso":46.0,"pun":0.4,"niv":30.4}};
+const FICHA={"E":{"prf15":3,"prf125":0,"pst15":24,"pst10":4,"prh15":10,"pvg":2,"mc150":0,"mc90":2.5,"meco":76,"mnor":4,"cu153":0,"cu92":1,"ceco":14,"cnor":1,"esq":11,"r212":3.31,"r94":38.11,"r141":1.53,"r376":0,"memb":3.5,"malla":3.5,"pasta":3.5,"cover":3.5,"textu":3.5,"p01":1,"p0203":4,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.1,"yeso":44.5,"pun":0.5,"niv":30.7},"C":{"prf15":8,"prf125":1,"pst15":13,"pst10":4,"prh15":7,"pvg":2,"mc150":0.25,"mc90":3,"meco":51,"mnor":7,"cu153":1,"cu92":1,"ceco":8,"cnor":2,"esq":13,"r212":3.91,"r94":20.61,"r141":4.65,"r376":0.38,"memb":4.1,"malla":4.1,"pasta":4.1,"cover":4.1,"textu":4.1,"p01":1,"p0203":3,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.1,"yeso":43.0,"pun":0.4,"niv":26.5},"V":{"prf15":7,"prf125":1,"pst15":15,"pst10":5,"prh15":8,"pvg":2,"mc150":0.25,"mc90":2.5,"meco":54,"mnor":6,"cu153":1,"cu92":1,"ceco":9,"cnor":2,"esq":11,"r212":3.48,"r94":23.08,"r141":4.48,"r376":0.38,"memb":3.7,"malla":3.7,"pasta":3.7,"cover":3.7,"textu":3.7,"p01":1,"p0203":3,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.2,"yeso":46.1,"pun":0.4,"niv":29.5},"DV":{"prf15":17,"prf125":0,"pst15":14,"pst10":4,"prh15":7,"pvg":0,"mc150":0,"mc90":0,"meco":48,"mnor":17,"cu153":0,"cu92":0,"ceco":10,"cnor":4,"esq":9,"r212":0,"r94":25.13,"r141":11.49,"r376":0,"memb":0,"malla":0,"pasta":0,"cover":0,"textu":0,"p01":1,"p0203":0,"p04":0,"p09":1,"p11":2,"p10":1,"puy":1.3,"yeso":50.3,"pun":0.5,"niv":34.6},"D":{"prf15":7,"prf125":1,"pst15":17,"pst10":5,"prh15":12,"pvg":2,"mc150":0.25,"mc90":2.5,"meco":66,"mnor":6,"cu153":1,"cu92":1,"ceco":11,"cnor":2,"esq":13,"r212":3.46,"r94":29.98,"r141":4.36,"r376":0.38,"memb":3.6,"malla":3.6,"pasta":3.6,"cover":3.6,"textu":3.6,"p01":1,"p0203":4,"p04":1,"p09":0,"p11":0,"p10":0,"puy":1.2,"yeso":46.1,"pun":0.4,"niv":29.4}};
 const REPARTIR={"E":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"C":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"V":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"DV":{"puy":1.5,"yeso":40,"pun":1,"niv":38},"D":{"puy":1.5,"yeso":40,"pun":1,"niv":38}};
 const MOTIVOS=["Necesidad de ejecución","Material dañado","Tarea mal ejecutada","Daño de lo ya instalado"];
 const motBase=m=>m&&/^Otro/.test(m)?"Otro":(m||"");
@@ -1063,7 +1095,9 @@ const repT=(t,i)=>{const o=(admConf().rep||{})[t];const r=o&&o[i]!=null?o[i]:rep
 const ficha=(d,i)=>ficT(DEPTOS.find(x=>x.id===d).tipo,i);
 const repartir=(d,i)=>repT(DEPTOS.find(x=>x.id===d).tipo,i);
 const GINS=[...new Set(INS.map(i=>i.g))];
-const M2={yeso:{E:111.14,C:107.23,V:115.17,DV:125.55,D:115.06},niv:{E:46.60,C:40.43,V:44.86,DV:53.76,D:44.75}};M2.puy=M2.yeso;M2.pun=M2.niv;
+const M2={yeso:{E:111.37,C:107.38,V:115.32,DV:125.73,D:115.21},niv:{E:45.11,C:38.96,V:43.36,DV:50.93,D:43.25}};
+// base física del rendimiento por material (ficha de materiales 24-12-2026): medida por tipología, factor y unidad
+const M2PL={prf15:{E:6.11,C:18.60,V:17.93,D:17.45,DV:45.95},prf125:{C:1.50,V:1.50,D:1.50},pst15:{E:64.34,C:35.75,V:40.02,D:45.94,DV:37.97},pst10:{E:9.96,C:8.36,V:11.55,D:11.29,DV:8.38},prh15:{E:23.94,C:18.35,V:21.52,D:28.47,DV:18.63},pvg:{E:3.31,C:3.91,V:3.48,D:3.46}};M2.puy=M2.yeso;M2.pun=M2.niv;
 const REND=["yeso","puy","niv","pun"];
 function filasRend(){const L=[];REND.forEach(i=>DEPTOS.forEach(d=>{const r=S.reg[d.id+"|"+i];if(!r||!r.con)return;const m=M2[i][d.tipo],T=ficha(d.id,i),cP=conP(r);
   L.push({i:ins(i),d,m,T,dis:r.dis||0,con:cP,rend:cP/m,dv:T?(T-cP)/T*100:null,est:!!r.est,f:r.f})}));return L}
@@ -3236,7 +3270,7 @@ const causasLista=()=>[...CAUSAS,...((S.causas)||[])];
 let otroOpen=false;
 
 /* ---------- resumen por área: avance y etapamiento ---------- */
-let RES={mat:true,av:true,et:true};
+let RES={mat:true,av:false,et:false};
 const GRUPOS=[...ETAPAS,"F"],GNOM=k=>k==="F"?"Funcionalidad":"Etapa "+k;
 function avTorreData(){const h=hoy();return TORRES.map(t=>{const ds=DEPTOS.filter(d=>d.t===t);let tot=0,totN=0,pg=0;const pct=[];
   GRUPOS.forEach(k=>{const ps=partidasEt(k);let n=0;ds.forEach(d=>ps.forEach(p=>{if(hecho(d.id,p.id))n++;const pf=progD(p,d);if(pf&&pf<=h)pg++}));tot+=n;totN+=ds.length*ps.length;pct.push(ps.length?n/(ds.length*ps.length)*100:0)});
@@ -3262,11 +3296,13 @@ function duracionEt(){return ETAPAS.map(k=>{const v=[];DEPTOS.forEach(d=>{const 
 function etTorreData(){return TORRES.map(t=>{const ds=DEPTOS.filter(d=>d.t===t);return{t,ed:ds[0].ed,n:ds.length,cnt:EST.map(k=>ds.filter(d=>estD(d.id)===k).length),conObs:ds.filter(d=>pendD(d.id)>0).length,obs:ds.reduce((a,d)=>a+pendD(d.id),0)}})}
 function pendLista(){return DEPTOS.map(d=>{const k=(S.etapa[d.id]??-1)+1;if(k>4)return null;const rv=revs(d.id,k),l=rv[rv.length-1],n=pendCount(l);return n?{d,k,l,n}:null}).filter(Boolean).sort((a,b)=>b.n-a.n)}
 const kpiHtml=a=>a.map(k=>`<div class="kpi"><div class="kl">${k[0]}</div><div class="kv" style="color:${k[3]||"var(--ink)"}">${k[1]}</div><div class="ks">${k[2]}</div></div>`).join("");
-function drawResAreas(){const todo=RES.mat&&RES.av&&RES.et;
-  chips($("resAreas"),[{id:"mat",label:"Materiales"},{id:"av",label:"Avance"},{id:"et",label:"Etapamiento"},{id:"todo",label:"Todo"}],it=>it.id==="todo"?todo:RES[it.id],
-    it=>{if(it.id==="todo"){RES={mat:!todo,av:!todo,et:!todo}}else RES[it.id]=!RES[it.id];drawRes()});
+function drawResAreas(){const A=[["mat","📦","Materiales"],["av","📈","Avance"],["et","🏁","Etapamiento"]];
+  $("resTil").innerHTML=A.map(a=>`<button class="${RES[a[0]]?"on":""}" data-ra="${a[0]}"><span>${a[1]}</span>${a[2]}</button>`).join("");
+  $("resTil").querySelectorAll("[data-ra]").forEach(b=>b.onclick=()=>{RES={mat:false,av:false,et:false};RES[b.dataset.ra]=true;drawRes()});
   $("resMat").hidden=!RES.mat;$("resAv").hidden=!RES.av;$("resEt").hidden=!RES.et;
-  $("resNada").hidden=RES.mat||RES.av||RES.et}
+  // avance y etapamiento: cada sección queda cerrada, como en Administración
+  ["resAv","resEt"].forEach(id=>{const V=$(id);if(V.dataset.ord)return;V.dataset.ord=1;let cur=null;
+    [...V.children].forEach(e=>{if(e.tagName==="H2"){if(e.style.fontSize){e.remove();return}const d=document.createElement("details");d.className="admsec";d.innerHTML=`<summary>${esc(e.textContent)}</summary>`;cur=document.createElement("div");cur.className="admin";d.appendChild(cur);e.replaceWith(d)}else if(cur&&!e.classList.contains("kpis")&&e.id!=="reBarra")cur.appendChild(e)})})}
 function drawRend(){const L=filasRend(),rows=[];REND.forEach(i=>["E","C","V","DV","D"].forEach(tp=>{const a=L.filter(x=>x.i.id===i&&x.d.tipo===tp);if(!a.length)return;const sm=k=>a.reduce((s,x)=>s+x[k],0),med=a.filter(x=>!x.est).length;
     rows.push({c:[(ins(i).c||ins(i).n)+" ("+ins(i).u+")",tp,a.length+(med<a.length?" ("+med+" medidos)":""),dec(M2[i][tp],1),dec(sm("T")/a.length,1),dec(sm("con")/a.length,1),dec(sm("con")/sm("m"),3)]})}));
   $("tRend").innerHTML=rows.length?htmlTabla(["Insumo","Tipología","Deptos ejecutados","m² por depto","Uso teórico por depto","Uso real por depto (promedio)","Rendimiento ponderado (unidad / m²)"],rows):'<tbody><tr><td style="text-align:left">Aún no hay deptos con uso real de yeso, nivelación o puentes.</td></tr></tbody>';etiquetar($("tRend"));
@@ -3380,7 +3416,267 @@ function htmlTabla(head,rows){return`<thead><tr>${head.map(h=>`<th>${h}</th>`).j
 const etTxt=g=>g.et.map((n,k)=>(k?"E"+(k-1):"Sin etapa")+": "+n).join(" · ");
 function etiquetar(t){const hs=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((td,n)=>td.dataset.label=hs[n]||""))}
 function drawRes(){drawResAreas();if(RES.mat)drawResMat();if(RES.av)drawResAv();if(RES.et)drawResEt()}
-function drawResMat(){drawRend();
+
+// ---------- Resumen para decidir (gerencia) y presentación PowerPoint ----------
+const DIAS_SEM=()=>(ADM.conf&&ADM.conf.diasSem)||5;
+function resGerIns(I){const i=I.id,D=DEPTOS.filter(d=>ficha(d.id,i)>0);if(!D.length)return null;
+  const Rg=d=>S.reg[d.id+"|"+i]||{},o=ocIns(i),U=usadoIns(i),RI=rendIns(I),cer=RI.dep;
+  if(!o.real&&!cer.length)return null;
+  const Tt=D.reduce((a,d)=>a+ficha(d.id,i),0),tCer=cer.reduce((a,z)=>a+z.T,0),sEj=cer.reduce((a,z)=>a+z.ej,0),sPe=cer.reduce((a,z)=>a+z.pe,0);
+  const tPend=D.filter(d=>!(Rg(d).con>0)).reduce((a,d)=>a+ficha(d.id,i),0),gast=U.ins+U.rp+U.vm,proy=gast+RI.falta;
+  const desv=tCer?(tCer-sEj)/tCer:null,rendP=RI.pond,rendC=o.real&&Tt?o.cant/Tt:null,lim=o.real&&tPend?(o.cant-gast)/tPend:null,rendF=tPend?RI.falta/tPend:rendP;
+  const falta=o.real?Math.max(0,proy-o.cant):0,uf=o.p||0;
+  // stock en semanas de trabajo: ritmo de la partida × días × Teórico promedio por depto × rendimiento ponderado
+  let st=null,stB=null,sem=null,cP=0,Cn=null;if(o.real){st=o.rec-U.tot;Cn=((ADM.stock||{}).c||[]).filter(x=>x.i===i).sort((a,b)=>a.f<b.f?1:-1)[0];cP=Cn?Math.max(0,Cn.teo-Cn.q-(Cn.qm||0)):0;stB=st-U.vm-cP;
+    const semC=ritmo(I.part)*DIAS_SEM()*(Tt/D.length)*rendP;sem=semC>0?Math.max(0,stB)/semC:null}
+  // tendencia: rendimiento acumulado de todas las fichas cerradas, al cierre de cada mes
+  const cf=cer.map(z=>({...z,f:Rg(z.d).f||""})).filter(z=>z.f).sort((a,b)=>a.f<b.f?-1:1),meses=[...new Set(cf.map(z=>z.f.slice(0,7)))].slice(-3);
+  const trend=meses.map(m=>{const h=cf.filter(z=>z.f.slice(0,7)<=m),T=h.reduce((a,z)=>a+z.T,0);return[m,T?h.reduce((a,z)=>a+z.ej,0)/T:null]}).filter(x=>x[1]!=null);
+  // dónde está lo que llegó
+  const cau={};cer.forEach(z=>{if(z.pe>0)cau[z.cau]=(cau[z.cau]||0)+z.pe});if(U.rp)cau["Daño de lo ya instalado"]=(cau["Daño de lo ya instalado"]||0)+U.rp;if(U.vm)cau["Material malo en bodega"]=(cau["Material malo en bodega"]||0)+U.vm;
+  const motTop=Object.entries(cau).sort((a,b)=>b[1]-a[1])[0];
+  const dst=o.real&&o.rec>0?{rec:o.rec,inst:sEj,bod:Math.max(0,stB),uso:U.uso,per:sPe+U.rp+U.vm,sin:cP}:null;
+  const tipA=RI.tip.filter(x=>x.n>=MINTIP&&x.r!=null).sort((a,b)=>b.r-a.r)[0];
+  // semáforos
+  const cob=!o.real?null:proy<=o.cant?"v":"r";
+  const con=desv==null?null:desv>=0?"v":cob==="r"?"r":"a";
+  const stk=sem==null?null:sem<1?"r":sem<2?"a":sem<=4?"v":"a";
+  const mej=trend.length>=2&&trend[trend.length-1][1]<=trend[0][1]-0.02&&cob!=="r";
+  const est=[cob,con,stk].includes("r")?"r":[cob,con,stk].includes("a")?"a":mej?"m":"v";
+    // rendimiento físico (por m²) cuando el material tiene cubicación por tipología
+  let fis=null;const BF=baseFis(i),MM=BF&&BF.b;if(MM&&D.every(d=>MM[d.tipo]>0)){const m2=d=>MM[d.tipo]||0,K=BF.k,m2T=D.reduce((a,d)=>a+m2(d),0),m2C=cer.reduce((a,z)=>a+m2(z.d),0),m2P=D.filter(d=>!(Rg(d).con>0)).reduce((a,d)=>a+m2(d),0);
+    const mDep=d=>m2(d),trF=meses.map(m=>{const h=cf.filter(z=>z.f.slice(0,7)<=m),A=h.reduce((a,z)=>a+mDep(z.d),0);return[m,A?h.reduce((a,z)=>a+z.ej,0)/A:null]}).filter(z=>z[1]!=null);
+    const tip={};RI.tip.forEach(t=>{const zz=cer.filter(z=>z.d.tipo===t.t),A=zz.reduce((a,z)=>a+mDep(z.d),0);tip[t.t]=t.n>=MINTIP&&A?zz.reduce((a,z)=>a+z.ej,0)/A:null});
+    const rP=m2C?K*sEj/m2C:null;Object.keys(tip).forEach(k=>{tip[k]=tip[k]==null?rP:K*tip[k]});
+    fis={u:BF.u,rendP:rP,rendT:m2T?K*Tt/m2T:null,rendC:o.real&&m2T?K*o.cant/m2T:null,lim:o.real&&m2P?K*(o.cant-gast)/m2P:null,trend:trF.map(z=>[z[0],K*z[1]]),tip,m2Dep:m2T/D.length,base:BF.base}}
+  return{I,u:I.u,Tt,tCer,tPend,gast,proy,o,uf,desv,rendP,rendC,lim,rendF,falta,sem,stB,dst,trend,motTop,tipA,cob,con,stk,est,Cn,pond:RI.pond,fis}}
+function resGerTodos(){return INS.map(resGerIns).filter(Boolean)}
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],mesN=m=>MES[+m.slice(5,7)-1];
+function lineasGer(x){const L=[],u=x.u==="un"?"unidades":x.u;
+  if(x.cob==="r")L.push(["r","La orden de compra no alcanza para terminar: faltan "+dec(Math.ceil(x.falta),0)+" "+u+(x.uf?" ("+dec(x.falta*x.uf,0)+" UF)":"")]);
+  if(x.con==="a")L.push(["a","Se usa "+dec(Math.abs(x.desv)*100,0)+" % sobre el Teórico, pero la orden de compra alcanza"]);
+  if(x.con==="r"&&x.cob!=="r")L.push(["r","Se usa "+dec(Math.abs(x.desv)*100,0)+" % sobre el Teórico"]);
+  if(x.stk==="r")L.push(["r","Stock para "+dec(x.sem,1)+" semanas de trabajo: pedir despacho urgente"]);
+  if(x.stk==="a")L.push(["a","Stock para "+dec(x.sem,1)+" semanas de trabajo: "+(x.sem<2?"bajo la meta de 2 semanas":"frenar despachos")]);
+  if(x.est==="m")L.push(["m","El rendimiento bajó de "+dec(x.trend[0][1],2)+" a "+dec(x.trend[x.trend.length-1][1],2)+" y la orden de compra alcanza"]);
+  return L}
+function drawResGer(){const el=$("resGer");if(!el)return;const X=resGerTodos(),n=k=>X.filter(x=>x.est===k).length;RG=X;
+  if(!X.length){el.innerHTML='<div class="cap2">Sin materiales con fichas cerradas o reporte de OC.</div>';drawResDet(X);return}
+  const orden={r:0,a:1,m:2,v:3},alr=X.filter(x=>x.est!=="v").sort((a,b)=>orden[a.est]-orden[b.est]);
+  const cl={r:"var(--bad)",a:"var(--warn)",m:"var(--good)"},tg={r:"Gestión",a:"Observación",m:"Mejora"};
+  el.innerHTML=`<div class="rg-k"><div><span>Sin alertas</span><b style="color:var(--good)">${n("v")+n("m")}</b></div><div><span>Requieren gestión</span><b style="color:var(--bad)">${n("r")}</b></div><div><span>En observación</span><b style="color:var(--warn)">${n("a")}</b></div></div>
+  ${alr.map(x=>`<div class="rg-r"><i style="background:${cl[x.est]}"></i><div><b>${esc(x.I.c||x.I.n)}</b>${lineasGer(x).map(l=>`<div>${esc(l[1])}</div>`).join("")}</div><span class="rg-t rg-t${x.est}">${tg[x.est]}</span></div>`).join("")}`;
+  drawResDet(X)}
+let RG=[],trS=null,tpS=null;
+const dotC={r:"var(--bad)",a:"var(--warn)",v:"var(--good)"},dot=k=>k?`<i class="rg-d" style="background:${dotC[k]}"></i>`:"";
+function drawResDet(X){const pi=porInsumo(),ida=id=>{const p=pi.find(z=>z.i.id===id);return p?p.ida:null};
+  // indicadores por material
+  $("tInd").innerHTML=`<thead><tr><th>Material</th><th>¿Alcanza la OC?</th><th>Desviación</th><th>Stock</th><th>IDA</th></tr></thead><tbody>${X.map(x=>{const sob=x.o.real?x.o.cant-x.proy:null;
+    return`<tr><td>${esc(x.I.c||x.I.n)}</td><td>${x.cob?dot(x.cob)+(sob>=0?"Sobran "+dec(Math.floor(sob),0):"Faltan "+dec(Math.ceil(-sob),0)):"Sin OC"}</td><td>${x.desv==null?"–":dot(x.con)+(x.desv>0?"+":"")+dec(x.desv*100,1)+" %"}</td><td>${x.sem==null?"–":dot(x.stk)+dec(x.sem,1)+" sem"}</td><td>${(()=>{const I=idaDep(x);return I?fIda(I.pct)+` <small class="mut">≈ ${dec(I.dep,0)} deptos</small>`:fIda(null)})()}</td></tr>`}).join("")}</tbody>`;
+  // consumo vs teórico: se reutiliza el gráfico y tabla existentes
+  $("secCvt").innerHTML=htmlCvt(X);
+  // tendencia
+  const ord={r:0,a:1,m:2,v:3},XS=[...X].sort((a,b)=>ord[a.est]-ord[b.est]),XT=XS.filter(x=>x.trend.length);
+  if(!trS)trS=new Set(XT.slice(0,1).map(x=>x.I.id));if(!tpS)tpS=new Set(XS.slice(0,1).map(x=>x.I.id));
+  msel($("chTr"),XT,trS);msel($("chTp"),XS,tpS);
+  $("svTr").innerHTML=XT.filter(x=>trS.has(x.I.id)).map(x=>`<div class="rg-mc"><div class="rg-mt"><b>${esc(x.I.c||x.I.n)}</b><span>Rendimiento ${dec(rv(x).real,2)}${rv(x).fis?" "+rv(x).u:""}</span></div>${svgTrend(x)}</div>`).join("")||'<div class="cap2">Elige uno o más materiales.</div>';
+  $("tTip").innerHTML=XS.filter(x=>tpS.has(x.I.id)).map(tipCard).join("")||'<div class="cap2">Elige uno o más materiales.</div>';
+  $("leyMat").innerHTML=[["Desviación","(Teórico − Consumo de ejecución) ÷ Teórico, de las fichas cerradas. Positivo es ahorro, negativo sobreconsumo. Verde: bajo el Teórico. Amarillo: sobre el Teórico pero la OC alcanza. Rojo: sobre el Teórico y la OC no alcanza."],
+    ["Rendimiento","En unidad física: Σ Consumo de ejecución ÷ Σ m² de todas las fichas cerradas (yeso, nivelación y puentes adherentes); en la tendencia, acumulado a fin de cada mes. Teórico = Σ Teórico ÷ Σ m². Materiales sin cubicación en m²: Σ Consumo de ejecución ÷ Σ Teórico. No incluye daños ni reprocesos. En morado: tipología con menos de "+MINTIP+" fichas cerradas, usa el rendimiento ponderado del material."],
+    ["Proyección de consumo","Lo ya consumido (fichas cerradas y distribuido en fichas abiertas) + Teórico faltante × rendimiento. La proyección final suma el consumo extra ya ocurrido (daños y reprocesos)."],
+    ["¿Alcanza la OC?","Cantidad OC − Proyección final. Con que se compró = Cantidad OC ÷ Teórico de toda la obra. Límite hoy = (Cantidad OC − ya gastado) ÷ Teórico que falta."],
+    ["Stock","Semanas de trabajo que cubre lo que hay en bodega: Disponible en bodega ÷ (deptos por día × "+DIAS_SEM()+" días × Teórico promedio por depto × rendimiento ponderado). Meta: 2 semanas. Menos de 1 rojo, 1 a 2 amarillo, 2 a 4 verde, más de 4 amarillo."],
+    ["IDA (Índice de Desviación de Abastecimiento)","% recepción OC − % avance de la partida. % recepción OC = Llegó por guías ÷ Cantidad OC. % avance = Teórico de los deptos con la partida terminada ÷ Teórico total. Positivo: llegó más de lo que se avanzó (sobrestock). En deptos = IDA × total de deptos de la partida; en unidades = IDA × Cantidad OC."]]
+    .map(([a,b])=>`<p><b>${a}:</b> ${b}</p>`).join("")}
+function msel(el,X,S){const op=el.querySelector("details")?.open;
+  el.innerHTML=`<details class="msel"${op?" open":""}><summary>${X.filter(x=>S.has(x.I.id)).map(x=>esc(x.I.c||x.I.n)).join(", ")||"Elegir materiales"}</summary><div>${X.map(x=>`<label><input type="checkbox" data-m="${x.I.id}"${S.has(x.I.id)?" checked":""}><span>${esc(x.I.c||x.I.n)}</span></label>`).join("")}</div></details>`;
+  el.querySelectorAll("[data-m]").forEach(c=>c.onchange=()=>{c.checked?S.add(c.dataset.m):S.delete(c.dataset.m);drawResDet(RG)})}
+function tipCard(x){const I=x.I,RI=rendIns(I),D=DEPTOS.filter(d=>ficha(d.id,I.id)>0),T=tipTabla(x),u=x.u;let sn=0,sd=0,sf=0;
+  const rows=RI.tip.map(t=>{const dep=D.filter(d=>d.tipo===t.t).length,fa=t.fAb+t.fSin;sn+=t.n;sd+=dep;sf+=fa;
+    return`<div class="tp-r"><span>${esc(t.t)}</span><div><div class="tp-b"><i style="width:${dep?Math.round(t.n/dep*100):0}%"></i></div><small>${t.n} de ${dep}</small></div><b${t.n<MINTIP?' style="color:var(--pond)"':""}>${dec(rv(x).tip(t.t),2)}</b><b>${dec(fa,0)}</b></div>`}).join("");
+  return`<div class="rg-mc"><div class="rg-mt"><b>${esc(I.c||I.n)}</b><span>Proyección final ${T.pie[2][1]} ${u}</span></div>
+  <div class="tp-r tp-h"><span>Tipo</span><span>Fichas cerradas</span><span>${rv(x).fis?rv(x).u:"Rend."}</span><span>Falta</span></div>${rows}
+  <div class="tp-r tp-t"><span>Total</span><small>${sn} de ${sd}</small><b>${dec(rv(x).real,2)}</b><b>${dec(sf,0)}</b></div>
+  <details class="tp-x"><summary>Ver tabla completa</summary><div class="tw"><table class="t1 rg-tb"><thead><tr>${T.h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${T.rows.map((r,k)=>`<tr${k===T.rows.length-1?' class="tot"':""}>${r.map((c,j)=>`<td${j===7&&T.pond[k]?' style="color:var(--pond);font-weight:700"':""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  ${T.pie.map(([l,v],k)=>`<div class="rg-pie${k===T.pie.length-1?" tot":""}"><span>${l}</span><b>${v}</b></div>`).join("")}</details></div>`}
+function extraIns(x){const U=usadoIns(x.I.id),ej=rendIns(x.I).dep.reduce((a,z)=>a+z.ej,0);return U.ins-ej+U.rp+U.vm}
+function htmlCvt(X){const Y=X.filter(x=>x.desv!=null),m=Math.max(0.02,...Y.map(x=>Math.abs(x.desv)));
+  const bars=Y.map(x=>{const w=Math.abs(x.desv)/m*50,neg=x.desv<0;return`<div class="cvt-r"><span>${esc(x.I.c||x.I.n)}</span><div class="cvt-b"><i style="${neg?"right:50%":"left:50%"};width:${w}%;background:${neg?"var(--bad)":"var(--good)"}"></i><b></b></div><span style="color:${neg?"var(--bad)":"var(--good)"}">${(x.desv>0?"+":"")+dec(x.desv*100,1)} %</span></div>`}).join("");
+  const ex=X.map(x=>[x,extraIns(x)]).filter(z=>z[1]>0).sort((a,b)=>b[1]*b[0].uf-a[1]*a[0].uf);
+  return`<div class="cvt">${bars}<div class="cvt-l"><span>Sobreconsumo</span><span>Ahorro</span></div></div>
+  <div class="arm-g" style="margin-top:6px">Consumo extra (daños y reprocesos)</div>${ex.length?ex.map(([x,q])=>`<div class="rg-pie"><span>${esc(x.I.c||x.I.n)}</span><b>${dec(q,0)} ${x.u}${x.uf?" · "+dec(q*x.uf,1)+" UF":""}</b></div>`).join(""):'<div class="cap2">Sin consumo extra registrado.</div>'}`}
+function tipTabla(x){const I=x.I,i=I.id,RI=rendIns(I),D=DEPTOS.filter(d=>ficha(d.id,i)>0),U=usadoIns(i),f=v=>dec(v,0);
+  const rows=[],pond=[];let s={dep:0,n:0,nA:0,uso:0,T:0,ej:0,pr:0,fa:0};
+  RI.tip.forEach(t=>{const dep=D.filter(d=>d.tipo===t.t).length,pr=t.ej+t.uso+t.fAb+t.fSin,fa=t.fAb+t.fSin;
+    rows.push([t.t,dep,t.n,t.nA,f(t.uso),f(t.T),f(t.ej),dec(rv(x).tip(t.t),2),f(pr),f(fa)]);pond.push(t.n<MINTIP);
+    s.dep+=dep;s.n+=t.n;s.nA+=t.nA;s.uso+=t.uso;s.T+=t.T;s.ej+=t.ej;s.pr+=pr;s.fa+=fa});
+  rows.push(["Total",s.dep,s.n,s.nA,f(s.uso),f(s.T),f(s.ej),dec(rv(x).real,2),f(s.pr),f(s.fa)]);pond.push(false);
+  const ext=extraIns(x);
+  return{h:["Tipología","Deptos","Fichas cerradas","Fichas abiertas","Distribuido en uso","Teórico cerradas","Consumo de ejecución","Rendimiento"+(rv(x).fis?" ("+rv(x).u+")":""),"Proyección de consumo","Proyección de consumo faltante"],rows,pond,
+    pie:[["Proyección de consumo (ejecución)",f(s.pr)],["Consumo extra ya ocurrido (daños y reprocesos)",f(ext)],["Proyección final del material",f(s.pr+ext)]]}}
+function svgTrend(x){const r=rv(x),tr=r.trend,lab=tr.map(t=>mesN(t[0])),igual=r.com!=null&&r.teo&&Math.abs(r.com-r.teo)/r.teo<=0.01,vals=tr.map(t=>t[1]).concat([r.teo,igual?null:r.com,r.lim].filter(v=>v!=null));
+  const pad=r.fis?0.08:0.03,mn=Math.min(...vals)-pad,mx=Math.max(...vals)+pad,W=360,H=170,L=24,Rr=24,T=22,B=26,X=k=>tr.length>1?L+k*(W-L-Rr)/(tr.length-1):(W)/2,Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+  const col=x.est==="r"?"var(--bad)":x.est==="a"?"var(--warn)":"var(--good)";let g="";const ln=(v,st,da,w)=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${st}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:""}/>`;
+  if(r.teo!=null)g+=ln(r.teo,"var(--accent)","",1.6);if(r.com!=null&&!igual)g+=ln(r.com,"var(--muted)","3 4",1.5);if(r.lim!=null)g+=ln(r.lim,"var(--ink)","8 5",1.8);
+  g+=`<polyline points="${tr.map((t,k)=>X(k)+","+Y(t[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="3"/>`+tr.map((t,k)=>`<circle cx="${X(k)}" cy="${Y(t[1])}" r="5" fill="${col}"/><text x="${X(k)}" y="${Y(t[1])-10}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${dec(t[1],2)}</text><text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${lab[k]}</text>`).join("");
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tendencia de rendimiento">${g}</svg><div class="rg-key"><span><i style="background:${col}"></i>Real ${r.fis?"("+r.u+")":""}</span><span><i style="background:var(--accent)"></i>${igual?"Teórico y compra":"Teórico"} ${dec(r.teo,2)}</span>${r.com!=null&&!igual?`<span><i class="dt" style="border-color:var(--muted)"></i>Con que se compró ${dec(r.com,2)}</span>`:""}${r.lim!=null?`<span><i class="ds" style="border-color:var(--ink)"></i>Límite ${dec(r.lim,2)}</span>`:""}</div>`}
+// ---------- armar presentación ----------
+let ARM=null,ARMORD=["mat","av","et"];const SECN={mat:"Materiales",av:"Avance",et:"Etapamiento"};
+// ---------- armar presentación: secciones, materiales y administración ----------
+function armDefault(X){const m=X.filter(x=>x.est!=="v").map(x=>x.I.id);return{sec:new Set(["res","rend","oc","ges"]),mat:new Set(m.length?m:X.map(x=>x.I.id)),adm:new Set(X.filter(x=>x.est==="r"&&x.dst).map(x=>x.I.id))}}
+function baseFis(i){if(typeof M2==="undefined")return null;
+  const T={yeso:{b:M2.yeso,k:1,u:"sacos/m²",base:"m² de yeso"},puy:{b:M2.yeso,k:20,u:"kg/m²",base:"m² de yeso"},niv:{b:M2.niv,k:2.5,u:"kg/m² por mm",base:"m² de losa, espesor 10 mm"},pun:{b:M2.niv,k:20,u:"kg/m²",base:"m² de losa"}};
+  if(T[i])return T[i];if(typeof M2PL!=="undefined"&&M2PL[i])return{b:M2PL[i],k:1,u:"planchas/m²",base:"m² de plancha neta (despiece)"};
+  const UNO={E:1,C:1,V:1,D:1,DV:1};
+  if(["mc150","mc90","meco","mnor","cu153","cu92","ceco","cnor"].includes(i))return{b:UNO,k:1,u:"barras/depto",base:"depto"};
+  if(i==="esq")return{b:UNO,k:1,u:"tiras/depto",base:"depto"};
+  const ROL={r94:28.8,r212:9,r141:14.4,r376:9};if(ROL[i])return{b:UNO,k:1/ROL[i],u:"rollos/depto",base:"depto",rol:ROL[i]};
+  return null}
+function rv(x){const f=x.fis;if(f&&f.rendP!=null)return{u:f.u,real:f.rendP,teo:f.rendT,com:f.rendC,lim:f.lim,trend:f.trend,tip:t=>f.tip[t],fis:true};
+  return{u:"por unidad del Teórico",real:x.rendP,teo:1,com:x.rendC,lim:x.lim,trend:x.trend,tip:t=>{const z=rendIns(x.I).tip.find(q=>q.t===t);return z?z.usa:null},fis:false}}
+function compraTxt(x){const r=rv(x);if(r.com==null||r.teo==null||Math.abs(r.com-r.teo)/r.teo<=0.01)return"";const u=x.u==="un"?"unidades":x.u,pd=x.Tt/DEPTOS.filter(d=>ficha(d.id,x.I.id)>0).length,cub=pd*r.com/r.teo;
+  return"La OC se compró para "+dec(r.com,2)+" "+(r.fis?r.u:"")+(r.com<r.teo?", bajo":", sobre")+" el Teórico de "+dec(r.teo,2)+(r.fis?"":" ")+": cubre "+dec(cub,1)+" de los "+dec(pd,1)+" "+u+" por depto."}
+function gestItems(x,tipo){const u=x.u==="un"?"unidades":x.u,L=[];
+  if(tipo!=="oc"&&(x.con==="a"||x.con==="r"||x.cob==="r")&&x.tipA&&x.tipA.r>x.rendP+0.01){const r=rv(x);L.push("Revisar el método en la tipología "+x.tipA.t+" (usa "+dec(r.tip(x.tipA.t),2)+(r.fis?" "+r.u:"")+")")}
+  if(tipo!=="rend"){if(x.cob==="r")L.push("OC por "+dec(Math.ceil(x.falta),0)+" "+u+(x.uf?" (≈ "+dec(x.falta*x.uf,0)+" UF)":""));
+    if(x.stk==="r")L.push("Pedir despacho urgente");else if(x.stk==="a")L.push(x.sem>4?"Frenar despachos hasta bajar a 3 semanas de stock":"Pedir despacho para volver a 2 semanas de stock");
+    const dc=x.Cn?Math.round((Date.now()-new Date(x.Cn.f))/864e5):null;if((x.est==="r"||x.est==="a")&&x.dst&&(dc==null||dc>7))L.push("Conteo de patio esta semana")}
+  return L}
+function idaDep(x){const p=porInsumo().find(z=>z.i.id===x.I.id),v=p?p.ida:null;if(v==null)return null;const nD=DEPTOS.filter(d=>ficha(d.id,x.I.id)>0).length;return{pct:v,dep:v/100*nD,un:v/100*(x.o.cant||0)}}
+function stkDep(x){if(x.stB==null)return null;const nD=DEPTOS.filter(d=>ficha(d.id,x.I.id)>0).length,pd=x.Tt/nD*x.rendP;return pd>0?Math.max(0,x.stB)/pd:null}
+function armPlan(X,A){const ord={r:0,a:1,m:2,v:3},M=[...X].filter(x=>A.mat.has(x.I.id)).sort((a,b)=>ord[a.est]-ord[b.est]),P=[];
+  if(A.sec.has("res"))P.push({g:"Resumen",t:"Estado de los materiales",d:X.length+" materiales controlados",k:"res"});
+  if(A.sec.has("rend")&&M.length){P.push({g:"Rendimiento",t:"Consumo vs Teórico",d:"todos los materiales elegidos",k:"cvt"});M.forEach(x=>P.push({g:"Rendimiento",t:x.I.c||x.I.n,d:"tendencia y tipología",k:"rend",x,est:x.est}))}
+  if(A.sec.has("oc")&&M.length){P.push({g:"Estado de OC y stock",t:"Todos los materiales",d:"OC, stock e IDA",k:"oc"});M.filter(x=>A.adm.has(x.I.id)&&x.dst).forEach(x=>P.push({g:"Estado de OC y stock",t:x.I.c||x.I.n,d:"administración del material",k:"adm",x,est:x.est}))}
+  if(A.sec.has("ges")&&M.some(x=>gestItems(x).length))P.push({g:"Gestiones",t:"Gestiones a realizar",d:M.filter(x=>gestItems(x).length).length+" materiales",k:"ges",M});
+  return P}
+function drawArm(){const P=$("armPanel"),X=RG;if(!ARM||!ARM.sec)ARM=armDefault(X);
+  const tg={r:"Gestión",a:"Observación",m:"Mejora",v:""},nm=x=>esc(x.I.c||x.I.n),ord={r:0,a:1,m:2,v:3},XS=[...X].sort((a,b)=>ord[a.est]-ord[b.est]);
+  const chk=(set,k,txt,t,dis)=>`<label class="arm-r${dis?" arm-n":""}"><input type="checkbox" data-set="${set}" data-k="${k}"${ARM[set].has(k)?" checked":""}${dis?" disabled":""}><span>${txt}</span>${t?`<span class="rg-t rg-t${t}">${tg[t]}</span>`:"<span></span>"}</label>`;
+  const plan=armPlan(X,ARM),multi=ARMORD.filter(k=>k==="mat").length>1,n=plan.length?plan.length+2:0;
+  P.innerHTML=`<div class="arm-g">Orden de las secciones</div>${ARMORD.map((k,i)=>`<div class="arm-r arm-o"><b>${i+1}</b><span>${SECN[k]}${k!=="mat"?' <small>· por definir</small>':""}</span><span><button data-up="${i}"${i?"":" disabled"} aria-label="Subir">↑</button><button data-dn="${i}"${i<2?"":" disabled"} aria-label="Bajar">↓</button></span></div>`).join("")}
+   <div class="arm-g">Materiales · contenido</div>
+   ${chk("sec","res","Resumen")}${chk("sec","rend","Rendimiento")}${chk("sec","oc","Estado de OC y stock")}${chk("sec","ges","Gestiones")}
+   <div class="arm-g">Materiales a mostrar</div>${XS.map(x=>chk("mat",x.I.id,nm(x),x.est==="v"?null:x.est)).join("")}
+   ${ARM.sec.has("oc")?`<div class="arm-g">Administración del material</div>${XS.filter(x=>ARM.mat.has(x.I.id)).map(x=>chk("adm",x.I.id,nm(x),null,!x.dst)).join("")}`:""}
+   <div class="arm-g">Avance</div><div class="arm-r arm-n"><span></span><span>Por definir</span><span></span></div>
+   <div class="arm-g">Etapamiento</div><div class="arm-r arm-n"><span></span><span>Por definir</span><span></span></div>
+   <button class="arm-b" id="armGo">Descargar PowerPoint · ${n} láminas</button><div class="err" id="errPpt"></div>`;
+  P.querySelectorAll("[data-set]").forEach(c=>c.onchange=()=>{const S=ARM[c.dataset.set];c.checked?S.add(c.dataset.k):S.delete(c.dataset.k);drawArm()});
+  P.querySelectorAll("[data-up],[data-dn]").forEach(b=>b.onclick=()=>{const i=+(b.dataset.up??b.dataset.dn),j=b.dataset.up!=null?i-1:i+1;[ARMORD[i],ARMORD[j]]=[ARMORD[j],ARMORD[i]];drawArm()});
+  $("armGo").onclick=()=>pptArmar(ARM)}
+async function pptArmar(A){const e=$("errPpt"),X=RG.length?RG:resGerTodos(),plan=armPlan(X,A);if(!plan.length){e.textContent="Elige al menos una lámina.";return}e.style.color="";e.textContent="Armando la presentación…";
+  try{if(!window.PptxGenJS)await cargar("https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js")}catch(z){e.textContent="No se pudo cargar el generador de PowerPoint.";return}
+  const p=new PptxGenJS();p.layout="LAYOUT_WIDE";
+  const F="Calibri",INK="1D2326",MU="5F676A",LN="E3E6E6",BG="F4F6F6",DK="0F2A22",AC="1D9E75",AL="5FD39A",SF="9FE1CB",RD="C8423A",AM="C98A12",GR="3B8A4E",BL="378ADD",PU="534AB7",GY="A8AEB0";
+  const BW=2.95,CX=3.4,CW=9.5,fecha=new Date().toLocaleDateString("es-CL",{day:"numeric",month:"short",year:"numeric"}),pie="Obra 812 Vive La Vara · "+fecha;
+  const EST={r:["Requiere gestión",RD],a:["En observación",AM],m:["Mejora",GR],v:["Sin alertas",GR]};
+  const nm=x=>x.I.c||x.I.n,uU=x=>x.u==="un"?"unidades":x.u,uC=x=>x.u==="un"?"un":x.u;
+  const SEC=ARMORD.map(k=>k==="mat"?["Materiales",plan]:[SECN[k],[]]).filter(z=>z[1].length),multi=SEC.length>1,DASH=[];
+  let pg=2;SEC.forEach(z=>{if(multi)pg++;z.ini=pg+1;z[1].forEach(it=>{it.pg=++pg});z.fin=pg});let SECT="";
+  // ---- piezas del estilo A
+  const banda=(s,sub,tit,kL,kV,kS,est)=>{s.background={color:"FFFFFF"};s.addShape(p.ShapeType.rect,{x:0,y:0,w:BW,h:7.5,fill:{color:DK},line:{color:DK}});
+    s.addText((SECT+(sub?" · "+sub:"")).toUpperCase(),{x:0.35,y:0.45,w:BW-0.6,h:0.5,fontFace:F,fontSize:9.5,color:AL,bold:true,charSpacing:1.5,valign:"top",fit:"shrink"});
+    s.addText(tit,{x:0.35,y:0.95,w:BW-0.6,h:1.7,fontFace:F,fontSize:24,bold:true,color:"FFFFFF",valign:"top",fit:"shrink"});
+    if(kV!=null){s.addText(kL,{x:0.35,y:4.0,w:BW-0.6,h:0.4,fontFace:F,fontSize:12,color:SF});s.addText(String(kV),{x:0.35,y:4.4,w:BW-0.5,h:0.95,fontFace:F,fontSize:38,bold:true,color:"FFFFFF",fit:"shrink"});if(kS)s.addText(kS,{x:0.35,y:5.35,w:BW-0.6,h:0.45,fontFace:F,fontSize:12,color:SF,fit:"shrink"})}
+    if(est){const [t,c]=EST[est];s.addText(t,{x:0.35,y:6.25,w:2.05,h:0.38,fontFace:F,fontSize:11,bold:true,color:"FFFFFF",fill:{color:c},align:"center",shape:p.ShapeType.roundRect,rectRadius:0.19})}
+    s.addText(pie+" · "+p.slides.length,{x:CX,y:7.05,w:CW,h:0.3,fontFace:F,fontSize:9.5,color:GY,align:"right"})};
+  const nota=(s,t)=>{s.addShape(p.ShapeType.line,{x:CX,y:6.62,w:CW,h:0,line:{color:LN,width:0.75}});s.addText(t,{x:CX,y:6.66,w:CW,h:0.36,fontFace:F,fontSize:9.5,color:MU,valign:"top",fit:"shrink"})};
+  const cols=(s,y,arr)=>{arr=arr.filter(Boolean);if(!arr.length)return;const w=(CW-0.4*(arr.length-1))/arr.length;arr.forEach(([t,v,c],k)=>{const x=CX+k*(w+0.4);s.addShape(p.ShapeType.line,{x,y,w,h:0,line:{color:c||AC,width:2}});s.addText(t,{x,y:y+0.1,w,h:0.32,fontFace:F,fontSize:11,bold:true,color:c||AC});s.addText(v,{x,y:y+0.42,w,h:1.0,fontFace:F,fontSize:13,color:INK,valign:"top",fit:"shrink"})})};
+  const dotT=(k,t)=>[{text:"● ",options:{color:k==="r"?RD:k==="a"?AM:k==="v"?GR:GY}},{text:t}];
+  // ---- portada e índice
+  {const s=p.addSlide();s.background={color:DK};s.addShape(p.ShapeType.rect,{x:0.7,y:2.2,w:0.12,h:2.6,fill:{color:AC},line:{color:AC}});
+    s.addText("OBRA 812",{x:1.1,y:2.1,w:10,h:0.4,fontFace:F,fontSize:14,bold:true,color:AL,charSpacing:3});
+    s.addText("Vive La Vara",{x:1.1,y:2.6,w:11,h:1.1,fontFace:F,fontSize:54,bold:true,color:"FFFFFF"});
+    s.addText("Informe de gestión · "+SEC.map(z=>z[0]).join(", "),{x:1.1,y:3.7,w:11,h:0.6,fontFace:F,fontSize:22,color:SF});
+    s.addText(fecha,{x:1.1,y:4.35,w:6,h:0.45,fontFace:F,fontSize:15,color:SF})}
+  {const s=p.addSlide();s.background={color:"FFFFFF"};s.addShape(p.ShapeType.rect,{x:0,y:0,w:BW,h:7.5,fill:{color:DK},line:{color:DK}});
+    s.addText("Contenido",{x:0.35,y:0.95,w:BW-0.6,h:0.8,fontFace:F,fontSize:28,bold:true,color:"FFFFFF"});
+    const nIt=SEC.reduce((a,z)=>a+z[1].length+new Set(z[1].map(i=>i.g)).size+1,0),lh=Math.min(0.4,6.0/Math.max(1,nIt)),fs=lh<0.32?11:13;let y=0.5;
+    SEC.forEach(([n,L],k)=>{const z=SEC[k];
+      s.addText((multi?String(k+1).padStart(2,"0")+"  ":"")+n,{x:CX,y,w:7,h:lh+0.05,fontFace:F,fontSize:fs+5,bold:true,color:INK,valign:"middle"});
+      s.addText("pág. "+z.ini+(z.fin>z.ini?"–"+z.fin:""),{x:CX+CW-2,y,w:2,h:lh+0.05,fontFace:F,fontSize:fs,color:MU,align:"right",valign:"middle"});y+=lh+0.1;
+      let g0="";L.forEach(it=>{if(it.g!==g0){g0=it.g;s.addText(it.g.toUpperCase(),{x:CX,y,w:6,h:lh,fontFace:F,fontSize:fs-2,bold:true,color:AC,charSpacing:1,valign:"bottom"});y+=lh}
+        const tx=[{text:it.t,options:{bold:true}},{text:"  "+it.d,options:{color:MU}}];if(it.est&&it.est!=="v")tx.push({text:"  · "+EST[it.est][0],options:{color:EST[it.est][1],bold:true}});
+        s.addText(tx,{x:CX+0.25,y,w:CW-1.3,h:lh,fontFace:F,fontSize:fs,color:INK,valign:"middle",fit:"shrink"});
+        s.addText(String(it.pg),{x:CX+CW-1,y,w:1,h:lh,fontFace:F,fontSize:fs,color:MU,align:"right",valign:"middle"});
+        s.addShape(p.ShapeType.line,{x:CX+0.25,y:y+lh,w:CW-0.25,h:0,line:{color:LN,width:0.5}});y+=lh});y+=0.25});
+    s.addText(pie+" · 2",{x:CX,y:7.05,w:CW,h:0.3,fontFace:F,fontSize:9.5,color:GY,align:"right"})}
+  const sep=(k,n)=>{const s=p.addSlide();s.background={color:AC};s.addText(String(k).padStart(2,"0"),{x:0.8,y:1.6,w:6,h:2.2,fontFace:F,fontSize:150,bold:true,color:"FFFFFF",transparency:55});s.addText(n,{x:0.9,y:3.9,w:11,h:1.1,fontFace:F,fontSize:48,bold:true,color:"FFFFFF"})};
+  // ---- láminas
+  const L={};
+  L.res=()=>{const s=p.addSlide(),n=k=>X.filter(x=>x.est===k).length,ord={r:0,a:1,m:2};banda(s,null,"Resumen","Requieren gestión",n("r"),"de "+X.length+" materiales controlados",null);
+    [["Sin alertas",n("v")+n("m"),GR],["Requieren gestión",n("r"),RD],["En observación",n("a"),AM]].forEach(([l,v,c],k)=>{const x=CX+k*3.25;s.addShape(p.ShapeType.roundRect,{x,y:0.55,w:3.0,h:1.2,fill:{color:BG},line:{color:BG},rectRadius:0.1});s.addText(String(v),{x:x+0.25,y:0.6,w:2.6,h:0.72,fontFace:F,fontSize:34,bold:true,color:c});s.addText(l,{x:x+0.25,y:1.28,w:2.6,h:0.36,fontFace:F,fontSize:13,color:MU})});
+    let y=2.15;X.filter(x=>x.est!=="v").sort((a,b)=>ord[a.est]-ord[b.est]).slice(0,6).forEach(x=>{const [t,c]=EST[x.est];s.addShape(p.ShapeType.ellipse,{x:CX+0.05,y:y+0.1,w:0.2,h:0.2,fill:{color:c},line:{color:c}});
+      s.addText(nm(x),{x:CX+0.45,y,w:7.2,h:0.34,fontFace:F,fontSize:15,bold:true,color:INK});s.addText(lineasGer(x).map(l=>l[1]).join(". ")+".",{x:CX+0.45,y:y+0.33,w:7.3,h:0.4,fontFace:F,fontSize:12.5,color:MU,valign:"top",fit:"shrink"});
+      s.addText(t,{x:CX+CW-1.55,y:y+0.03,w:1.55,h:0.34,fontFace:F,fontSize:10,bold:true,color:c,align:"center",line:{color:c,width:1},shape:p.ShapeType.roundRect,rectRadius:0.15});
+      s.addShape(p.ShapeType.line,{x:CX,y:y+0.8,w:CW,h:0,line:{color:LN,width:0.75}});y+=0.92});
+    const nv=X.filter(x=>x.est==="v");if(nv.length)s.addText("Sin alertas: "+nv.map(nm).join(", "),{x:CX,y:y+0.05,w:CW,h:0.4,fontFace:F,fontSize:12,color:MU,fit:"shrink"});
+    nota(s,"Revisamos si lo comprado alcanza para terminar, si se consume lo calculado (Teórico) y si el stock cubre 2 semanas de trabajo.")};
+  L.cvt=it=>{const s=p.addSlide(),M=X.filter(x=>A.mat.has(x.I.id)),Y=M.filter(x=>x.desv!=null).sort((a,b)=>a.desv-b.desv),ns=Y.filter(x=>x.desv<0).length;banda(s,"Rendimiento","Consumo vs Teórico","Sobre el Teórico",ns+" de "+Y.length,"materiales",null);
+    const m=Math.max(0.01,...Y.map(x=>Math.abs(x.desv))),x0=CX+5.0,half=2.5,rh=Math.min(0.62,4.0/Math.max(1,Y.length));
+    s.addText("Sobreconsumo",{x:x0-half,y:0.45,w:half-0.1,h:0.3,fontFace:F,fontSize:11,color:RD,align:"right"});s.addText("Ahorro",{x:x0+0.1,y:0.45,w:half,h:0.3,fontFace:F,fontSize:11,color:GR});
+    Y.forEach((x,k)=>{const y=0.85+k*rh,w=Math.abs(x.desv)/m*half,neg=x.desv<0,c=neg?RD:GR;
+      s.addText(nm(x),{x:CX,y,w:2.3,h:rh*0.8,fontFace:F,fontSize:13,color:INK,valign:"middle",fit:"shrink"});
+      s.addShape(p.ShapeType.rect,{x:neg?x0-w:x0,y:y+rh*0.15,w:Math.max(w,0.03),h:rh*0.5,fill:{color:c},line:{color:c}});
+      s.addText((x.desv>0?"+":"")+dec(x.desv*100,1)+" %",{x:CX+CW-1.3,y,w:1.3,h:rh*0.8,fontFace:F,fontSize:13,bold:true,color:c,align:"right",valign:"middle"})});
+    s.addShape(p.ShapeType.line,{x:x0,y:0.8,w:0,h:Y.length*rh+0.1,line:{color:MU,width:1}});
+    const ex=Y.map(x=>{const q=extraIns(x);return[nm(x),q*x.uf,q,uU(x)]}).filter(z=>z[2]>0).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    if(ex.length){const yE=Math.max(4.95,0.85+Y.length*rh+0.35);s.addShape(p.ShapeType.line,{x:CX,y:yE,w:CW,h:0,line:{color:AC,width:2}});s.addText("Consumo extra",{x:CX,y:yE+0.1,w:4,h:0.32,fontFace:F,fontSize:11,bold:true,color:AC});
+      const w=CW/ex.length;ex.forEach((z,k)=>{s.addText([{text:z[0],options:{bold:true,breakLine:true}},{text:dec(z[2],0)+" "+z[3]+(z[1]?" · "+dec(z[1],1)+" UF":""),options:{color:MU}}],{x:CX+k*w,y:yE+0.42,w:w-0.15,h:0.8,fontFace:F,fontSize:13,color:INK,valign:"top"})})}
+    nota(s,"Desviación = (Teórico − Consumo de ejecución) ÷ Teórico, de las fichas cerradas. Positivo es ahorro, negativo sobreconsumo. Consumo extra = daños y reprocesos, va aparte de la desviación.")};
+  L.rend=it=>{const x=it.x,r=rv(x),s=p.addSlide(),C=x.est==="r"?RD:x.est==="a"?AM:GR,uT=r.fis?r.u:"";banda(s,"Rendimiento",nm(x),"Rendimiento ponderado",dec(r.real,2),(r.fis?r.u+" · ":"")+"Teórico "+dec(r.teo,2),x.est);
+    const tr=r.trend.length?r.trend:[["Hoy",r.real]],lab=tr.map(t=>t[0]==="Hoy"?"Hoy":mesN(t[0])),R3=v=>Math.round(v*1000)/1000,ser=[{name:"Rendimiento ponderado",labels:lab,values:tr.map(t=>R3(t[1]))}],col=[C],dsh=["solid"];
+    const igual=r.com!=null&&r.teo&&Math.abs(r.com-r.teo)/r.teo<=0.01;
+    ser.push({name:(igual?"Teórico y con que se compró ":"Teórico ")+dec(r.teo,2),labels:lab,values:lab.map(()=>R3(r.teo))});col.push(AC);dsh.push("solid");
+    if(r.com!=null&&!igual){ser.push({name:"Con que se compró "+dec(r.com,2),labels:lab,values:lab.map(()=>R3(r.com))});col.push(GY);dsh.push("sysDot")}
+    if(r.lim!=null){ser.push({name:"Límite para que alcance "+dec(r.lim,2),labels:lab,values:lab.map(()=>R3(r.lim))});col.push("3C4447");dsh.push("dash")}
+    DASH.push(dsh);const vals=ser.flatMap(z=>z.values),st=r.fis?0.05:0.02,mn=Math.floor((Math.min(...vals)-st)/st)*st,mx=Math.ceil((Math.max(...vals)+st)/st)*st;
+    s.addChart(p.ChartType.line,ser,{x:CX-0.15,y:0.4,w:5.9,h:4.3,chartColors:col,lineDash:"DASHMARK",lineSize:3,lineDataSymbol:"circle",lineDataSymbolSize:10,valAxisMinVal:mn,valAxisMaxVal:mx,valAxisLabelFormatCode:"0.00",valAxisLabelFontSize:11,valAxisLabelColor:MU,catAxisLabelFontSize:13,catAxisLabelColor:MU,valAxisLineShow:false,catAxisLineShow:false,valGridLine:{color:"EEF0F0",size:0.75},showLegend:true,legendPos:"b",legendFontSize:10.5,legendFontFace:F,legendColor:MU});
+    const RI=rendIns(x.I),top=x.tipA&&x.tipA.r>x.rendP+0.01?x.tipA.t:null;
+    const hd=["Tipología","Cerradas","Rend."+(r.fis?" ("+r.u+")":"")].map(t=>({text:t,options:{bold:true,color:MU,fill:{color:BG},fontSize:10.5}}));
+    const rows=RI.tip.map(t=>[{text:t.t,options:{bold:t.t===top}},{text:String(t.n),options:{align:"right"}},{text:dec(r.tip(t.t),2),options:{align:"right",bold:true,color:t.n<MINTIP?PU:t.t===top?RD:INK}}]);
+    rows.push([{text:"Total",options:{bold:true}},{text:String(RI.tip.reduce((a,t)=>a+t.n,0)),options:{align:"right",bold:true}},{text:dec(r.real,2),options:{align:"right",bold:true}}]);
+    s.addTable([hd,...rows],{x:CX+6.0,y:0.55,w:3.5,colW:[1.1,1.0,1.4],fontFace:F,fontSize:12,color:INK,border:{type:"solid",color:LN,pt:0.75},rowH:Math.min(0.36,4.0/(rows.length+1)),valign:"middle"});
+    const cons=[];if(top)cons.push("La tipología "+top+" usa "+dec(r.tip(top),2)+(r.fis?" "+r.u:"")+", sobre el ponderado de "+dec(r.real,2)+".");const ct=compraTxt(x);if(ct)cons.push(ct);
+    const g=gestItems(x,"rend");cols(s,4.95,[cons.length?["A considerar",cons.join(" ")]:null,g.length?["Gestión",g.join(". ")+".",x.est==="r"?RD:AC]:null]);
+    nota(s,(r.fis&&x.fis.base==="depto"?"Rendimiento ponderado en "+r.u+" = Σ Consumo de ejecución ÷ N° de deptos cerrados"+(baseFis(x.I.id).rol?" (m² ÷ "+dec(baseFis(x.I.id).rol,1)+" m² por rollo)":"")+", acumulado a fin de cada mes. Teórico = Σ Teórico ÷ N° de deptos. Con que se compró = Cantidad OC ÷ deptos de toda la obra. Límite = (Cantidad OC − ya gastado) ÷ deptos que faltan.":r.fis?"Rendimiento ponderado en "+r.u+" = Σ Consumo de ejecución ÷ Σ "+(x.fis.base||"m²")+" de todas las fichas cerradas"+(x.I.id==="niv"?" (sacos × 25 kg ÷ m² ÷ 10 mm)":x.I.id==="puy"||x.I.id==="pun"?" (tinetas × 20 kg ÷ m²)":"")+", acumulado a fin de cada mes. Teórico = Σ Teórico ÷ Σ m². Con que se compró = Cantidad OC ÷ m² de toda la obra. Límite = (Cantidad OC − ya gastado) ÷ m² que faltan."
+      :"Sin cubicación en m² para este material: rendimiento = Σ Consumo de ejecución ÷ Σ Teórico de las fichas cerradas (1,00 = lo calculado). Con que se compró = Cantidad OC ÷ Teórico de toda la obra. Límite = (Cantidad OC − ya gastado) ÷ Teórico que falta.")+(RI.tip.some(t=>t.n<MINTIP)?" En morado: tipología con menos de "+MINTIP+" fichas cerradas, usa el ponderado.":""))};
+  L.oc=it=>{const s=p.addSlide(),M=X.filter(x=>A.mat.has(x.I.id)),ord={r:0,a:1,m:2,v:3},MS=[...M].sort((a,b)=>ord[a.est]-ord[b.est]),nr=M.filter(x=>x.cob==="r").length;
+    banda(s,"Estado de OC y stock","Todos los materiales","OC que no alcanza",nr+" de "+M.length,"materiales",null);
+    const hd=["Material","¿Alcanza la OC?","Stock","IDA"].map(t=>({text:t,options:{bold:true,color:MU,fill:{color:BG}}}));
+    const rows=MS.map(x=>{const sob=x.o.real?x.o.cant-x.proy:null,I=idaDep(x),sd=stkDep(x);
+      return[{text:nm(x),options:{bold:true}},{text:x.cob?dotT(x.cob,sob>=0?"Sobran "+dec(Math.floor(sob),0)+" "+uC(x):"Faltan "+dec(Math.ceil(-sob),0)+" "+uC(x)):"Sin OC"},
+        {text:x.sem==null?"–":dotT(x.stk,dec(x.sem,1)+" sem"+(sd!=null?"  (≈ "+dec(sd,0)+" deptos)":""))},{text:I==null?"–":(I.pct>0?"+":"")+dec(I.pct,0)+" %  (≈ "+dec(I.dep,0)+" deptos)"}]});
+    s.addTable([hd,...rows],{x:CX,y:0.55,w:CW,colW:[2.6,2.3,2.4,2.2],fontFace:F,fontSize:13,color:INK,border:{type:"solid",color:LN,pt:0.75},rowH:0.5,valign:"middle"});
+    nota(s,"¿Alcanza la OC? = Cantidad OC − lo que necesita la obra. Stock = semanas de trabajo en bodega (meta 2). IDA (Índice de Desviación de Abastecimiento) = % recepción OC − % avance físico; en deptos = IDA × total de deptos. Positivo = sobrestock.")};
+  L.adm=it=>{const x=it.x,d=x.dst,s=p.addSlide(),u=uU(x),pc=v=>d.rec?v/d.rec:0,sob=x.o.cant-x.proy;
+    banda(s,"Estado de OC y stock",nm(x)+"\nAdministración del material",x.cob==="r"?"Falta comprar":"La OC alcanza",x.cob==="r"?dec(Math.ceil(x.falta),0)+" "+uC(x):"+"+dec(Math.floor(sob),0)+" "+uC(x),x.cob==="r"?(x.uf?"≈ "+dec(x.falta*x.uf,0)+" UF":""):"de margen",x.est);
+    const bar=(y,l,v,mx,c)=>{s.addText(l,{x:CX,y,w:1.75,h:0.36,fontFace:F,fontSize:12,color:INK,valign:"middle"});s.addShape(p.ShapeType.rect,{x:CX+1.8,y:y+0.1,w:2.1,h:0.18,fill:{color:"F1F3F3"},line:{color:"F1F3F3"}});s.addShape(p.ShapeType.rect,{x:CX+1.8,y:y+0.1,w:Math.max(0.02,2.1*v/mx),h:0.18,fill:{color:c},line:{color:c}});s.addText(dec(v,0),{x:CX+3.9,y,w:0.75,h:0.36,fontFace:F,fontSize:12,bold:true,color:INK,align:"right",valign:"middle"})};
+    s.addText("¿Alcanza la OC? ("+u+")",{x:CX,y:0.5,w:4.6,h:0.3,fontFace:F,fontSize:11,color:MU});const mx=Math.max(x.proy,x.o.cant,d.rec);
+    bar(0.9,"Necesita la obra",x.proy,mx,"5E5E5E");bar(1.35,"Comprado (OC)",x.o.cant,mx,BL);bar(1.8,"Ya llegó",d.rec,mx,"85B7EB");
+    const X2=CX+5.0;s.addText("Dónde está lo que llegó",{x:X2,y:0.5,w:4.5,h:0.3,fontFace:F,fontSize:11,color:MU});
+    const cats=[["Instalado",d.inst,AC],["En bodega",d.bod,AC],["En deptos en uso",d.uso,AC],["Perdido o dañado",d.per,RD]];if(x.Cn)cats.push(["Sin explicar",d.sin,GY]);
+    cats.forEach(([l,v,c],k)=>{const y=0.9+k*0.42;s.addText(l,{x:X2,y,w:1.6,h:0.34,fontFace:F,fontSize:12,color:INK,valign:"middle"});s.addShape(p.ShapeType.rect,{x:X2+1.65,y:y+0.09,w:1.5,h:0.17,fill:{color:"F1F3F3"},line:{color:"F1F3F3"}});s.addShape(p.ShapeType.rect,{x:X2+1.65,y:y+0.09,w:Math.max(0.02,1.5*pc(v)),h:0.17,fill:{color:c},line:{color:c}});
+      s.addText(dec(v,0),{x:X2+3.15,y,w:0.7,h:0.34,fontFace:F,fontSize:12,bold:true,color:INK,align:"right",valign:"middle"});s.addText(dec(pc(v)*100,0)+" %",{x:X2+3.85,y,w:0.65,h:0.34,fontFace:F,fontSize:11,color:MU,align:"right",valign:"middle"})});
+    const yT=0.9+cats.length*0.42+0.05;s.addShape(p.ShapeType.line,{x:X2,y:yT,w:4.5,h:0,line:{color:INK,width:1.25}});s.addText("Total = ya llegó",{x:X2,y:yT+0.02,w:3,h:0.34,fontFace:F,fontSize:12,bold:true,color:INK,valign:"middle"});s.addText(dec(d.rec,0),{x:X2+3.15,y:yT+0.02,w:0.7,h:0.34,fontFace:F,fontSize:12,bold:true,color:INK,align:"right",valign:"middle"});s.addText("100 %",{x:X2+3.85,y:yT+0.02,w:0.65,h:0.34,fontFace:F,fontSize:11,color:MU,align:"right",valign:"middle"});
+    const cons=[],I=idaDep(x),sd=stkDep(x),pd=x.Tt/DEPTOS.filter(z=>ficha(z.id,x.I.id)>0).length*x.rendP;
+    if(x.stk&&x.stk!=="v")cons.push("Stock para "+dec(x.sem,1)+" semanas de trabajo.");
+    if(I&&I.un>0&&pd>0){const fal=I.un-d.bod-d.uso;if(fal>pd*0.5)cons.push("El IDA indica material para "+dec(I.dep,0)+" deptos más que el avance, pero en bodega y en deptos en uso hay para "+dec((d.bod+d.uso)/pd,0)+": revisar "+dec(fal/pd,0)+" deptos ("+dec(fal,0)+" "+u+").")}
+    const dc=x.Cn?Math.round((Date.now()-new Date(x.Cn.f))/864e5):null;if(dc!=null&&dc>7)cons.push("Último conteo de patio hace "+dc+" días.");
+    const g=gestItems(x,"oc");cols(s,4.6,[cons.length?["A considerar",cons.join(" ")]:null,g.length?["Gestión",g.join(". ")+".",x.est==="r"?RD:AC]:null]);
+    nota(s,"Necesita la obra = lo ya gastado + Teórico faltante × rendimiento de cada tipología. En bodega = llegó − instalado − en deptos en uso − perdido"+(x.Cn?" − faltante del último conteo de patio.":"."))};
+  L.ges=it=>{const s=p.addSlide(),M=it.M.filter(x=>gestItems(x).length),nG=M.reduce((a,x)=>a+gestItems(x).length,0);banda(s,null,"Gestiones","Gestiones a realizar",nG,"en "+M.length+(M.length>1?" materiales":" material"),null);
+    let y=0.55;const rh=Math.min(0.5,5.6/Math.max(1,nG));M.forEach(x=>{const [,c]=EST[x.est];gestItems(x).forEach((g,k)=>{if(!k){s.addShape(p.ShapeType.ellipse,{x:CX+0.05,y:y+rh/2-0.09,w:0.18,h:0.18,fill:{color:c},line:{color:c}});s.addText(nm(x),{x:CX+0.4,y,w:2.8,h:rh,fontFace:F,fontSize:14,bold:true,color:INK,valign:"middle"})}
+      s.addText(g,{x:CX+3.3,y,w:CW-3.3,h:rh,fontFace:F,fontSize:14,color:INK,valign:"middle",fit:"shrink"});s.addShape(p.ShapeType.line,{x:CX,y:y+rh,w:CW,h:0,line:{color:LN,width:0.75}});y+=rh})})};
+  SEC.forEach(([n,Lp],k)=>{SECT=multi?String(k+1).padStart(2,"0")+" · "+n:n;if(multi)sep(k+1,n);Lp.forEach(it=>L[it.k](it))});
+  try{let data=await p.write({outputType:"uint8array"});
+    try{if(window.JSZip){const z=await JSZip.loadAsync(data);let ci=0;const fs=Object.keys(z.files).filter(f=>/charts\/chart\d+\.xml$/.test(f)).sort((a,b)=>+a.match(/(\d+)\.xml/)[1]-+b.match(/(\d+)\.xml/)[1]);
+      for(const f of fs){let t=await z.file(f).async("string");if(!t.includes("DASHMARK"))continue;const DS=DASH[ci++]||["solid"];
+      t=t.split("<c:ser>").map((q,k)=>k===0?q:q.replace(/prstDash val="DASHMARK"/g,'prstDash val="'+(DS[k-1]||"solid")+'"').replace(/<c:marker>\s*<c:symbol val="circle"\/><c:size val="\d+"\/>/,k>1?'<c:marker><c:symbol val="none"/>':"$&")).join("<c:ser>");z.file(f,t)}
+      data=await z.generateAsync({type:"uint8array"})}}catch(z){}
+    e.textContent="";await guardar("Presentación obra 812 "+hoy()+".pptx",data,e,"Informes")}catch(z){console.error(z);e.textContent="No se pudo armar la presentación."}}
+function drawResMat(){drawRend();try{drawResGer()}catch(z){console.error(z)}
   const g=globales(),pi=g.pi,fs=filas(),reales=INS.filter(i=>ocIns(i.id).real);
   $("resNota").textContent=(reales.length?"OC y guías del reporte cargado el "+fCL(ADM.oc.fecha)+" para "+reales.length+" de "+INS.length+" insumos.":"Aún no hay reporte de OC cargado: Cantidad OC, Disponible OC y UF salen en cero.")+(g.ocultos.length?" No se muestran por no tener OC ni registros: "+g.ocultos.map(i=>i.n).join(", ")+".":"")+(ADM.vales?" Stock en bodega calculado con los vales de iConstruye.":"")+" Corte acumulado a la fecha.";
   $("kpis").innerHTML=[
@@ -3393,7 +3689,7 @@ function drawResMat(){drawRend();
     pi.map(x=>({c:[x.i.n+" ("+x.i.u+")",pctN(x.recep),dec(x.avP)+"%",fIda(x.ida),x.real?x.stock:"Sin OC",{t:!x.real||x.cob==null?"–":dec(x.cob),s:x.real&&x.cob!=null&&x.cob<MIN_DEPTOS?"var(--bad)":""}]})));
   $("chBar").innerHTML=svgBarras(pi);
   $("tCausa").innerHTML=htmlTabla(["Insumo","Desviación","Requerimiento","Requerimiento (UF)","Merma","Merma (UF)"],
-    [...pi.map(x=>({c:[x.i.n+" ("+x.i.u+")",{t:fmt(x.v),s:tone(x.v)},x.req,uf(x.ufReq),x.mer,{t:uf(x.ufMer),s:x.mer?"var(--bad)":""}]})),
+    [...pi.map(x=>({c:[x.i.n+" ("+x.i.u+")",{t:fmt(x.v),s:tone(x.v)},fN(x.req),uf(x.ufReq),fN(x.mer),{t:uf(x.ufMer),s:x.mer?"var(--bad)":""}]})),
      {tot:1,c:["Total","","",uf(g.ufReq),"",{t:uf(g.ufMer),s:g.ufMer?"var(--bad)":""}]}]);
   chips($("chTendIns"),(pi.some(x=>x.i.id===tendI)?pi:[{i:ins(tendI)},...pi]).map(x=>({id:x.i.id,label:x.i.n})),it=>tendI===it.id,it=>{tendI=it.id;drawRes()});
   $("chTend").innerHTML=svgFactor(tendencia(tendI));
@@ -3426,7 +3722,9 @@ const fechaHoy=()=>new Date().toLocaleDateString("es-CL");
 const nomArch=ext=>"Informe obra 812 "+hoy()+"."+ext;
 const r1=v=>v==null?null:Math.round(v*100)/100,r2=v=>Math.round(v*100)/100;
 
-$("btnXls").onclick=async()=>{const e=$("errExp");e.style.color="";if(!RES.mat&&!RES.av&&!RES.et){e.textContent="Elige al menos un área para exportar.";return}e.textContent="Preparando Excel…";
+$("btnArmar").onclick=()=>{const P=$("armPanel");P.hidden=!P.hidden;if(!P.hidden){if(!RG.length)RG=resGerTodos();drawArm();P.scrollIntoView({behavior:"smooth",block:"start"})}};
+$("btnXls").onclick=async()=>{const _sv=RES;RES={mat:true,av:true,et:true};try{await xlsTodo()}finally{RES=_sv}};
+async function xlsTodo(){const e=$("errExp");e.style.color="";if(!RES.mat&&!RES.av&&!RES.et){e.textContent="Elige al menos un área para exportar.";return}e.textContent="Preparando Excel…";
   try{if(!window.XLSX)await cargar("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")}catch(x){e.textContent="No se pudo cargar el generador de Excel. Revisa la conexión.";return}
   const g=globales(),A=[["Control de consumo de materiales · Obra 812 Vive La Vara"],["Corte acumulado al",fechaHoy()],[],
     ["1. Indicadores clave"],["Deptos terminados (etapa 4)",g.e4+" de "+DEPTOS.length],["Deptos por etapa",etTxt(g)],["Deptos etapa 4 según programa a hoy",avProg(4,hoy())],["Merma a la fecha (UF)",r2(g.ufMer)],["IDA % (ponderado en UF)",r1(g.ida)],["Insumos bajo stock mínimo",g.bajo+" de "+g.pi.filter(x=>x.real).length],[],
@@ -3452,7 +3750,7 @@ $("btnXls").onclick=async()=>{const e=$("errExp");e.style.color="";if(!RES.mat&&
   const wb=XLSX.utils.book_new();if(RES.mat){XLSX.utils.book_append_sheet(wb,ws,"Materiales");xlsFichas(wb);xlsRend(wb)}xlsAvEt(wb);
   const buf=XLSX.write(wb,{type:"array",bookType:"xlsx"});e.textContent="";await guardar(nomArch("xlsx"),new Uint8Array(buf));};
 
-$("btnPdf").onclick=async()=>{const e=$("errExp");e.style.color="";if(!RES.mat&&!RES.av&&!RES.et){e.textContent="Elige al menos un área para exportar.";return}e.textContent="Preparando PDF…";
+if($("btnPdf"))$("btnPdf").onclick=async()=>{const e=$("errExp");e.style.color="";if(!RES.mat&&!RES.av&&!RES.et){e.textContent="Elige al menos un área para exportar.";return}e.textContent="Preparando PDF…";
   try{if(!window.jspdf)await cargar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(x){e.textContent="No se pudo cargar el generador de PDF. Revisa la conexión.";return}
   const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),INK=[29,35,38],MU=[95,103,107],AC=[31,95,139],TE=[15,110,86],G=[47,125,79],RD=[178,58,42];
   const pu=i=>(i.c||i.n)+" ("+i.u.replace("²","2")+")",col=c=>doc.setTextColor(...c),tn=v=>v==null?MU:v<0?RD:G,g=globales(),pi=g.pi;
