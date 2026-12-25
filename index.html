@@ -532,6 +532,10 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .rcs-ic{width:40px;height:40px;border-radius:10px;background:var(--soft,rgba(127,127,127,.12));display:flex;align-items:center;justify-content:center;font-size:19px}
 .rcs-r b{display:block;font-size:15px;font-weight:600}.rcs-r small{color:var(--muted);font-size:12.5px}.rcs-r>i{color:var(--muted);font-style:normal;font-size:18px}
 .rcs-dp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px;font-variant-numeric:tabular-nums}.rcs-dp b{font-size:17px;font-weight:700;letter-spacing:.02em}.rcs-dp span{color:var(--muted);font-size:13.5px}
+.rcs-sit{display:block}.tip-sola>.card:first-child,.tip-sola>#tipCh{display:none}.rcs-pls{display:block;margin-top:8px;overflow:visible}.rcs-acc{display:none}
+.rcs-tg{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:22px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 16%,transparent);border:1px solid var(--tc)}
+.rcs-sel{display:flex;flex-direction:row;gap:12px;align-items:center;text-align:left}.rcs-sel .rcs-tg{min-width:40px;height:40px;font-size:16px;border-radius:10px}.rcs-sel b{display:block;font-size:16px}.rcs-sel small{color:var(--muted)}
+.rcs-pl0{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.rcs-pd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit}.rcs-pd b{font-size:15px}
 .rcs-1l{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.rcs-1l .chip{min-width:0;padding-left:0;padding-right:0;justify-content:center;text-align:center}
 .rcs-h{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:2px 0 -4px}
 .rcs-vac{color:var(--muted);font-size:13.5px;padding:6px 0}
@@ -586,7 +590,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.56) · 25 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.57) · 25 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -1524,7 +1528,7 @@ function drawSel(){
   if(matTab==="tip")matTab="rec";if(!puede("materiales")&&(matTab==="rap"||matTab==="reg"))matTab="rec";
   {const t=matTab==="reg"?"rap":matTab;document.querySelectorAll("#matTabs button").forEach(b=>{b.classList.toggle("on",b.dataset.t===t);b.classList.toggle("okb",b.dataset.t===t)})}
   $("matVarios").hidden=matTab!=="rap";$("matVarios").onclick=()=>{matTab="reg";RP.msg="";drawSel();window.scrollTo(0,0)};$("matRegVolver").onclick=()=>{matTab="rap";drawSel();window.scrollTo(0,0)};
-  $("matReg").hidden=matTab!=="reg";$("matRcs").hidden=matTab!=="rec";$("matTip").hidden=!(matTab==="rec"&&RCS.v==="ficha");$("matRap").hidden=matTab!=="rap";$("matGes").hidden=matTab!=="ges";if(matTab==="ges"){try{drawGes()}catch(e){console.error(e)}return}if(matTab==="rec"){drawRcs();return}if(matTab==="rap"){drawRap();return}
+  $("matReg").hidden=matTab!=="reg";$("matRcs").hidden=matTab!=="rec";$("matTip").hidden=!(matTab==="rec"&&RCS.v==="ficha"&&RCS.dsel);$("matRap").hidden=matTab!=="rap";$("matGes").hidden=matTab!=="ges";if(matTab==="ges"){try{drawGes()}catch(e){console.error(e)}return}if(matTab==="rec"){drawRcs();return}if(matTab==="rap"){drawRap();return}
   if(!pkSel.t)pkSel.t=TORRES[0];const box=$("chDeptos"),dt=DEPTOS.filter(d=>d.t===pkSel.t),pisos=[...new Set(dt.map(d=>d.piso))].sort((a,b)=>b-a);
   const ES={};DEPTOS.forEach(d=>ES[d.id]=estDep(d.id));const cnt=(t,e)=>DEPTOS.filter(d=>d.t===t&&(e==="uso"?(ES[d.id]==="ab"||ES[d.id]==="al"):ES[d.id]===e)).length;
   box.innerHTML=`<div class="trow"><span class="trl">TORRE</span>${TORRES.map(t=>{const n=DEPTOS.filter(d=>d.t===t&&selD.has(d.id)).length,na=cnt(t,"al");return`<button class="chip${t===pkSel.t?" on":""}" data-st="${t}" title="Torre ${t} · ${DEPTOS.find(d=>d.t===t).ed}">${t}${n?`<i class="trn">${n}</i>`:na?'<i class="trn r">!</i>':""}</button>`}).join("")}</div>
@@ -3567,35 +3571,92 @@ const rcsDocs=()=>Array.isArray((ADM.conf||{}).rec)?ADM.conf.rec:[];
 const rcsImg=(t,k,j)=>"recursos/"+t+"-"+k+"-"+j+".jpg";
 function rcsFila(ic,t,sub,attr){return`<button class="rcs-r" ${attr}><span class="rcs-ic">${ic}</span><span><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span><i>›</i></button>`}
 function rcsDocFila(d){const c=RCS_CAT[d.cat]||RCS_CAT.otro;return rcsFila(c[0],d.n,c[1]+(d.f?" · "+fCL(d.f):""),`data-rdoc="${esc(d.id)}"`)}
+const RCS_COL={E:"#1D9E75",C:"#BA7517",V:"#7F77DD",D:"#378ADD",DV:"#D85A30"};
+const RCS_ARQ={A1:[["Planta 1º piso","VLV-ARQ-PL-A05_EA1_P1.pdf"],["Planta piso tipo (2º y 3º)","VLV-ARQ-PL-A06_EA1_PT.pdf"],["Planta 4º piso","VLV-ARQ-PL-A07_EA1_P4.pdf"],["Planta de techumbre","VLV-ARQ-PL-A08_EA1_Techumbre.pdf"],["Elevaciones","VLV-ARQ-PL-A09_EA1_Elevaciones.pdf"],["Cortes","VLV-ARQ-PL-A10_EA1_Cortes_1.pdf"]]};
+/* planito por edificio: columnas de izquierda a derecha como en la planta; [arriba, abajo] o "es" = escalera (acceso arriba) */
+const RCS_SITIO={
+ "1":{"01":[452,1368],"02":[452,1415],"04":[565,1377],"03":[565,1418],"05":[716,1377],"06":[716,1418],"08":[811,1369],"07":[811,1423]},
+ "2":{"01":[1034,1364],"02":[1034,1419],"04":[1129,1373],"03":[1129,1414],"05":[1280,1373],"06":[1280,1414],"08":[1375,1365],"07":[1375,1419]},
+ "3":{"01":[1599,1350],"02":[1599,1404],"04":[1694,1358],"03":[1694,1399],"05":[1845,1358],"06":[1845,1399],"08":[1946,1350],"07":[1946,1404]},
+ "4":{"08":[2384,1054],"07":[2439,1054],"05":[2393,1149],"06":[2433,1149],"04":[2393,1300],"03":[2433,1300],"01":[2384,1396],"02":[2438,1396]},
+ "5":{"01":[2041,1108],"02":[2041,1053],"04":[1945,1099],"03":[1945,1058],"05":[1794,1099],"06":[1794,1058],"08":[1699,1107],"07":[1699,1053]},
+ "6":{"01":[1466,1103],"02":[1466,1048],"04":[1370,1094],"03":[1370,1054],"05":[1219,1094],"06":[1219,1054],"08":[1124,1103],"07":[1124,1048]},
+ "7":{"01":[811,1108],"02":[811,1053],"04":[716,1099],"03":[716,1059],"05":[565,1099],"06":[565,1059],"08":[453,1105],"07":[453,1060]}};
+/* grilla de cada torre según el emplazamiento: eje largo (4 grupos) y eje corto (2 filas) */
+function rcsGrilla(tr){const P=RCS_SITIO[tr];if(!P)return null;const E=Object.entries(P),cl=v=>{const u=[];v.sort((a,b)=>a-b).forEach(x=>{if(!u.length||x-u[u.length-1][0]>40)u.push([x]);else u[u.length-1].push(x)});return u.map(g=>g.reduce((a,b)=>a+b,0)/g.length)};
+  const X=cl(E.map(e=>e[1][0])),Y=cl(E.map(e=>e[1][1])),hor=X.length>=Y.length,near=(L,v)=>L.reduce((b,x,i)=>Math.abs(x-v)<Math.abs(L[b]-v)?i:b,0);
+  const g={};E.forEach(([n,[x,y]])=>g[n]=hor?[near(X,x),near(Y,y)]:[near(Y,y),near(X,x)]);return{hor,g,n:hor?X.length:Y.length}}
+const RCS_PLAN={A1:{c:[["01","02"],"es",["04","03"],["05","06"],"es",["08","07"]],w:[4.1,1.2,4.6,4.6,1.2,4.1]}};
+const RCS_OTRO={"1|1":{"01":"local","02":"local"},"7|1":{"07":"local","08":"local"},"3|1":{"07":"multiuso","08":"multiuso"}};
+function rcsSitio(sel){const B=TORRES.map(t=>{const v=Object.values(RCS_SITIO[t]||{});if(!v.length)return null;const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]);return{t,x0:Math.min(...xs)-40,x1:Math.max(...xs)+70,y0:Math.min(...ys)-22,y1:Math.max(...ys)+30}}).filter(Boolean);
+  const X0=300,X1=2520,Y0=1010,Y1=1460,W=340,k=W/(X1-X0),H=Math.round((Y1-Y0)*k)+8,sx=x=>(x-X0)*k,sy=y=>(y-Y0)*k+4;
+  return`<svg class="rcs-sit" viewBox="-14 0 ${W+14} ${H}" width="100%" role="img" aria-label="Emplazamiento: elige la torre">
+    <text x="-6" y="${H/2}" font-size="8.5" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 -6 ${H/2})">La Vara · acceso</text>
+    ${B.map(b=>{const on=b.t===sel;return`<g data-rtor="${b.t}" style="cursor:pointer"><rect x="${sx(b.x0)}" y="${sy(b.y0)}" width="${(b.x1-b.x0)*k}" height="${(b.y1-b.y0)*k}" rx="4" fill="${on?"var(--ink)":"none"}" stroke="${on?"var(--ink)":"var(--muted)"}" stroke-width="${on?1.4:1}"/>
+      <text x="${sx((b.x0+b.x1)/2)}" y="${sy((b.y0+b.y1)/2)+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${on?"var(--surface)":"var(--ink)"}">T${b.t}</text></g>`}).join("")}</svg>`}
+function rcsPlanito(tr,piso){const L=DEPTOS.filter(d=>d.t===tr&&d.piso===piso),ed=(L[0]||{}).ed,G=rcsGrilla(tr);
+  const tag=d=>`<span class="rcs-tg" style="--tc:${RCS_COL[d.tipo]||"#888"}">${esc(d.tipo)}</span>`;
+  if(!G)return`<div class="rcs-pl0">${L.sort((a,b)=>a.id.localeCompare(b.id)).map(d=>`<button class="rcs-pd" data-rdep="${d.id}"><b>${esc(d.id.slice(1))}</b>${tag(d)}</button>`).join("")}</div>`;
+  /* escaleras entre el grupo 01/02 y el 03/04, y entre el 05/06 y el 07/08 */
+  const gi=n=>G.g[n][0],esc2=[[gi("01"),gi("04")],[gi("05"),gi("08")]].map(p=>Math.max(p[0],p[1]));
+  const slot=[];for(let i=0;i<G.n;i++){if(esc2.includes(i))slot.push("es");slot.push(i)}
+  const ww=slot.map(x=>x==="es"?.3:1),tw=ww.reduce((a,b)=>a+b,0),gap=3;
+  const LONG=G.hor?340:300,SHORT=G.hor?150:150;let pos=0,g="";
+  const box=(a,b,l,c)=>G.hor?[a,b,l,c]:[b,a,c,l];
+  slot.forEach((sl,si)=>{const len=ww[si]/tw*LONG;
+    if(sl==="es"){const [x,y,w,h]=box(pos+gap/2,0,len-gap,SHORT);g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width=".8"/>`}
+    else [0,1].forEach(j=>{const n=Object.keys(G.g).find(k=>G.g[k][0]===sl&&G.g[k][1]===j),d=n&&L.find(z=>z.id.slice(-2)===n),[x,y,w,h]=box(pos+gap/2,j*SHORT/2+gap/2,len-gap,SHORT/2-gap);
+      if(!d){const o=(RCS_OTRO[tr+"|"+piso]||{})[n]||"";g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="var(--line)"/>${o?`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(o)}</text>`:""}`;return}
+      const col=RCS_COL[d.tipo]||"#888",cx=x+w/2,cy=y+h/2;
+      g+=`<g data-rdep="${d.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="1.2"/>
+        <text x="${cx}" y="${cy-3}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${esc(d.id.slice(1))}</text>
+        <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="12" font-weight="600" fill="${col}">${esc(d.tipo)}</text></g>`});
+    pos+=len});
+  const [VW,VH]=G.hor?[LONG,SHORT]:[SHORT,LONG];
+  return`<svg class="rcs-pls" viewBox="-1 -1 ${VW+2} ${VH+2}" width="100%" style="${G.hor?"":"max-width:190px;margin:8px auto 0"}" role="img" aria-label="Planito de la torre ${esc(tr)} piso ${piso}">${g}</svg>`}
+function rcsPlanitoViejo(tr,piso){const L=DEPTOS.filter(d=>d.t===tr&&d.piso===piso),ed=(L[0]||{}).ed,P=RCS_PLAN[ed];
+  const tag=d=>`<span class="rcs-tg" style="--tc:${RCS_COL[d.tipo]||"#888"}">${esc(d.tipo)}</span>`;
+  if(!P)return`<div class="rcs-pl0">${L.sort((a,b)=>a.id.localeCompare(b.id)).map(d=>`<button class="rcs-pd" data-rdep="${d.id}"><b>${esc(d.id.slice(1))}</b>${tag(d)}</button>`).join("")}</div><div class="cap2" style="margin-top:6px">Planito del edificio ${esc(ed||"")} pendiente</div>`;
+  const W=340,tw=P.w.reduce((a,b)=>a+b,0),H=176,top=22,hh=(H-top-6)/2;let x=0,g="";
+  P.c.forEach((c,i)=>{const w=P.w[i]/tw*W;
+    if(c==="es"){g+=`<rect x="${x+2}" y="${top}" width="${w-4}" height="${H-top-6}" rx="4" fill="none" stroke="var(--muted)" stroke-dasharray="3 3" stroke-width=".8"/>
+      <path d="M${x+w/2} 4 v12 m-4 -4 l4 4 l4 -4" fill="none" stroke="var(--muted)" stroke-width="1.4"/><text x="${x+w/2}" y="${top+hh}" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="var(--muted)" transform="rotate(-90 ${x+w/2} ${top+hh})">escalera</text>`}
+    else c.forEach((n,k)=>{const d=L.find(z=>z.id.slice(-2)===n),y=top+k*(hh+0)+(k?2:0);
+      if(!d){g+=`<rect x="${x+2}" y="${y}" width="${w-4}" height="${hh-2}" rx="6" fill="none" stroke="var(--line)"/>`;return}
+      const col=RCS_COL[d.tipo]||"#888";
+      g+=`<g data-rdep="${d.id}" style="cursor:pointer"><rect x="${x+2}" y="${y}" width="${w-4}" height="${hh-2}" rx="6" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="1.2"/>
+        <text x="${x+w/2}" y="${y+hh/2-6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${esc(d.id.slice(1))}</text>
+        <text x="${x+w/2}" y="${y+hh/2+12}" text-anchor="middle" font-size="12" font-weight="600" fill="${col}">${esc(d.tipo)}</text></g>`});
+    x+=w});
+  return`<svg class="rcs-pls" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Planito de la torre ${esc(tr)} piso ${piso}">${g}</svg><div class="rcs-acc"><span>↓ acceso</span></div>`}
 function rcsUna(el,L,on,f){el.className="rcs-1l";el.innerHTML=L.map(([v,l])=>`<button class="chip${v===on?" on":""}" data-v="${esc(v)}">${esc(l)}</button>`).join("");el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>f(b.dataset.v))}
-function drawRcs(){const box=$("matRcs"),TP=Object.keys(FICHA);if(!RCS.t)RCS.t=TIPV.t||TP[0];if(!RCS.tor)RCS.tor=TORRES[0];
-  if(RCS.v==="ficha"){box.innerHTML=`<button class="lnk rcs-bk" id="rcsBk">‹ Recursos</button>`;$("rcsBk").onclick=()=>{RCS.t=TIPV.t||RCS.t;RCS.v=null;drawSel();window.scrollTo(0,0)};TIPV.t=RCS.t;drawTip(1);return}
-  if(RCS.v&&RCS_K[RCS.v]){const k=RCS.v,n=(RCS_PDF[RCS.t]||{})[k]||0,K=RCS_K[k];
-    box.innerHTML=`<button class="lnk rcs-bk" id="rcsBk">‹ Recursos</button><div class="card" style="padding:12px 14px"><b style="font-size:18px">${esc(K[1])} · tipo ${esc(RCS.t)}</b>
-      ${Array.from({length:n},(_,j)=>`<img class="rcs-img" loading="lazy" src="${rcsImg(RCS.t,k,j+1)}" alt="${esc(K[1])} tipo ${esc(RCS.t)}, lámina ${j+1} de ${n}">`).join("")}</div>`;
-    $("rcsBk").onclick=()=>{RCS.v=null;drawRcs();window.scrollTo(0,0)};box.querySelectorAll(".rcs-img").forEach(im=>im.onclick=()=>verFoto(im.src));return}
-  const D=rcsDocs(),seg=`<div class="seg" id="rcsM"><button data-m="tip" class="${RCS.m==="tip"?"on okb":""}">Tipologías</button><button data-m="tor" class="${RCS.m==="tor"?"on okb":""}">Torres</button></div>`;
-  if(RCS.m==="tip"){const t=RCS.t,dt=DEPTOS.filter(d=>d.tipo===t),P=RCS_PDF[t]||{},Dt=D.filter(d=>d.k==="tip"&&d.v===t);
-    const pos=[...new Set(dt.map(d=>d.id.slice(-2)))].sort(),trs=[...new Set(dt.map(d=>d.t))].sort(),ex=DEPTOS.filter(d=>d.tipo!==t&&trs.includes(d.t)&&pos.includes(d.id.slice(-2)));
-    const yL=L=>L.length>1?L.slice(0,-1).join(", ")+" y "+L[L.length-1]:L.join(""),trTx=trs.length===TORRES.length?"todas las torres":(trs.length>1?"torres ":"torre ")+yL(trs);
-    const exP={};ex.forEach(d=>(exP[d.t]=exP[d.t]||[]).push(d.id.slice(1)));
-    const linea=ex.length>dt.length?`<b>${dt.map(d=>"T"+d.t+" "+d.id.slice(1)).join(" · ")}</b>`:`<b>${pos.join(" · ")}</b><span>${trTx}</span>`;
-    const exTx=ex.length&&ex.length<=dt.length?"Menos "+Object.entries(exP).map(([k,v])=>yL(v.sort())+" de la torre "+k).join("; ")+" ("+[...new Set(ex.map(d=>d.tipo))].join(", ")+")":"";
-    box.innerHTML=`${seg}<div class="chips" id="rcsCh"></div>
-      <div class="card" style="padding:12px 14px"><div class="fila" style="gap:8px;align-items:center"><input class="txt" id="rcsDep" inputmode="numeric" placeholder="Depto, ej. 4205" style="flex:1"><button class="small" id="rcsBus">Ver tipología</button></div><div class="err" id="rcsErr" style="text-align:left"></div></div>
-      <div class="card" style="padding:12px 14px"><div class="card-h" style="border:none;padding:0"><b style="font-size:18px">Tipología ${esc(t)}</b><span class="cap2">${dt.length} deptos</span></div>
-        <div class="rcs-dp">${linea}</div>${exTx?`<div class="cap2" style="margin-top:4px">${esc(exTx)}</div>`:""}</div>
-      <div class="card rcs-l" style="padding:4px 14px">${rcsFila("📋","Ficha de materiales","Teórico y sugerido por insumo",'data-rv="ficha"')}${Object.keys(RCS_K).filter(k=>P[k]).map(k=>rcsFila(RCS_K[k][0],RCS_K[k][1],RCS_K[k][2]+(P[k]>1?" · "+P[k]+" láminas":""),`data-rv="${k}"`)).join("")}${Dt.map(rcsDocFila).join("")}</div>`;
-    rcsUna($("rcsCh"),TP.map(x=>[x,x]),t,v=>{RCS.t=v;drawRcs()});
-    const bus=()=>{const v=String($("rcsDep").value).replace(/\D/g,""),d=DEPTOS.find(x=>x.id===v);if(!d){$("rcsErr").textContent=v?"No encuentro el depto "+v+". Escribe torre y número juntos, por ejemplo 4205.":"Escribe el número del depto";return}RCS.t=d.tipo;drawRcs();$("rcsErr").className="ok";$("rcsErr").textContent="Depto "+d.id.slice(1)+" de la torre "+d.t+" es tipología "+d.tipo+"."};
-    $("rcsBus").onclick=bus;$("rcsDep").onkeydown=e=>{if(e.key==="Enter")bus()}}
-  else{const tr=RCS.tor,Pl=D.filter(d=>d.k==="tor"&&d.v===tr),Ob=D.filter(d=>d.k==="gen"),ee=Ob.filter(d=>d.cat==="eecc"),ot=Ob.filter(d=>d.cat!=="eecc");
-    box.innerHTML=`${seg}<div class="chips" id="rcsCh"></div>
-      <div class="rcs-h">Torre ${esc(tr)}</div><div class="card rcs-l" style="padding:4px 14px">${Pl.map(rcsDocFila).join("")||'<div class="rcs-vac">Sin planos cargados</div>'}</div>
-      <div class="rcs-h">Toda la obra</div><div class="card rcs-l" style="padding:4px 14px">${ee.concat(ot).map(rcsDocFila).join("")||'<div class="rcs-vac">Sin EECC ni documentos cargados</div>'}</div>`;
-    rcsUna($("rcsCh"),TORRES.map(x=>[x,"T"+x]),tr,v=>{RCS.tor=v;drawRcs()})}
-  box.querySelectorAll("#rcsM [data-m]").forEach(b=>b.onclick=()=>{RCS.m=b.dataset.m;drawRcs()});
+function drawRcs(){const box=$("matRcs"),D=rcsDocs();if(!RCS.tor||!RCS_SITIO[RCS.tor])RCS.tor=TORRES.find(t=>RCS_SITIO[t])||TORRES[0];
+  const dep=RCS.dsel&&DEPTOS.find(x=>x.id===RCS.dsel);if(!dep){RCS.dsel=null;RCS.v=null}
+  $("matTip").classList.add("tip-sola");
+  const volver=(txt,f)=>{box.insertAdjacentHTML("afterbegin",`<button class="lnk rcs-bk" id="rcsBk">‹ ${esc(txt)}</button>`);$("rcsBk").onclick=()=>{f();drawSel();window.scrollTo(0,0)}};
+  /* nivel 3: un recurso del depto */
+  if(dep&&RCS.v==="ficha"){box.innerHTML="";volver("Depto "+dep.id.slice(1),()=>RCS.v=null);TIPV.t=dep.tipo;TIPV.q="";drawTip(1);return}
+  if(dep&&RCS.v&&RCS_K[RCS.v]){const k=RCS.v,n=(RCS_PDF[dep.tipo]||{})[k]||0,K=RCS_K[k];
+    box.innerHTML=`<div class="card" style="padding:12px 14px"><b style="font-size:18px">${esc(K[1])}</b><span class="cap2" style="margin-left:8px">tipología ${esc(dep.tipo)}</span>
+      ${Array.from({length:n},(_,j)=>`<img class="rcs-img" loading="lazy" src="${rcsImg(dep.tipo,k,j+1)}" alt="${esc(K[1])} tipo ${esc(dep.tipo)}, lámina ${j+1} de ${n}">`).join("")}</div>`;
+    volver("Depto "+dep.id.slice(1),()=>RCS.v=null);box.querySelectorAll(".rcs-img").forEach(im=>im.onclick=()=>verFoto(im.src));return}
+  /* nivel 2: el depto */
+  if(dep){const t=dep.tipo,P=RCS_PDF[t]||{},Dt=D.filter(d=>d.k==="tip"&&d.v===t);
+    box.innerHTML=`<div class="card rcs-sel" style="padding:12px 14px"><span class="rcs-tg" style="--tc:${RCS_COL[t]||"#888"}">${esc(t)}</span><div><b>Depto ${esc(dep.id.slice(1))} · Torre ${esc(dep.t)}</b><small>piso ${dep.piso} · tipología ${esc(t)}</small></div></div>
+      <div class="card rcs-l" style="padding:4px 14px">${rcsFila("📋","Ficha de materiales","Teórico y sugerido por insumo",'data-rv="ficha"')}${Object.keys(RCS_K).filter(k=>P[k]).map(k=>rcsFila(RCS_K[k][0],RCS_K[k][1],RCS_K[k][2],`data-rv="${k}"`)).join("")}${Dt.map(rcsDocFila).join("")}</div>`;
+    volver("Torre "+dep.t+" · piso "+dep.piso,()=>RCS.dsel=null)}
+  /* nivel 1: obra, torre y piso */
+  else{const tr=RCS.tor,dT=DEPTOS.filter(d=>d.t===tr),ed=(dT[0]||{}).ed,pis=[...new Set(dT.map(d=>d.piso))].sort((a,b)=>a-b);if(!pis.includes(RCS.piso))RCS.piso=pis.includes(2)?2:pis[0];
+    const AQ=RCS_ARQ[ed]||[],Pl=D.filter(d=>d.k==="tor"&&d.v===tr),Ob=D.filter(d=>d.k==="gen");
+    box.innerHTML=`<div class="card" style="padding:10px 12px">${rcsSitio(tr)}</div><div id="rcsPi"></div>
+      <div class="card" style="padding:12px 14px"><div class="card-h" style="border:none;padding:0"><b style="font-size:18px">Torre ${esc(tr)} · piso ${RCS.piso}</b><span class="cap2">edificio ${esc(ed||"")}</span></div>${rcsPlanito(tr,RCS.piso)}</div>
+      ${AQ.length||Pl.length?`<div class="rcs-h">Planos de la torre</div><div class="card rcs-l" style="padding:4px 14px">${AQ.map(a=>rcsFila("📐",a[0],"arquitectura",`data-rarq="${esc("recursos/arq/"+ed+"/"+a[1])}"`)).join("")}${Pl.map(rcsDocFila).join("")}</div>`:""}
+      ${Ob.length?`<div class="rcs-h">Toda la obra</div><div class="card rcs-l" style="padding:4px 14px">${Ob.filter(d=>d.cat==="eecc").concat(Ob.filter(d=>d.cat!=="eecc")).map(rcsDocFila).join("")}</div>`:""}`;
+    box.querySelectorAll("[data-rtor]").forEach(g=>g.onclick=()=>{RCS.tor=g.dataset.rtor;drawRcs()});
+    rcsUna($("rcsPi"),pis.map(x=>[String(x),"Piso "+x]),String(RCS.piso),v=>{RCS.piso=+v;drawRcs()});
+    box.querySelectorAll("[data-rdep]").forEach(g=>g.onclick=()=>{RCS.dsel=g.dataset.rdep;RCS.v=null;drawSel();window.scrollTo(0,0)})}
   box.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{RCS.v=b.dataset.rv;drawSel();window.scrollTo(0,0)});
+  box.querySelectorAll("[data-rarq]").forEach(b=>b.onclick=()=>{try{window.open(b.dataset.rarq,"_blank","noopener")}catch(e){}});
   box.querySelectorAll("[data-rdoc]").forEach(b=>b.onclick=()=>{try{window.open(archUrl(b.dataset.rdoc),"_blank","noopener")}catch(e){}})}
 function drawAdmRcs(){const el=$("admRcs");if(!el)return;const D=rcsDocs(),TP=Object.keys(FICHA);
   const dnd=d=>d.k==="tip"?"Tipología "+d.v:d.k==="tor"?"Torre "+d.v:"Toda la obra";
