@@ -532,7 +532,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .rcs-ic{width:40px;height:40px;border-radius:10px;background:var(--soft,rgba(127,127,127,.12));display:flex;align-items:center;justify-content:center;font-size:19px}
 .rcs-r b{display:block;font-size:15px;font-weight:600}.rcs-r small{color:var(--muted);font-size:12.5px}.rcs-r>i{color:var(--muted);font-style:normal;font-size:18px}
 .rcs-dp{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px;font-variant-numeric:tabular-nums}.rcs-dp b{font-size:17px;font-weight:700;letter-spacing:.02em}.rcs-dp span{color:var(--muted);font-size:13.5px}
-.rcs-sit{display:block}
+.rcs-sit{display:block}.fdt{display:flex;flex-direction:column;margin:2px 0 8px;font-size:14px}.fdt-r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.fdt-r:first-child{border-top:none}.fdt-r span{color:var(--muted)}.fdt-r b{text-align:right;font-variant-numeric:tabular-nums}.fdt-ok{color:var(--good)}.fdt-r:has(.fdt-tot){border-top:1.5px solid var(--ink)}.fdt-tot{font-weight:800}.fdt-bad{color:var(--bad)}
 .tab-r{display:grid;grid-template-columns:12px 40px 1fr auto;gap:8px;align-items:center;width:100%;padding:12px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.rcs-l>.tab-r:first-child{border-top:none}
 .tab-dot{width:11px;height:11px;border-radius:3px}.tab-r b{font-size:15px;font-weight:700}.tab-r small{color:var(--muted);font-size:13px}.tab-n{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.tab-n em{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
 .pl-g{display:grid;grid-template-columns:1.45fr .75fr 1fr 1fr 1.3fr .95fr;gap:0 7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}.pl-g>span{text-align:right;white-space:nowrap}.pl-g>span:first-child{text-align:left}.pl-g b{font-size:14.5px}
@@ -599,7 +599,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.59) · 26 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.60) · 26 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -1157,6 +1157,15 @@ const rec=(d,i)=>S.reg[d+"|"+i]||(S.reg[d+"|"+i]={dis:0,con:0,mot:""});
 const PASO=u=>0.01,PASOB=u=>u==="m²"?0.1:0.25,redPaso=(v,st)=>Math.round(Math.round(v/st)*st*100)/100;
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.q4||t.value==="")return;const st=+t.step||0.25,v=+t.value;if(!isFinite(v))return;const w=redPaso(Math.max(0,v),st);if(w!==v){t.value=w;t.dispatchEvent(new Event("input",{bubbles:true}))}},true);
 const extQ=(r,t)=>r1(((r&&r.ext)||[]).filter(x=>!t||x.t===t).reduce((a,x)=>a+(+x.q||0),0)),conP=r=>r&&r.con?r1(r.con+extQ(r,"rep")):0;
+/* detalle de una ficha cerrada: consumo, ahorro o sobreconsumo, y consumo extra con su causa */
+function fichaDet(r,T,I){const u=esc(I.u),n2=v=>dec(v,Math.abs(v)%1?2:0),cE=conEj(T,r.con,r.mot),exC=r1(r.con-cE),dif=r1(T-cE),dv=desv(T,cE),tn={rep:"Tarea mal ejecutada",rp:"Daño de lo ya instalado"},E=(r.ext||[]);
+  const fila=(k,v,c)=>`<div class="fdt-r"><span>${k}</span><b${c?` class="${c}"`:""}>${v}</b></div>`,mt=m=>esc(motCausa(m,1))+(motDet(m)?": "+esc(motDet(m)):"");
+  const per=(exC>0?[[exC,mt(r.mot)]]:[]).concat(E.map(x=>[+x.q||0,esc(tn[x.t]||x.t||"")+(x.nota?": "+esc(x.nota):"")]));
+  return`<div class="fdt">${fila("Cerrada",r.f?fCL(r.f):"")}${T?fila("Teórico",n2(T)+" "+u):""}${fila("Consumo de ejecución",n2(cE)+" "+u)}
+    ${T?(Math.abs(dif)<0.005?fila("Resultado","Sin desviación"):fila(dif>0?"Ahorro":"Sobreconsumo",n2(Math.abs(dif))+" "+u+" · "+dv.txt.replace(".",","),dif>0?"fdt-ok":"fdt-bad")):""}
+    ${dif<0&&r.mot&&grpMot(r.mot)==="ej"?fila("Por qué",mt(r.mot)):""}
+    ${per.map(([q,m])=>fila("Pérdida",n2(q)+" "+u+" · "+m,"fdt-bad")).join("")}
+    ${per.length?(()=>{const tot=r1(cE+per.reduce((x,p)=>x+p[0],0)),d2=r1(tot-T);return fila("Total ocupado",n2(tot)+" "+u,"fdt-tot")})():""}</div>`}
 function desv(t,c){if(!c)return{txt:"Sin consumo",cls:"neu"};if(!t)return{txt:"No aplica",cls:"neu"};const v=(t-c)/t*100;return{txt:(v>0?"+":"")+v.toFixed(1)+"%",cls:v<0?"bad":"good"}}
 
 let tendI="yeso",selD=new Set(),selI=new Set(),avaD=null,resI="todos",hist=[];
@@ -1292,7 +1301,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
     chips($("rpT"),TORRES.map(t=>({id:t,label:"T"+t})),it=>it.id===RP.t,it=>{RP.t=it.id;RP.msg="";drawRap(1)});
     $("rpAb").onclick=()=>{RP.abOpen=!RP.abOpen;RP.msg="";drawRap(1);if(RP.abOpen){const g=$("rpFT");if(g)g.scrollIntoView({behavior:"smooth",block:"start"})}};
     if(RP.abOpen)chips($("rpFT"),TORRES.map(t=>{const n=nT(t);return{id:t,label:"T"+t+(n?" ("+n+")":"")}}),it=>it.id===RP.ft,it=>{RP.ft=it.id;RP.fd=null;drawRap(1)});
-    box.querySelectorAll(".rpd.re").forEach(b=>b.onclick=()=>{RP.d=b.dataset.d;RP.i=null;RP.bus="";RP.msg="";drawRap(1);const s=$("rpBus");if(s)s.focus()});
+    box.querySelectorAll(".rpd.re").forEach(b=>b.onclick=()=>{RP.d=b.dataset.d;RP.i=null;RP.bus="";RP.msg="";drawRap(1)});
     box.querySelectorAll(".rpd.rf").forEach(b=>b.onclick=()=>{RP.fd=RP.fd===b.dataset.d?null:b.dataset.d;RP.msg="";drawRap(1);const d=$("rpDet");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"})});
     box.querySelectorAll("#rpDet .rpi").forEach(b=>b.onclick=()=>{RP.d=RP.fd;RP.i=b.dataset.i;RP.corr=false;RP.q="";RP.fin=null;RP.mot="";RP.av=true;RP.desdeAb=true;RP.cz=null;drawRap(1)});return}
   const de=depO(RP.d),esRep=i=>{const o=(admConf().rep||{})[de.tipo];return(o&&o[i]!=null)||repBase(de.tipo,i)!=null},cab=`<div class="card rpcab"><div><b style="font-size:18px">Depto ${RP.d.slice(1)} · Torre ${de.t}</b><div class="cap2">Tipología ${esc(de.tipo)}</div></div><button class="small" id="rpCd">Cambiar depto</button></div>`;
@@ -1319,7 +1328,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
   const I=ins(RP.i),r=S.reg[RP.d+"|"+RP.i]||{dis:0,con:0},T=ficha(RP.d,RP.i),Sg=esRep(RP.i)?repT(de.tipo,RP.i):0,st=PASO(I.u),q=+RP.q||0,tot=r1((r.con>0?0:r.dis)+q),cerr=r.con>0;
   const pN=I.part&&(PROG.find(p=>p.id===I.part)||{}).n,faltaAv=pN&&!hecho(RP.d,I.part)&&puede("avance"),sobre=RP.fin==="si"&&tot>T,dv=desv(T,conEj(T,tot,RP.mot));
   box.innerHTML=`${msg}${cab}<div class="card"><div class="card-h"><b style="font-size:18px">${esc(I.n)}</b><button class="lnk" id="rpCi">Cambiar insumo</button></div>
-    ${cerr||r.dis>0?`<div class="cap2" style="padding:4px 0 10px">${cerr?`Cerrada con <b>${nf(r.con)} ${esc(I.u)}</b>`:`<span class="rpav">Ya hay <b>${nf(r.dis)} ${esc(I.u)}</b> · lo que escribas se suma</span>`} <button class="lnk" id="rpCo">✏ Corregir</button></div>`:""}
+    ${cerr||r.dis>0?`<div class="cap2" style="padding:4px 0 10px">${cerr?`${fichaDet(r,T,I)}`:`<span class="rpav">Ya hay <b>${nf(r.dis)} ${esc(I.u)}</b> · lo que escribas se suma</span>`} <button class="lnk" id="rpCo">✏ Corregir</button></div>`:""}
     ${cerr?"":`<div class="lbl">¿Cuánto fue a este depto hoy?</div>
     <div class="rpq"><button class="rpm" data-s="-1" aria-label="Menos">−</button><input type="number" id="rpQ" min="0" step="${st}" data-q4="1" inputmode="decimal" placeholder="0" value="${esc(RP.q)}"><span class="rpu">${esc(I.u)}</span><button class="rpm" data-s="1" aria-label="Más">+</button></div>
     <div class="chips" style="margin-top:8px">${Sg&&!r.dis?`<button class="chip sm" data-v="${Sg}">Sugerido ${nf(Sg)}</button>`:""}${!r.dis?`<button class="chip sm" data-v="${T}">Teórico ${nf(T)}</button>`:""}${r.dis>0&&T>r.dis?`<button class="chip sm" data-v="${r1(T-r.dis)}">Lo que falta para el Teórico: ${nf(r1(T-r.dis))}</button>`:""}</div>
