@@ -535,6 +535,10 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .rcs-sit{display:block}
 .tab-r{display:grid;grid-template-columns:12px 40px 1fr auto;gap:8px;align-items:center;width:100%;padding:12px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.rcs-l>.tab-r:first-child{border-top:none}
 .tab-dot{width:11px;height:11px;border-radius:3px}.tab-r b{font-size:15px;font-weight:700}.tab-r small{color:var(--muted);font-size:13px}.tab-n{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.tab-n em{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:4px}
+.pl-g{display:grid;grid-template-columns:1.45fr .75fr 1fr 1fr 1.3fr .95fr;gap:0 7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}.pl-g>span{text-align:right;white-space:nowrap}.pl-g>span:first-child{text-align:left}.pl-g b{font-size:14.5px}
+.pl-h{font-size:9.5px;letter-spacing:0;font-weight:700;color:var(--muted);text-transform:uppercase;line-height:1.15;align-items:end;border-bottom:1.5px solid var(--ink);padding:4px 0 6px}.pl-h>span{white-space:normal}.pl-f{border-bottom:none;border-top:1.5px solid var(--ink);margin-top:-1px;font-weight:700}
+.pl-t{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}.pl-t th{min-width:0;background:none;white-space:normal!important;overflow-wrap:anywhere;hyphens:manual;font-size:10px;letter-spacing:0;font-weight:700;color:var(--muted);text-transform:uppercase;text-align:right;padding:6px 3px;border-bottom:1.5px solid var(--ink);line-height:1.15;vertical-align:bottom}.pl-t th:first-child,.pl-t td:first-child{text-align:left}
+.pl-t td{text-align:right;padding:9px 2px;overflow:hidden;border-bottom:1px solid var(--line);white-space:nowrap}.pl-t b{font-size:14px}.pl-t tfoot td{border-bottom:none;border-top:1.5px solid var(--ink);font-weight:700}.pl-sw{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;border:1px solid #888780;vertical-align:-1px}
 .tab-tot{border-top:1.5px solid var(--ink)!important}
 .tab-op{background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:10px;padding:10px 12px;margin:0 0 10px}.tab-svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
 .tab-kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:13.5px;margin-top:8px}.tab-kv span{color:var(--muted)}.tab-kv b{font-weight:600}.rcs-cap{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:16px 0 -2px}.tip-sola>.card:first-child,.tip-sola>#tipCh{display:none}.rcs-pls{display:block;margin-top:8px;overflow:visible}.rcs-acc{display:none}
@@ -595,7 +599,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.58) · 26 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.59) · 26 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -1150,7 +1154,7 @@ function syncIns(){const L=admConf().insN||[],sig=JSON.stringify(L);if(sig===ins
   const g=[...new Set(INS.map(i=>i.g))];GINS.length=0;g.forEach(x=>GINS.push(x))}
 const archUrl=id=>window.TEPI&&TEPI.fileUrl?TEPI.fileUrl(id):"/_blob/"+id;
 const rec=(d,i)=>S.reg[d+"|"+i]||(S.reg[d+"|"+i]={dis:0,con:0,mot:""});
-const PASO=u=>u==="m²"?0.1:0.25,redPaso=(v,st)=>Math.round(Math.round(v/st)*st*100)/100;
+const PASO=u=>0.01,PASOB=u=>u==="m²"?0.1:0.25,redPaso=(v,st)=>Math.round(Math.round(v/st)*st*100)/100;
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.q4||t.value==="")return;const st=+t.step||0.25,v=+t.value;if(!isFinite(v))return;const w=redPaso(Math.max(0,v),st);if(w!==v){t.value=w;t.dispatchEvent(new Event("input",{bubbles:true}))}},true);
 const extQ=(r,t)=>r1(((r&&r.ext)||[]).filter(x=>!t||x.t===t).reduce((a,x)=>a+(+x.q||0),0)),conP=r=>r&&r.con?r1(r.con+extQ(r,"rep")):0;
 function desv(t,c){if(!c)return{txt:"Sin consumo",cls:"neu"};if(!t)return{txt:"No aplica",cls:"neu"};const v=(t-c)/t*100;return{txt:(v>0?"+":"")+v.toFixed(1)+"%",cls:v<0?"bad":"good"}}
@@ -1328,7 +1332,7 @@ function drawRap(f){const box=$("matRap");if(!f&&box.contains(document.activeEle
   $("rpCd").onclick=()=>{RP.d=null;RP.i=null;RP.msg="";RP.desdeAb=false;drawRap(1)};$("rpCi").onclick=()=>{RP.i=null;RP.bus="";RP.msg="";drawRap(1)};
   if($("rpCo"))$("rpCo").onclick=()=>{RP.corr=true;RP.cq=null;RP.cb=0;drawRap(1)};if(cerr)return;
   const qi=$("rpQ");qi.oninput=()=>{RP.q=qi.value};qi.onchange=()=>{RP.q=qi.value};
-  box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{RP.q=String(Math.max(0,r1((+RP.q||0)+(+b.dataset.s)*st)));drawRap(1)});
+  box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{RP.q=String(Math.max(0,r1((+RP.q||0)+(+b.dataset.s)*PASOB(I.u))));drawRap(1)});
   box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{RP.q=String(redPaso(+b.dataset.v,st));drawRap(1)});
   box.querySelectorAll("#rpFin button").forEach(b=>b.onclick=()=>{RP.fin=b.dataset.f;drawRap(1)});
   if($("rpMot"))motivoUI($("rpMot"),()=>RP.mot,v=>{RP.mot=v;drawRap(1)});if($("rpAv"))$("rpAv").onchange=e=>RP.av=e.target.checked;
@@ -1434,7 +1438,7 @@ function drawCorr(box,msg,cab,de){
       ${mov?`<div class="cap2" style="padding-top:4px">No se puede borrar: tiene traspasos con otros deptos. Deshaz primero el traspaso desde la Bitácora.</div>`:`<button class="lnk" id="coB" style="margin-top:8px;color:var(--bad)">${RP.cb?"Toca otra vez para confirmar el borrado":"🗑 Borrar la ficha y registrarla de nuevo"}</button>`}</div></div>`;
   $("rpCd").onclick=()=>{RP.d=null;RP.i=null;RP.msg="";RP.desdeAb=false;salir()};$("coX").onclick=()=>salir();
   const qi=$("coQ");if(qi){qi.oninput=()=>{RP.cq=qi.value};qi.onchange=()=>{RP.cq=qi.value;drawRap(1)};
-    box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{RP.cq=String(Math.max(0,r1((+(RP.cq??bod)||0)+(+b.dataset.s)*PASO(I.u))));drawRap(1)});
+    box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{RP.cq=String(Math.max(0,r1((+(RP.cq??bod)||0)+(+b.dataset.s)*PASOB(I.u))));drawRap(1)});
     $("coG").onclick=()=>{RP.cq=qi.value;const n=r1(+qi.value),d2=r1(n-bod);if(!(n>=0)||qi.value==="")return $("coE").textContent="Escribe el total entregado";
       if(!d2)return salir();if(r1(r.dis+d2)<0)return $("coE").textContent="No alcanza: ya salieron "+nf(r1((r.env||0)+(r.vb||0)+(r.vm||0)))+" "+I.u+" a otros deptos o a bodega";
       const prev=clon(r);r.dis=r1(r.dis+d2);r.ent=(r.ent||[]).concat([{f:hoy(),q:d2,por:quienSoy(),corr:true}]);if(!(r.dis>0)&&!(r.con>0)&&!r.rec&&!r.env)delete S.reg[key];
@@ -1460,7 +1464,7 @@ function drawCierreRap(box,msg,cab,de){
       ${pas?`<div class="lbl" style="margin-top:12px">¿A qué depto?</div><div class="chips" id="czPa"></div><input class="txt" id="czPo" inputmode="numeric" placeholder="Otro depto, ej. 4305" style="margin-top:6px">`:""}
       <div class="err" id="czErr"></div><button class="save" id="czG">Guardar</button><button class="lnk" id="czC" style="display:block;margin:10px auto 0">Cancelar</button></div>`;
     const qi=$("czQ");qi.oninput=()=>{CZ.q=qi.value};
-    box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{CZ.q=String(Math.max(0,r1((+CZ.q||0)+(+b.dataset.s)*st)));drawRap(1)});
+    box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{CZ.q=String(Math.max(0,r1((+CZ.q||0)+(+b.dataset.s)*PASOB(I.u))));drawRap(1)});
     if(pas){chips($("czPa"),vec.map(d=>({id:d.id,label:d.id.slice(1)})),it=>it.id===CZ.pa,it=>{CZ.pa=it.id;drawRap(1)});const po=$("czPo");po.onchange=()=>{const v=po.value.replace(/\D/g,"");if(cand.some(d=>d.id===v)||DEPTOS.some(d=>d.id===v&&d.id!==RP.d&&!cerr(v))){CZ.pa=v;drawRap(1)}else $("czErr").textContent="No encuentro el depto "+v+" o su ficha ya está cerrada"}}
     $("czC").onclick=()=>{CZ.modo="";CZ.q="";CZ.pa="";drawRap(1)};$("rpCd").onclick=back;
     $("czG").onclick=()=>{CZ.q=qi.value;const q=r1(+CZ.q||0),er=t=>$("czErr").textContent=t;if(!(q>0))return er("Escribe la cantidad");
@@ -1489,7 +1493,7 @@ function drawCierreRap(box,msg,cab,de){
     <details class="masop"${RP.masA?" open":""}><summary>⋯ Más opciones</summary><button id="czMas">➕ Ocupó más</button><button id="czPas">↔ Pasar a otro depto</button><button id="czCo">✏ Corregir lo entregado</button></details></div>`;
   $("rpCd").onclick=back;$("rpCi").onclick=()=>{RP.cz=null;RP.i=null;RP.desdeAb=false;RP.bus="";drawRap(1)};
   const ii=$("czI");ii.oninput=()=>{CZ.inst=ii.value};ii.onchange=()=>{CZ.inst=String(Math.max(0,+ii.value||0));CZ.dst={};drawRap(1)};
-  box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{CZ.inst=String(Math.max(0,r1((+CZ.inst||0)+(+b.dataset.s)*st)));CZ.dst={};drawRap(1)});
+  box.querySelectorAll(".rpm").forEach(b=>b.onclick=()=>{CZ.inst=String(Math.max(0,r1((+CZ.inst||0)+(+b.dataset.s)*PASOB(I.u))));CZ.dst={};drawRap(1)});
   const tog=k=>{if(CZ.dst[k]!=null)delete CZ.dst[k];else if(falt>0)CZ.dst[k]=falt;drawRap(1)};
   if($("czD"))chips($("czD"),[...vec.map(d=>({id:d.id,label:d.id.slice(1)})),...Object.keys(CZ.dst).filter(k=>k!=="bb"&&k!=="bm"&&!vec.some(d=>d.id===k)).map(k=>({id:k,label:nomDst(k)})),{id:"bb",label:"Bodega"},{id:"bm",label:"Bodega, malo"}],it=>CZ.dst[it.id]!=null,it=>tog(it.id));
   box.querySelectorAll(".czn").forEach(n=>n.onchange=()=>{CZ.dst[n.dataset.k]=String(Math.max(0,+n.value||0));drawRap(1)});
@@ -1514,16 +1518,33 @@ function drawCierreRap(box,msg,cab,de){
     if(faltaAv&&RP.av)setHecho(RP.d,I.part,hoy());
     RP.msg="Ficha cerrada: "+(I.c||I.n)+" del depto "+RP.d.slice(1)+", instalado "+nf(X)+" "+I.u+(partes.length?" · "+partes.join(", "):"")+".";back()};
 }
+/* Terminaciones por depto (fuente: PDF Materiales VLV 812 24-12-2026, sección 2; matriz de materiales, sin pérdida) */
+const TERM_B={E:{spc:42.32,alf:0,cer:5.77,bek:129.25,fra:2.885,wt:5.45,wf:0.71,wz:0.67,wp:0.40,wT:7.23,wpl:3,sil:2400,pot:4},
+ C:{spc:36.77,alf:0,cer:5.10,bek:114.24,fra:2.55,wt:5.45,wf:0.71,wz:0.67,wp:0.40,wT:7.23,wpl:3,sil:2400,pot:4},
+ V:{spc:20.49,alf:20.66,cer:4.97,bek:111.33,fra:2.485,wt:5.45,wf:0.71,wz:0.67,wp:0.40,wT:7.23,wpl:3,sil:2400,pot:4},
+ DV:{spc:45.99,alf:0,cer:7.77,bek:174.05,fra:3.885,wt:5.37,wf:0,wz:0.67,wp:0.40,wT:6.44,wpl:3,sil:2138,pot:4},
+ D:{spc:38.47,alf:0,cer:6.66,bek:149.18,fra:3.33,wt:10.90,wf:1.41,wz:1.34,wp:0.60,wT:14.26,wpl:5,sil:4734,pot:8}};
+function termFilas(t){const B=TERM_B[t];if(!B)return[];const r1=v=>Math.round(v*10)/10,up=v=>Math.ceil(r1(v)-1e-9);return[
+ ["Pisos","Piso SPC Kelso",r1(B.spc/2.4),r1(B.spc/2.4),"cajas"],
+ ["Pisos","Alfombra dormitorios",B.alf,B.alf,"m²"],
+ ["Pisos","Cerámica PCT 130265",r1(B.cer/2.29),up(B.cer/2.29),"cajas"],
+ ["Pisos","Bekron D·A Grueso",r1(B.bek/25),up(B.bek/25),"sacos"],
+ ["Pisos","Fragüe",r1(B.fra/5),r1(B.fra/5),"bolsas"],
+ ["SPC Wall","SPC Wall Lunari",B.wpl,B.wpl,"planchas"],
+ ["SPC Wall","Silicona poliuretano",B.pot,B.pot,"potes"]].filter(x=>x[2]>0)}
 function drawTip(f){const box=$("matTip"),TP=Object.keys(FICHA);if(!f&&box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;if(!TIPV.t)TIPV.t=TP[0];const nD=t=>DEPTOS.filter(d=>d.tipo===t).length,t=TIPV.t,q=nrm(TIPV.q||"");
   const L=INS.filter(I=>(ficT(t,I.id)||repT(t,I.id))&&(!q||nrm(I.n+" "+(I.c||"")).includes(q)));
   const nf=v=>v==null?"–":dec(v,v%1?(Number.isInteger(Math.round(v*1000)/100)?1:2):0),grp=[...new Set(L.map(I=>I.g))];
+  const TF=termFilas(t).filter(x=>!q||nrm(x[0]+" "+x[1]).includes(q)),tgr=[...new Set(TF.map(x=>x[0]))];
   box.innerHTML=`<div class="card" style="padding:12px 14px"><div class="fila" style="gap:8px;align-items:center"><input class="txt" id="tipDep" inputmode="numeric" placeholder="Depto, ej. 4205" style="flex:1"><button class="small" id="tipBus">Ver su tipología</button></div><div class="err" id="tipErr" style="text-align:left"></div></div>
     <div class="chips" id="tipCh"></div>
     <div class="card" style="padding:12px 14px"><div class="card-h" style="border:none;padding:0"><b style="font-size:18px">Tipología ${esc(t)}</b><span class="cap2">${nD(t)} deptos</span></div>
       <input class="txt" id="tipQ" placeholder="Buscar insumo" value="${esc(TIPV.q||"")}" style="margin-top:8px"></div>
     ${grp.map(g=>`<div class="card" style="padding:10px 14px"><div class="lbl" style="margin-bottom:4px">${esc(g)}</div>
       <div class="fila cap2" style="justify-content:space-between;padding:2px 0 4px"><span>Insumo</span><span style="display:flex;gap:14px"><span style="width:62px;text-align:right">Teórico</span><span style="width:104px;text-align:right">Sugerido</span></span></div>
-      ${L.filter(I=>I.g===g).map(I=>{const T=ficT(t,I.id),S=repT(t,I.id);return`<div class="fila" style="justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line)"><span style="font-size:14px">${esc(I.c||I.n)}</span><span style="display:flex;gap:14px;font-variant-numeric:tabular-nums"><span style="width:62px;text-align:right;color:var(--muted)">${nf(T)}</span><b style="width:104px;text-align:right;font-size:16px;white-space:nowrap">${nf(S)} <span class="cap2" style="font-weight:400">${esc(I.u)}</span></b></span></div>`}).join("")}</div>`).join("")||'<div class="cap2" style="text-align:center">No hay insumos con ese nombre.</div>'}`;
+      ${L.filter(I=>I.g===g).map(I=>{const T=ficT(t,I.id),S=repT(t,I.id);return`<div class="fila" style="justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line)"><span style="font-size:14px">${esc(I.c||I.n)}</span><span style="display:flex;gap:14px;font-variant-numeric:tabular-nums"><span style="width:62px;text-align:right;color:var(--muted)">${nf(T)}</span><b style="width:104px;text-align:right;font-size:16px;white-space:nowrap">${nf(S)} <span class="cap2" style="font-weight:400">${esc(I.u)}</span></b></span></div>`}).join("")}</div>`).join("")}${tgr.map(g=>`<div class="card" style="padding:10px 14px"><div class="lbl" style="margin-bottom:4px">${esc(g)}</div>
+      <div class="fila cap2" style="justify-content:space-between;padding:2px 0 4px"><span>Insumo</span><span style="display:flex;gap:14px"><span style="width:62px;text-align:right">Teórico</span><span style="width:104px;text-align:right">Sugerido</span></span></div>
+      ${TF.filter(x=>x[0]===g).map(x=>`<div class="fila" style="flex-wrap:nowrap;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line)"><span style="font-size:14px;flex:1;min-width:0">${esc(x[1])}</span><span style="display:flex;gap:14px;flex-shrink:0;font-variant-numeric:tabular-nums"><span style="width:62px;text-align:right;color:var(--muted)">${nf(x[2])}</span><b style="width:104px;text-align:right;font-size:16px;white-space:nowrap">${nf(x[3])} <span class="cap2" style="font-weight:400">${esc(x[4])}</span></b></span></div>`).join("")}</div>`).join("")}${grp.length||tgr.length?"":'<div class="cap2" style="text-align:center">No hay insumos con ese nombre.</div>'}`;
   chips($("tipCh"),TP.map(x=>({id:x,label:x+" ("+nD(x)+")"})),it=>it.id===t,it=>{TIPV.t=it.id;drawTip(1)});
   const qi=$("tipQ");qi.oninput=()=>{TIPV.q=qi.value;clearTimeout(drawTip.tq);drawTip.tq=setTimeout(()=>{const pos=qi.selectionStart;drawTip(1);const n=$("tipQ");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}},250)};
   const bus=()=>{const v=String($("tipDep").value).replace(/\D/g,""),d=DEPTOS.find(x=>x.id===v);if(!d){$("tipErr").textContent=v?"No encuentro el depto "+v+". Escribe torre y número juntos, por ejemplo 4205.":"Escribe el número del depto";return}TIPV.t=d.tipo;drawTip(1);$("tipErr").className="ok";$("tipErr").textContent="Depto "+d.id.slice(1)+" de la torre "+d.t+" es tipología "+d.tipo+"."};
@@ -3570,7 +3591,7 @@ function plzCfg(){const c=(ADM.conf&&ADM.conf.plz)||{};return{gen:{p:(c.gen&&c.g
 function plzDe(id){const c=plzCfg(),m=c.mat[id];if(m&&m.modo==="man")return{p:m.p!=null?m.p:c.gen.p,s:m.s!=null?m.s:c.gen.s,modo:"man"};return{p:c.gen.p,s:c.gen.s,modo:"gen"}}
 /* ---- Recursos para quien reparte ---- */
 const RCS_PDF={E:{plano:1,despiece:2,tabiques:3},C:{plano:1,despiece:2,tabiques:3},V:{plano:1,despiece:2,tabiques:3},DV:{plano:1,despiece:1,tabiques:3},D:{plano:1,despiece:2,tabiques:3}};
-const RCS_K={plano:["📐","Plano del depto","planta con recintos y tramos"],tabiques:["🧱","Tabiques","tipos, tramos y composición"],despiece:["▦","Despiece de planchas","cómo se cortan y cuántas van"]};
+const RCS_K={plano:["📐","Plano del depto","planta con recintos y tramos"],tabiques:["🧱","Tabiques y planchas","tramos, composición y planchas del depto"]};
 /* Tabiques (fuente: PDF Materiales VLV 812 24-12-2026, secciones 6.2, 6.4 y 6.5) */
 const TAB_T={
  T01:{c:"#E02020",d:"F120",e:120,a:"RF15 + RF15",b:"RF15 + RF15",cap:4,m:"Montante M.NOR 60x38x6x0,5 perf.",mw:60,ca:"Canal U.NOR 61x20x0,5",ai:"Aislanglass R141 e=60 mm",ba:"DA-12b: 1 banda · no se usa en obra"},
@@ -3582,6 +3603,17 @@ const TAB_T={
  T07:{c:"#7A3E3E",d:"Exterior",e:120,a:"ST15",b:"VG15,9",cap:2,m:"Montante C 90x38x12x0,85",mw:90,ca:"Canal U 92x30x0,85",ai:"Aislanglass R212 e=90 mm",ba:"DA-12b: 1 banda · no se usa en obra"},
  T08:{c:"#888888",d:"Techumbre",e:100,a:"ST15",b:"ST15",cap:2,m:"Montante C 60x38x8x0,85",mw:60,ca:"Canal U 62x25x0,85",ai:"",ba:""}};
 const TAB_DEP={E:{T01:1,T04:4,T05:4,T06:8,T07:1},C:{T01:1,T03:1,T04:3,T05:4,T06:8,T07:1},V:{T01:1,T03:1,T04:3,T05:4,T06:5,T07:1},D:{T01:1,T03:1,T04:5,T05:5,T06:8,T07:1},DV:{T01:3,T04:4,T05:3,T06:6}};
+/* Planchas del depto (6.1): [plancha, piezas, m² de piezas, planchas tramo a tramo, planchas optimizado depto, aprovechamiento %] */
+const PL_DEP={E:[["RF 15",8,6.11,3,3,71],["ST 15",47,64.36,29,24,93],["ST 10",10,9.97,8,4,87],["RH 15",17,23.92,12,10,83],["VG 15,9",2,3.31,2,2,58]],
+ C:[["RF 15",12,18.60,8,8,81],["RF 12,5",4,1.50,1,1,52],["ST 15",33,35.75,19,13,95],["ST 10",9,8.36,7,4,73],["RH 15",15,18.35,10,7,91],["VG 15,9",2,3.91,2,2,68]],
+ V:[["RF 15",16,17.93,7,7,89],["RF 12,5",4,1.50,1,1,52],["ST 15",31,40.02,19,15,93],["ST 10",11,11.55,9,5,80],["RH 15",17,21.52,11,8,93],["VG 15,9",2,3.48,2,2,60]],
+ DV:[["RF 15",28,45.95,18,17,94],["ST 15",32,37.97,19,14,94],["ST 10",9,8.38,7,4,73],["RH 15",14,18.63,10,7,92]],
+ D:[["RF 15",12,17.45,7,7,87],["RF 12,5",4,1.50,1,1,52],["ST 15",34,45.94,23,17,94],["ST 10",12,11.29,10,5,78],["RH 15",22,28.47,15,12,82],["VG 15,9",2,3.46,2,2,60]]};
+function plVista(tipo){const L=PL_DEP[tipo]||[];if(!L.length)return"";const c=n=>PL_COL[n.slice(0,2)]||"#DDD7C9",f2=v=>v.toFixed(2).replace(".",","),tot=L.reduce((a,r)=>a+r[4],0);
+  return`<div class="rcs-cap">Planchas del depto</div><div class="card" style="padding:8px 12px"><div class="pl-g pl-h"><span>Plancha</span><span>Piezas</span><span>m²</span><span>Tramo a<br>tramo</span><span>Opti&shy;mizado</span><span>Aprov.</span></div>
+    ${L.map(r=>`<div class="pl-g"><span><i class="pl-sw" style="background:${c(r[0])}"></i>${esc(r[0])}</span><span>${r[1]}</span><span>${f2(r[2])}</span><span>${r[3]}</span><span><b>${r[4]}</b></span><span>${r[5]} %</span></div>`).join("")}
+    <div class="pl-g pl-f"><span>Total</span><span></span><span></span><span>${L.reduce((a,r)=>a+r[3],0)}</span><span><b>${tot}</b></span><span></span></div>
+    <button class="lnk" id="plCor" style="margin-top:8px">${RCS.cor?"Ocultar cómo se cortan":"Ver cómo se cortan"}</button>${RCS.cor?`<img class="rcs-img" src="recursos/${esc(tipo)}-cortes.jpg" alt="Planchas del depto ya cortadas, tipología ${esc(tipo)}">`:""}</div>`}
 const PL_COL={RF:"#F4A6A8",ST:"#DDD7C9",RH:"#9FDCC4",VG:"#F9C87A"};
 function tabCorte(T){const ps=x=>x.split("+").map(z=>z.trim()).filter(Boolean),A=ps(T.a),B=ps(T.b),th=n=>{const v=parseFloat(String(n).replace(/[A-Z]/g,"").replace(",","."));return(v||12.5)*0.9},mw=Math.max(34,T.mw*0.55);
   let x=8,g="";const pl=n=>{const w=th(n),c=PL_COL[n.slice(0,2)]||"#DDD7C9";g+=`<rect x="${x}" y="8" width="${w}" height="46" fill="${c}" stroke="#888780" stroke-width=".5"/>`;x+=w};
@@ -3667,8 +3699,8 @@ function drawRcs(){const box=$("matRcs"),D=rcsDocs();if(!RCS.tor||!RCS_SITIO[RCS
   const volver=(txt,f)=>{box.insertAdjacentHTML("afterbegin",`<button class="lnk rcs-bk" id="rcsBk">‹ ${esc(txt)}</button>`);$("rcsBk").onclick=()=>{f();drawSel();window.scrollTo(0,0)}};
   /* nivel 3: un recurso del depto */
   if(dep&&RCS.v==="ficha"){box.innerHTML="";volver("Depto "+dep.id.slice(1),()=>RCS.v=null);TIPV.t=dep.tipo;TIPV.q="";drawTip(1);return}
-  if(dep&&RCS.v==="tabiques"){box.innerHTML=`<div class="card" style="padding:12px 14px;flex-direction:row;align-items:baseline;gap:8px"><b style="font-size:18px">Tabiques</b><span class="cap2">tipología ${esc(dep.tipo)}</span></div>${tabVista(dep.tipo)}`;
-    volver("Depto "+dep.id.slice(1),()=>{RCS.v=null;RCS.tab=null});box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{RCS.tab=RCS.tab===b.dataset.tab?null:b.dataset.tab;const y=window.scrollY;drawRcs();window.scrollTo(0,y)});return}
+  if(dep&&RCS.v==="tabiques"){box.innerHTML=`<div class="card" style="padding:12px 14px;flex-direction:row;align-items:baseline;gap:8px"><b style="font-size:18px">Tabiques y planchas</b><span class="cap2">tipología ${esc(dep.tipo)}</span></div><div class="rcs-cap">Tabiques del depto</div>${tabVista(dep.tipo)}${plVista(dep.tipo)}`;
+    volver("Depto "+dep.id.slice(1),()=>{RCS.v=null;RCS.tab=null;RCS.cor=false});{const pc=$("plCor");if(pc)pc.onclick=()=>{RCS.cor=!RCS.cor;const y=window.scrollY;drawRcs();window.scrollTo(0,y)};box.querySelectorAll(".rcs-img").forEach(im=>im.onclick=()=>verFoto(im.src))}box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{RCS.tab=RCS.tab===b.dataset.tab?null:b.dataset.tab;const y=window.scrollY;drawRcs();window.scrollTo(0,y)});return}
   if(dep&&RCS.v&&RCS_K[RCS.v]){const k=RCS.v,n=(RCS_PDF[dep.tipo]||{})[k]||0,K=RCS_K[k];
     box.innerHTML=`<div class="card" style="padding:12px 14px"><b style="font-size:18px">${esc(K[1])}</b><span class="cap2" style="margin-left:8px">tipología ${esc(dep.tipo)}</span>
       ${Array.from({length:n},(_,j)=>`${(RCS_CAP[k]||[])[j]?`<div class="rcs-cap">${esc(RCS_CAP[k][j])}</div>`:""}<img class="rcs-img" loading="lazy" src="${rcsImg(dep.tipo,k,j+1)}?v=2" alt="${esc(K[1])} tipo ${esc(dep.tipo)}, lámina ${j+1} de ${n}">`).join("")}</div>`;
