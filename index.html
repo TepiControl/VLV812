@@ -611,7 +611,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.64) · 27 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.65) · 27 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -710,9 +710,9 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     <h2>Perfiles</h2>
     <div class="card" id="admPerf"></div>
     <h2>1. Programa de terminaciones</h2>
-    <div class="cap2">El Excel del programa (hoja Programa diario actualizado). Si trae las hojas Control T1 a T7, también se importan las partidas terminadas, con la fecha de control de cada hoja.</div>
+    <div class="cap2">El Excel del programa (hoja Programa diario actualizado). Si trae las hojas Control T1 a T7, también se importan las partidas terminadas, con la fecha que trae cada depto en esas hojas. Ajustar fechas cambia, una sola vez, las marcas que quedaron con la fecha del programa antiguo por la del programa vigente.</div>
     <div class="card"><label class="fila" style="gap:8px;font-size:14px;cursor:pointer;padding-bottom:8px"><input type="checkbox" id="admPrAv" checked> Importar también el avance de las hojas Control T1 a T7</label><div class="fila"><label class="small fb">Elegir programa<input type="file" id="admPrF" accept=".xlsx,.xls" hidden></label><button class="small" id="del-prog" hidden>Eliminar programa cargado</button></div>
-      <div class="cap2" id="admPrInfo" style="padding-top:8px"></div><div class="err" id="admPrEst"></div></div>
+      <div class="cap2" id="admPrInfo" style="padding-top:8px"></div><div class="err" id="admPrEst"></div><div class="fila" style="padding-top:8px"><button class="small" id="admAjF">Ajustar fechas al programa vigente</button></div><div class="cap2" id="admAjE"></div></div>
     <h2>2. Ritmo por partida</h2>
     <div class="cap2">Deptos por día de cada partida o subcontrato. Si el programa trae la fecha de cada depto (una hoja por torre), esas fechas mandan y el ritmo no se usa, salvo que lo cambies: entonces la app reordena esa partida en cada torre desde su primera fecha, en el mismo orden del programa. Si el programa viene por piso, el ritmo por defecto es 2.</div>
     <div class="tw"><table class="t1" id="tRitmo"></table></div>
@@ -2096,6 +2096,19 @@ function drawAvGen(){const h=hoy();
     return{c:[g.n+" · T"+g.t+" ("+[...g.ids].map(x=>x.slice(1)).sort().join(" y ")+")",ok+" de "+L.length,{t:String(at),s:at?"var(--bad)":""},nx?nx.p.n+" · "+fCL(nx.f):"Todo terminado"]}}));etiquetar($("tOtr"))}
 }
 
+
+/* ---------- ajuste único: marcas con fecha del programa antiguo pasan a la del programa vigente ---------- */
+function ajusteFechas(aplicar){const h=hoy(),cam=[];if(!PROG.some(p=>p.d))return{err:"Primero carga el programa vigente por depto."};
+  PROG_DEF.forEach(op=>{const P0={...op,p:op.p||[]},P1=PROG.find(p=>p.id===op.id);if(!P1||autoEt(P1.id))return;
+    Object.entries(AV).forEach(([t,T])=>Object.entries(T.av||{}).forEach(([d,o])=>{const x=o[op.id];if(!x||x.imp||x.auto)return;const dep=depO(d);if(!dep)return;
+      const of=progD(P0,dep),nf0=progD(P1,dep);if(!of||!nf0||x.f!==of||nf0===of)return;const tope=x.r&&x.r<h?x.r:h,nf=nf0>tope?tope:nf0;if(nf===x.f)return;cam.push({t,d,pid:op.id,de:x.f,a:nf})}))});
+  if(aplicar){const ts=new Set();cam.forEach(c=>{const x=AV[c.t].av[c.d][c.pid];x.f=c.a;x.aj=c.de;ts.add(c.t)});ts.forEach(t=>persistAv(t));
+    registrar("Avance","Se ajustaron "+cam.length+" fechas de avance del programa antiguo al programa vigente",{k:"aj",n:cam.length})}
+  return{n:cam.length,dep:new Set(cam.map(c=>c.d)).size,tor:[...new Set(cam.map(c=>c.t))].sort()}}
+let ajConf=0;document.addEventListener("click",e=>{if(!e.target||e.target.id!=="admAjF")return;const E=$("admAjE");E.style.color="";
+  if(!ajConf){const r=ajusteFechas(false);if(r.err){E.style.color="var(--bad)";E.textContent=r.err;return}if(!r.n){E.textContent="No hay fechas del programa antiguo para ajustar.";return}
+    E.textContent="Se ajustarán "+r.n+" fechas en "+r.dep+" deptos (torres "+r.tor.join(", ")+"). Las marcas con fecha real no se tocan. Toca de nuevo para aplicar.";ajConf=1;e.target.textContent="Aplicar ajuste";setTimeout(()=>{ajConf=0;e.target.textContent="Ajustar fechas al programa vigente"},15000);return}
+  ajConf=0;e.target.textContent="Ajustar fechas al programa vigente";const r=ajusteFechas(true);E.style.color="var(--good)";E.textContent="Listo: se ajustaron "+r.n+" fechas."});
 /* ---------- carga del programa (administración) ---------- */
 const PROG_NO={"1101":"Local comercial","1102":"Local comercial","7107":"Local comercial","7108":"Local comercial","3107":"Sala multiuso","3108":"Sala multiuso"};
 async function importarProg(file){const est=$("admPrEst");est.style.color="";est.textContent="Leyendo el programa…";
