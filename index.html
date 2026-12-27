@@ -579,6 +579,13 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .tabmas{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:21;background:var(--surface);border:1.5px solid #2b3c36;border-radius:16px;padding:6px;display:flex;flex-direction:column;min-width:200px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .tabmas button{background:none;border:0;text-align:left;padding:12px 14px;font:600 16px var(--body);color:var(--ink);border-radius:10px;cursor:pointer}
 .tabmas button:active{background:var(--accent-soft)}
+.dot-g{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dot-h,.dot-r{display:grid;grid-template-columns:1fr 4.4em 8.6em;align-items:center;gap:8px;padding:9px 12px}
+.dot-h{font-size:12px;color:var(--muted)}.dot-h span:nth-child(2){text-align:center}.dot-r{border-top:1px solid var(--line);font-size:15px}
+.dot-c{width:100%;text-align:center;padding:6px 4px}.dot-n{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dot-n button{min-width:2.2em;padding:6px 0}.dot-n b{min-width:1.6em;text-align:center;font-size:17px}.dot-n b.bad,.dot-sr .bad{color:var(--bad)}
+.dot-s{font-size:13px}.dot-sh,.dot-sr{display:grid;grid-template-columns:1fr 3em repeat(7,1.9em);gap:2px;padding:7px 10px;text-align:center}
+.dot-sh span:first-child,.dot-sr span:first-child{text-align:left}.dot-sh{color:var(--muted);font-size:12px}.dot-sr{border-top:1px solid var(--line)}.dot-sh .hoyc{color:var(--ink,inherit);font-weight:600}
 </style>
 
 <header class="top">
@@ -604,7 +611,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.63) · 26 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.64) · 27 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -638,9 +645,10 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
   <!-- AVANCE -->
   <section id="v-ava" hidden style="display:flex;flex-direction:column;gap:14px">
-    <div class="seg avtabs" id="avTabs"><button data-t="ruta" id="avTabRuta">Recorrido</button><button data-t="reg">Grilla</button><button data-t="sem">Semana</button><button data-t="gen">General</button></div>
+    <div class="seg avtabs" id="avTabs"><button data-t="ruta" id="avTabRuta">Recorrido</button><button data-t="reg">Grilla</button><button data-t="sem">Semana</button><button data-t="gen">General</button><button data-t="dot">Dotación</button></div>
     <div id="av-ruta" hidden style="display:flex;flex-direction:column;gap:12px"></div>
     <div id="av-reg" style="display:flex;flex-direction:column;gap:12px">
+      <button class="go" id="rgRuta">Iniciar recorrido</button>
       <div class="rcbox">
         <div class="rcseg" id="rgT"></div>
         <div class="rcseg" id="rgK"></div>
@@ -667,7 +675,16 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
       <div class="cap2">Avance = partidas terminadas / (deptos × partidas). Todas las partidas pesan igual hasta tener el presupuesto por partida. Programado a hoy usa las fechas del programa y el ritmo de cada partida.</div>
       <h2>Etapas aprobadas vs programa</h2><div class="tw cards"><table class="t1" id="tProg"></table></div>
       <div class="cap2">Una etapa queda aprobada en Recepción de etapa. Su fecha programada es la de la partida "Resolución observaciones etapamiento".</div>
+      <h2 id="otrH" hidden>Sala multiuso y locales</h2><div class="tw cards" id="otrW" hidden><table class="t1" id="tOtr"></table></div>
       <div class="cap2">El detalle por depto y partida está en la pestaña Registrar.</div>
+    </div>
+    <div id="av-dot" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="fila" style="justify-content:space-between"><b style="font-size:17px">Dotación del día</b><input type="date" id="dotF" class="txt" style="width:160px"></div>
+      <div class="dot-g" id="dotG"></div>
+      <div class="fila"><button class="small" id="dotIg" style="flex:1">Igual que el último día</button><button class="go" id="dotOk" style="flex:1">Guardar</button></div>
+      <div id="dotMsg" class="cap2" style="min-height:18px"></div>
+      <h2 id="dotSemH">Semana</h2><div class="tw cards"><div class="dot-s" id="dotS"></div></div>
+      <details class="rcley"><summary>Cómo se usa</summary><div class="cap2" style="margin-top:6px">Comp. (comprometido): personas que el subcontrato comprometió en la LPS (Last Planner System) para esta semana. Se escribe una vez por semana y vale para toda la semana. Llegaron: personas en obra ese día. Cualquier usuario puede anotarla.</div></details>
     </div>
   </section>
 
@@ -1777,7 +1794,7 @@ const pidMeta=(k,tipo)=>{const p=partidasEt(k).find(x=>nrm(x.n).startsWith(tipo)
 const ritmo=pid=>((ADM.conf.ritmo||{})[pid])||2;
 const deptosPiso=(t,p)=>DEPTOS.filter(d=>d.t===t&&d.piso===p);
 const depO=d=>typeof d==="string"?DEPTOS.find(x=>x.id===d):d;
-function expProg(pr){const f0=pr.f0;pr.partidas.forEach(p=>{p.p=p.p||[];if(p.q&&f0){p.d={};p.q.forEach(([o,ds])=>{const f=addD(f0,o);ds.split(" ").forEach(d=>{if(!p.d[d])p.d[d]=f})})}});return pr.partidas}
+function expProg(pr){const f0=pr.f0;pr.partidas.forEach(p=>{p.p=p.p||[];if(p.qo&&f0){p.do={};p.qo.forEach(([o,d])=>{if(!p.do[d])p.do[d]=addD(f0,o)})}if(p.q&&f0){p.d={};p.q.forEach(([o,ds])=>{const f=addD(f0,o);ds.split(" ").forEach(d=>{if(!p.d[d])p.d[d]=f})})}});return pr.partidas}
 function seqT(p,t,rr){p._s=p._s||{};const k=t+"|"+rr;if(p._s[k])return p._s[k];const L=Object.keys(p.d).filter(d=>d[0]===t).sort((a,b)=>p.d[a].localeCompare(p.d[b]));
   const m={};if(L.length){let s0=p.d[L[0]];while(!esHab(s0))s0=addD(s0,1);L.forEach((d,i)=>m[d]=addHab(s0,Math.floor(i/rr)))}return p._s[k]=m}
 function progD(p,d){if(!p)return null;const dep=depO(d);
@@ -1822,12 +1839,43 @@ function unsetHecho(d,pid){const prev=avPrev(d,pid),T=avT(d[0]);if(T.av[d])delet
 function setCausa(d,pid,c){const prev=avPrev(d,pid),T=avT(d[0]);T.nc[d]=T.nc[d]||{};const h=hoy();cerrarC(d,pid,h);if(c){T.nc[d][pid]={c,f:h};histC(d,pid).push({c,de:h})}else delete T.nc[d][pid];persistAv(d[0]);registrar("Avance",avDesc(d,pid)+": "+(c?"causa "+c:"se quitó la causa"),{k:"av",d,pid,prev})}
 const CAUSAS=["Falta material","Falta mano de obra","Falta contrato","Frente no liberado","Falta información o planos","Clima"];
 
-let avTab=(()=>{try{const t=localStorage.getItem("avTab");if(t&&(t!=="ruta"||NUEVO))return t}catch(e){}return NUEVO?"ruta":"reg"})(),avPid=null,avSem=null;const pkAv={t:null,p:null};
+let avTab=(()=>{try{const t=localStorage.getItem("avTab");if(t&&t!=="ruta")return t}catch(e){}return"reg"})(),avPid=null,avSem=null;const pkAv={t:null,p:null};
 function drawAva(){
-  $("avTabRuta").hidden=!NUEVO;{const sb=document.querySelector('#avTabs [data-t="sem"]'),adm=rol()==="ADM";if(sb)sb.hidden=!adm;if(!adm&&avTab==="sem")avTab=NUEVO?"ruta":"reg"}
+  $("avTabRuta").hidden=true;$("avTabs").hidden=avTab==="ruta";{const rb=$("rgRuta");rb.hidden=!NUEVO||!puede("avance");rb.textContent=RT.on?"Seguir recorrido · torre "+RT.t:"Iniciar recorrido";rb.onclick=()=>{if(!RT.t&&rgT)RT.t=rgT;avTab="ruta";try{localStorage.setItem("avTab",avTab)}catch(e){}drawAva();window.scrollTo(0,0)}}{const sb=document.querySelector('#avTabs [data-t="sem"]'),adm=rol()==="ADM";if(sb)sb.hidden=!adm;if(!adm&&avTab==="sem")avTab="reg"}
   document.querySelectorAll("#avTabs button").forEach(b=>{b.classList.toggle("on",b.dataset.t===avTab);b.classList.toggle("okb",b.dataset.t===avTab);b.onclick=()=>{avTab=b.dataset.t;try{localStorage.setItem("avTab",avTab)}catch(e){}drawAva()}});
-  ["ruta","reg","sem","gen"].forEach(k=>$("av-"+k).hidden=avTab!==k);if(avTab!=="reg"){rgSel=null;drawSheet()}
-  ({ruta:drawRuta,reg:drawAvReg,sem:drawAvSem,gen:drawAvGen})[avTab]()}
+  ["ruta","reg","sem","gen","dot"].forEach(k=>$("av-"+k).hidden=avTab!==k);if(avTab!=="reg"){rgSel=null;drawSheet()}
+  ({ruta:drawRuta,reg:drawAvReg,sem:drawAvSem,gen:drawAvGen,dot:drawAvDot})[avTab]()}
+
+/* ---------- dotación diaria por subcontrato ---------- */
+const DOT_SUB=["Yeseros","Nivelación","Tabiqueros","Eléctricos","Sanitarios"],DOTKEY="dot812";
+let DOT=null,dotEd=null,dotSync=null;
+async function cargarDot(){if(DOT)return;if(!db){try{DOT=JSON.parse(localStorage.getItem(DOTKEY))||{w:{}}}catch(e){DOT={w:{}}}return}
+  try{const sn=await db.collection("avance").doc("dotacion").get();DOT=sn.exists?limpiar(JSON.parse(JSON.stringify(sn.data()))):{w:{}};if(!DOT.w)DOT.w={};dotSync=JSON.parse(JSON.stringify(DOT))}catch(e){DOT={w:{}}}}
+async function guardarDot(){if(!db){localStorage.setItem(DOTKEY,JSON.stringify(DOT));return}
+  const ref=db.collection("avance").doc("dotacion");await escribir(ref,dotSync,JSON.parse(JSON.stringify(DOT)));dotSync=JSON.parse(JSON.stringify(DOT))}
+const dotW=f=>{const w=lunesDe(f);return DOT.w[w]=DOT.w[w]||{comp:{},d:{}}};
+const dotUlt=f=>{let best=null;Object.values(DOT.w).forEach(W=>Object.keys(W.d||{}).forEach(k=>{if(k<f&&(!best||k>best))best=k}));return best};
+const dotDia=f=>{const W=DOT.w[lunesDe(f)];return W&&W.d&&W.d[f]||null};
+async function drawAvDot(){await cargarDot();const h=hoy(),fi=$("dotF");if(!fi.value||fi.value>h)fi.value=h;fi.max=h;const f=fi.value>h?h:fi.value,W=dotW(f);
+  if(!dotEd||dotEd.f!==f){const x=dotDia(f);dotEd={f,v:{},c:{...(W.comp||{})}};DOT_SUB.forEach(k=>dotEd.v[k]=x&&x[k]!=null?x[k]:null)}
+  const E=dotEd,g=$("dotG");
+  g.innerHTML=`<div class="dot-h"><span>Subcontrato</span><span>Comp.</span><span style="text-align:center">Llegaron</span></div>`+DOT_SUB.map(k=>{const v=E.v[k],c=E.c[k],bajo=v!=null&&c!=null&&c!==""&&v<c;
+    return`<div class="dot-r"><span>${k}</span><input class="txt dot-c" inputmode="numeric" data-c="${k}" value="${c??""}" aria-label="Comprometido ${k}"><span class="dot-n"><button class="small" data-m="${k}" aria-label="Menos ${k}">−</button><b class="${bajo?"bad":""}">${v??"·"}</b><button class="small" data-p="${k}" aria-label="Más ${k}">+</button></span></div>`}).join("");
+  const faltan=DOT_SUB.filter(k=>{const v=E.v[k],c=E.c[k];return v!=null&&c!=null&&c!==""&&v<c}).map(k=>k+": faltan "+(E.c[k]-E.v[k])+" de "+E.c[k]);
+  $("dotMsg").style.color=faltan.length?"var(--bad)":"";$("dotMsg").textContent=faltan.join(" · ");
+  g.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const k=b.dataset.m;E.v[k]=Math.max(0,(E.v[k]??0)-1);drawAvDot()});
+  g.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;E.v[k]=(E.v[k]??0)+1;drawAvDot()});
+  g.querySelectorAll("[data-c]").forEach(i=>i.onchange=()=>{const k=i.dataset.c,n=parseInt(i.value,10);if(isNaN(n)||n<0)delete E.c[k];else E.c[k]=n;drawAvDot()});
+  fi.onchange=()=>{dotEd=null;drawAvDot()};
+  $("dotIg").onclick=()=>{const u=dotUlt(f);if(!u){$("dotMsg").style.color="";$("dotMsg").textContent="No hay un día anterior anotado.";return}const x=dotDia(u);DOT_SUB.forEach(k=>E.v[k]=x[k]??null);drawAvDot()};
+  $("dotOk").onclick=async()=>{const x={};DOT_SUB.forEach(k=>{if(E.v[k]!=null)x[k]=E.v[k]});if(!Object.keys(x).length){$("dotMsg").style.color="var(--bad)";$("dotMsg").textContent="Anota al menos un subcontrato.";return}
+    const prevW=JSON.parse(JSON.stringify(W));W.d[f]={...x,u:(typeof ME!=="undefined"&&ME&&ME.uid)||"",t:new Date().toISOString()};W.comp={};Object.entries(E.c).forEach(([k,n])=>{if(n!=null&&n!=="")W.comp[k]=n});
+    try{await guardarDot();registrar("Dotación","Dotación del "+fCL(f)+": "+Object.entries(x).map(([k,n])=>k+" "+n).join(", "));dotEd=null;await drawAvDot();avAviso("Dotación del "+fCL(f)+" guardada")}
+    catch(e){DOT.w[lunesDe(f)]=prevW;$("dotMsg").style.color="var(--bad)";$("dotMsg").textContent="No se pudo guardar. Revisa la conexión e intenta de nuevo."}};
+  const l=lunesDe(f),dias=[0,1,2,3,4,5,6].map(i=>addD(l,i)),N=["L","M","X","J","V","S","D"],WW=DOT.w[l]||{comp:{},d:{}};
+  $("dotSemH").textContent="Semana del "+fCL(l);
+  $("dotS").innerHTML=`<div class="dot-sh"><span></span><span>Comp.</span>${N.map((n,i)=>`<span class="${dias[i]===f?"hoyc":""}">${n}</span>`).join("")}</div>`+DOT_SUB.map(k=>{const c=(WW.comp||{})[k];
+    return`<div class="dot-sr"><span>${k}</span><span>${c??"·"}</span>${dias.map(d=>{const x=(WW.d||{})[d],v=x&&x[k];return`<span class="${v!=null&&c!=null&&v<c?"bad":""}">${v??"·"}</span>`}).join("")}</div>`}).join("")}
 /* ---------- Recorrido: depto por depto, siguiendo los núcleos ---------- */
 const RT={t:null,lista:[],i:0,on:false,f:null,marc:{},vis:new Set(),fin:false,sel:null,pf:new Set()};
 const numD=d=>+String(d.id).slice(-2);
@@ -1841,7 +1889,7 @@ function partsRuta(dep){const h=hoy(),lim=addD(h,14),d=dep.id,A=[],B=[];let ya=0
     if(pf&&pf<=h)A.push({p,pf,x});else if(pf&&pf<=lim)B.push({p,pf,x})});
   A.sort((a,b)=>a.pf<b.pf?-1:1);B.sort((a,b)=>a.pf<b.pf?-1:1);return{A,B,ya}}
 function quitarRuta(d,pid){const T=avT(d[0]);if(T.av[d])delete T.av[d][pid];persistAv(d[0])}
-function drawRuta(){const sy=window.scrollY;try{_drawRuta()}finally{if(!drawRuta.salto)window.scrollTo(0,sy);drawRuta.salto=false}}
+function drawRuta(){const sy=window.scrollY;try{_drawRuta();const bx=$("av-ruta"),v=document.createElement("button");v.className="lnk";v.id="rtVolver";v.style.alignSelf="flex-start";v.textContent="‹ Volver a la grilla";v.onclick=()=>{avTab="reg";try{localStorage.setItem("avTab",avTab)}catch(e){}drawAva();window.scrollTo(0,0)};bx.prepend(v)}finally{if(!drawRuta.salto)window.scrollTo(0,sy);drawRuta.salto=false}}
 function otroNucleo(){if(!RT.t||!RT.lista.length)return null;const ns=new Set(RT.lista.map(id=>numD(depO(id))<=4?1:2));if(ns.size!==1)return null;const n=[...ns][0]===1?2:1;
   const ex=ordenRuta(RT.t).filter(d=>(numD(d)<=4?1:2)===n&&!RT.lista.includes(d.id));return ex.length?{n,ex}:null}
 function _drawRuta(){const box=$("av-ruta"),h=hoy();box.innerHTML="";const ed=puede("avance");
@@ -2042,9 +2090,14 @@ function drawAvGen(){const h=hoy();
   const h7=addD(h,-7);
   $("tProg").innerHTML=htmlTabla(["Etapa","Programado a hoy","Real","Diferencia (deptos)","Últimos 7 días"],ETAPAS.map(k=>{const p=avProg(k,h),r=avReal(k,h),df=r-p;
     return{c:["Etapa "+k,p,r,{t:(df>0?"+":"")+df+(df<0?" atraso":df>0?" adelanto":""),s:df<0?"var(--bad)":df>0?"var(--good)":""},(r-avReal(k,h7))+" deptos"]}}));etiquetar($("tProg"));
+  const OA=(ADM.prog&&ADM.prog.otrosAv)||{},G={};PROG.forEach(p=>{if(autoEt(p.id))return;Object.entries(p.do||{}).forEach(([id,f])=>{const k=PROG_NO[id]+"|"+id[0];(G[k]=G[k]||{n:PROG_NO[id],t:id[0],ids:new Set(),P:{}}).ids.add(id);const g=G[k],ok=!!(OA[id]&&OA[id][p.id]);const x=g.P[p.id]=g.P[p.id]||{p,f,ok:true};if(f<x.f)x.f=f;x.ok=x.ok&&ok})});
+  const gs=Object.values(G).sort((a,b)=>a.t<b.t?-1:1);$("otrH").hidden=$("otrW").hidden=!gs.length;
+  if(gs.length){$("tOtr").innerHTML=htmlTabla(["Espacio","Terminadas","Atrasadas","Próxima partida"],gs.map(g=>{const L=Object.values(g.P),ok=L.filter(x=>x.ok).length,at=L.filter(x=>!x.ok&&x.f<=h).length,nx=L.filter(x=>!x.ok).sort((a,b)=>a.f<b.f?-1:1)[0];
+    return{c:[g.n+" · T"+g.t+" ("+[...g.ids].map(x=>x.slice(1)).sort().join(" y ")+")",ok+" de "+L.length,{t:String(at),s:at?"var(--bad)":""},nx?nx.p.n+" · "+fCL(nx.f):"Todo terminado"]}}));etiquetar($("tOtr"))}
 }
 
 /* ---------- carga del programa (administración) ---------- */
+const PROG_NO={"1101":"Local comercial","1102":"Local comercial","7107":"Local comercial","7108":"Local comercial","3107":"Sala multiuso","3108":"Sala multiuso"};
 async function importarProg(file){const est=$("admPrEst");est.style.color="";est.textContent="Leyendo el programa…";
   let wb;try{wb=await leerLibro(file)}catch(e){est.style.color="var(--bad)";est.textContent="No se pudo leer el archivo.";return}
   const cand=[...wb.SheetNames].sort((a,b)=>(nrm(b).includes("PROGRAMA")?1:0)-(nrm(a).includes("PROGRAMA")?1:0)),hojas=[];
@@ -2060,19 +2113,19 @@ async function importarProg(file){const est=$("admPrEst");est.style.color="";est
       const id=e+nrm(b).replace(/[^A-Z0-9]/g,"");let p=ix[id];if(!p){p=ix[id]={id,e,n:b,p:[]};if(mc)p.c=cod;P.push(p)}
       H.forEach((hd,c)=>{if(!(hd instanceof Date))return;const v=String(r[c]??"").trim();if(!v)return;const f=fstr(hd),mm=v.match(/Piso\s*(\d+)\s*T\s*(\d+)/i);
         if(mm){p.p.push([mm[2],+mm[1],f]);return}
-        if(h.t&&/^\d{3}([^\d]+\d{3})*$/.test(v)){const off=Math.round((new Date(f+"T12:00:00")-new Date(f0+"T12:00:00"))/864e5),ds=v.match(/\d{3}/g).map(x=>h.t+x).filter(d=>{if(!DEPTOS.find(x=>x.id===d)){raros.add(d);return false}return true});
+        if(h.t&&/^\d{3}([^\d]+\d{3})*$/.test(v)){const off=Math.round((new Date(f+"T12:00:00")-new Date(f0+"T12:00:00"))/864e5),ds=v.match(/\d{3}/g).map(x=>h.t+x).filter(d=>{if(!DEPTOS.find(x=>x.id===d)){raros.add(d);if(PROG_NO[d]){p.qo=p.qo||[];p.qo.push([off,d])}return false}return true});
           p.q=p.q||[];ds.forEach(d=>{if(p.q.some(x=>x[1].split(" ").includes(d)))dup.add(d)});if(ds.length)p.q.push([off,ds.join(" ")]);return}
         raros.add(v.slice(0,20))})})});
   if(porTorre)P.forEach(p=>{if(!p.p.length)delete p.p});
   if(!P.length){est.style.color="var(--bad)";est.textContent="No encontré partidas con sus etapas.";return}
-  let nAv=0;
+  let nAv=0;const oAv={};
   if($("admPrAv").checked)wb.SheetNames.filter(n=>/^CONTROL T\d/.test(nrm(n))).forEach(n=>{const t=nrm(n).match(/T(\d)/)[1],R=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:"",raw:true});
     const fr=R.find(r=>nrm(r[0])==="FECHA"),fc=fr&&fr[1] instanceof Date?fstr(fr[1]):hoy(),hr=R.findIndex(r=>nrm(r[0])==="PARTIDA");if(hr<0)return;let e=null;
     R.slice(hr+1).forEach(r=>{const a=String(r[0]??""),m=a.match(/^\s*ETAPA\s*(\d)/i);if(m){e=+m[1];return}if(e==null||!a.trim())return;
       let pid=e+nrm(a).replace(/[^A-Z0-9]/g,"");if(!P.find(p=>p.id===pid)){const q=P.find(p=>p.e===e&&(pid.startsWith(p.id)||p.id.startsWith(pid)));if(!q)return;pid=q.id}
-      R[hr].forEach((num,c)=>{if(c===0||r[c]!==1)return;const d=t+String(Math.round(num));if(!DEPTOS.find(x=>x.id===d)||hecho(d,pid))return;const T=avT(t);(T.av[d]=T.av[d]||{})[pid]={f:fc,r:hoy()};nAv++})});
+      R[hr].forEach((num,c)=>{const cv=r[c];if(c===0||!(cv===1||cv instanceof Date))return;const d=t+String(Math.round(num));if(PROG_NO[d]){(oAv[d]=oAv[d]||{})[pid]=cv instanceof Date?fstr(cv):fc;return}if(!DEPTOS.find(x=>x.id===d)||hecho(d,pid))return;const T=avT(t);(T.av[d]=T.av[d]||{})[pid]={f:cv instanceof Date?fstr(cv):fc,r:hoy(),imp:1};nAv++})});
     persistAv(t)});
-  const enviar={fecha:hoy(),archivo:file.name,partidas:P};if(f0)enviar.f0=f0;
+  const enviar={fecha:hoy(),archivo:file.name,partidas:P};if(f0)enviar.f0=f0;if(Object.keys(oAv).length)enviar.otrosAv=oAv;
   try{await guardarAdm("prog",enviar);PROG=expProg(clon(enviar));registrar("Administración","Se cargó el programa "+file.name+(nAv?" con "+nAv+" partidas terminadas de las hojas de control":""),{k:"adm",parte:"prog"});
     est.style.color="var(--good)";const sinF=porTorre?DEPTOS.filter(d=>!PROG.some(p=>p.d&&p.d[d.id])).length:0;est.textContent="Programa cargado: "+P.length+" partidas en "+new Set(P.map(p=>p.e)).size+" etapas"+(porTorre?", con fechas por depto de "+usar.length+" torres":"")+"."+(sinF?" Ojo: "+sinF+" deptos no aparecen en ninguna partida.":"")+(()=>{const NO={"1101":"local comercial","1102":"local comercial","7107":"local comercial","7108":"local comercial","3107":"sala multiuso","3108":"sala multiuso"},con=[...raros].filter(x=>NO[x]),sin=[...raros].filter(x=>!NO[x]);
   return(con.length?" No se cargan "+con.length+" espacios que no son deptos: "+con.map(x=>x+" ("+NO[x]+")").join(", ")+".":"")+(sin.length?" No reconocí: "+sin.slice(0,8).join(", ")+(sin.length>8?"…":"")+".":"")})()+(dup.size?" Deptos repetidos en una misma partida (uso la primera fecha): "+[...dup].slice(0,6).join(", ")+".":"")+(nAv?" Además se importaron "+nAv+" partidas terminadas desde las hojas de control.":"");drawAdm()}
