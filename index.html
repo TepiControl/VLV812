@@ -586,6 +586,13 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .dot-n button{min-width:2.2em;padding:6px 0}.dot-n b{min-width:1.6em;text-align:center;font-size:17px}.dot-n b.bad,.dot-sr .bad{color:var(--bad)}
 .dot-s{font-size:13px}.dot-sh,.dot-sr{display:grid;grid-template-columns:1fr 3em repeat(7,1.9em);gap:2px;padding:7px 10px;text-align:center}
 .dot-sh span:first-child,.dot-sr span:first-child{text-align:left}.dot-sh{color:var(--muted);font-size:12px}.dot-sr{border-top:1px solid var(--line)}.dot-sh .hoyc{color:var(--ink,inherit);font-weight:600}
+.tar{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:3px}
+.lqr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;background:var(--card,transparent)}
+.lqb{display:flex;height:12px;border-radius:4px;overflow:hidden;margin:4px 0 2px}.lqb span{height:100%}
+.gb{display:grid;grid-template-columns:7.5em 1fr 4.4em;gap:6px 8px;align-items:center;font-size:13px;margin-top:6px}.gbt{position:relative;height:10px;border-radius:4px;background:var(--line)}.gbr{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.gbp{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.vg{display:grid;grid-template-columns:7.5em 1fr 3em;gap:5px 8px;align-items:center;font-size:12.5px;margin-top:6px}.vgt{display:flex;height:10px;border-radius:4px;overflow:hidden;background:var(--line)}.vgt span{height:100%}.vgn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.fk{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center}.fk small{display:block;font-size:11px;color:var(--muted)}.fk b{font-size:20px}.fk.bad b{color:var(--bad)}.fk.acc{border-color:var(--ink)}.gbf{grid-template-columns:9em 1fr 4.9em}.gbf>span:nth-child(3n+1){font-size:12.5px;line-height:1.25}
+.dotc{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 </style>
 
 <header class="top">
@@ -611,7 +618,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     </div>
     <button class="admlink" data-go="adm" id="btnAdm" hidden>Administración ⚙</button>
     <div class="cap2" id="quien" style="text-align:center"></div>
-    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.65) · 27 dic 2026</div>
+    <div class="cap2" id="verApp" style="opacity:.7;text-align:center">Tepi Control VLV · versión V2 (instalable, base V1.66) · 29 dic 2026</div>
   </section>
 
   <!-- MATERIALES: selección -->
@@ -663,7 +670,7 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     <div id="av-sem" hidden style="display:flex;flex-direction:column;gap:12px">
       <div class="fila" style="justify-content:space-between"><button class="small" id="avSemPrev">‹ Anterior</button><b id="avSemLbl"></b><button class="small" id="avSemNext">Siguiente ›</button></div>
       <h2>1. Compromiso de la semana</h2><div id="semComp" style="display:flex;flex-direction:column;gap:10px"></div>
-      <h2 id="semLibH">2. Por liberar · próximas 2 semanas</h2><div id="semLib" style="display:flex;flex-direction:column;gap:10px"></div>
+      <h2 id="semLibH">2. Lo que viene · próximas 2 semanas</h2><div class="chips" id="lqAg" style="gap:6px"><button class="chip sm" data-a="f">Por freno</button><button class="chip sm" data-a="e">Por especialidad</button></div><div id="semLq" style="display:flex;flex-direction:column;gap:10px"></div><details class="rcley" id="semLibD"><summary>Ver detalle por torre</summary><div id="semLib" style="display:flex;flex-direction:column;gap:10px"></div></details>
       <h2>3. Cierre de la semana</h2>
       <div class="kpis" id="avSemKpi"></div>
       <div class="tw cards"><table class="t1" id="tSem"></table></div>
@@ -671,12 +678,16 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
       <div class="cap2">PPC (Porcentaje de Plan Cumplido) = deptos comprometidos en la semana que quedaron terminados / deptos comprometidos. Si la semana no se confirmó, se usa lo programado. Lo hecho fuera de programa se cuenta aparte.</div>
     </div>
     <div id="av-gen" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="chips" id="genAg" style="gap:6px"><button class="chip sm" data-a="t">Por torre</button><button class="chip sm" data-a="e">Por especialidad</button></div>
+      <div class="fila" id="genVF" style="justify-content:space-between;align-items:center"><b style="font-size:17px" id="genTit">Cómo va cada torre</b><div class="chips" id="genVista" style="gap:6px"><button class="chip sm" data-v="bar">Barras</button><button class="chip sm" data-v="lin">Líneas</button><button class="chip sm" data-v="vag">Vagones</button></div></div>
+      <div id="genTop" style="display:flex;flex-direction:column;gap:10px"></div>
+      <details class="rcley"><summary>Ver tablas de avance</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
       <h2>Avance por torre y etapa</h2><div class="tw cards"><table class="t1" id="tGen"></table></div>
       <div class="cap2">Avance = partidas terminadas / (deptos × partidas). Todas las partidas pesan igual hasta tener el presupuesto por partida. Programado a hoy usa las fechas del programa y el ritmo de cada partida.</div>
       <h2>Etapas aprobadas vs programa</h2><div class="tw cards"><table class="t1" id="tProg"></table></div>
       <div class="cap2">Una etapa queda aprobada en Recepción de etapa. Su fecha programada es la de la partida "Resolución observaciones etapamiento".</div>
       <h2 id="otrH" hidden>Sala multiuso y locales</h2><div class="tw cards" id="otrW" hidden><table class="t1" id="tOtr"></table></div>
-      <div class="cap2">El detalle por depto y partida está en la pestaña Registrar.</div>
+      </div></details>
     </div>
     <div id="av-dot" hidden style="display:flex;flex-direction:column;gap:12px">
       <div class="fila" style="justify-content:space-between"><b style="font-size:17px">Dotación del día</b><input type="date" id="dotF" class="txt" style="width:160px"></div>
@@ -713,8 +724,8 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     <div class="cap2">El Excel del programa (hoja Programa diario actualizado). Si trae las hojas Control T1 a T7, también se importan las partidas terminadas, con la fecha que trae cada depto en esas hojas. Ajustar fechas cambia, una sola vez, las marcas que quedaron con la fecha del programa antiguo por la del programa vigente.</div>
     <div class="card"><label class="fila" style="gap:8px;font-size:14px;cursor:pointer;padding-bottom:8px"><input type="checkbox" id="admPrAv" checked> Importar también el avance de las hojas Control T1 a T7</label><div class="fila"><label class="small fb">Elegir programa<input type="file" id="admPrF" accept=".xlsx,.xls" hidden></label><button class="small" id="del-prog" hidden>Eliminar programa cargado</button></div>
       <div class="cap2" id="admPrInfo" style="padding-top:8px"></div><div class="err" id="admPrEst"></div><div class="fila" style="padding-top:8px"><button class="small" id="admAjF">Ajustar fechas al programa vigente</button></div><div class="cap2" id="admAjE"></div></div>
-    <h2>2. Ritmo por partida</h2>
-    <div class="cap2">Deptos por día de cada partida o subcontrato. Si el programa trae la fecha de cada depto (una hoja por torre), esas fechas mandan y el ritmo no se usa, salvo que lo cambies: entonces la app reordena esa partida en cada torre desde su primera fecha, en el mismo orden del programa. Si el programa viene por piso, el ritmo por defecto es 2.</div>
+    <h2>2. Especialidad y ritmo por partida</h2>
+    <div class="cap2">Especialidad: qué subcontrato hace cada partida; con ella se arma el compromiso de la semana y las tareas por subcontrato. Ritmo: deptos por día de cada partida o subcontrato. Si el programa trae la fecha de cada depto (una hoja por torre), esas fechas mandan y el ritmo no se usa, salvo que lo cambies: entonces la app reordena esa partida en cada torre desde su primera fecha, en el mismo orden del programa. Si el programa viene por piso, el ritmo por defecto es 2.</div>
     <div class="tw"><table class="t1" id="tRitmo"></table></div>
     <h2>3. Reporte de OC del portal Ingevec</h2>
     <div class="cap2">El Excel exportado del portal con las hojas Detalle REQOC (órdenes de compra) y Detalle Recepciones (guías). Con él la app calcula Cantidad OC, Disponible OC, lo recibido en obra y el precio en UF.</div>
@@ -2011,7 +2022,9 @@ function drawSheet(){const sh=$("sheet");if(!rgSel){sh.hidden=true;sh.innerHTML=
     otroOpen=false;if(comun&&!causasLista().includes(t)){S.causas=[...(S.causas||[]),t];persist()}setCausa(d,pid,t);if(comun)registrar("Avance","Nueva causa común: "+t,null);otroOpen=false;drawAvReg()}}
 
 const lunesDe=f=>{const d=new Date(f+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return fstr(d)};
-function semana(l){const dom=addD(l,6),R=[];
+function semana(l){const dom=addD(l,6),R=[],W=S.sem[l];
+  if(W&&W._v===2&&W._ok){const ks=new Set();Object.entries(W).forEach(([k,x])=>{if(k[0]==="_"||!x||!x.com)return;const [t,pid]=k.split("|"),p=PROG.find(q=>q.id===pid);if(!p)return;x.com.forEach(id=>{const d=depO(id);if(!d)return;const hx=hecho(id,pid);ks.add(id+"|"+pid);R.push({p,d,pf:progD(p,d),x:hx,prog:true,nc:false,ok:!!hx&&hx.f<=dom,fuera:false,tarde:false,c:causa(id,pid)})})});
+    PROG.forEach(p=>DEPTOS.forEach(d=>{if(ks.has(d.id+"|"+p.id))return;const x=hecho(d.id,p.id);if(!x||x.f<l||x.f>dom)return;const pf=progD(p,d);R.push({p,d,pf,x,prog:false,nc:false,ok:false,fuera:!!pf&&pf>dom,tarde:!pf||pf<=dom,c:null})}));return R}
   PROG.forEach(p=>DEPTOS.forEach(d=>{const pf=progD(p,d),x=hecho(d.id,p.id);
     const enS=pf&&pf>=l&&pf<=dom,nc=enS&&exSem(l,d,p),prog=enS&&!nc,ejec=x&&x.f>=l&&x.f<=dom;if(enS||ejec)R.push({p,d,pf,x,prog,nc,ok:prog&&x&&x.f<=dom,fuera:!enS&&ejec&&pf&&pf>dom,tarde:!enS&&ejec&&pf&&pf<l,c:causa(d.id,p.id)})}));return R}
 function exSem(l,d,p){const W=S.sem[l];if(!W||!W._ok)return false;const g=W[d.t+"|"+p.id];return!!g&&(!!g.no||(g.ex||[]).includes(d.id))}
@@ -2020,29 +2033,55 @@ function gruposSem(l){const dom=addD(l,6),m={};PROG.forEach(p=>{if(autoEt(p.id))
 function predAtr(p,d){const pf=progD(p,d);let q=null,qf="";PROG.forEach(o=>{if(o.id===p.id)return;const f=progD(o,d);if(f&&f<pf&&f>qf){qf=f;q=o}});return q&&!hecho(d.id,q.id)&&qf<=hoy()?q:null}
 function necesidad(ds,pid,P){return INS.filter(i=>i.part===pid).map(i=>{const x=P[i.id];if(!x)return null;let n=0;ds.forEach(d=>{const r=S.reg[d.id+"|"+i.id]||{};if(r.con)return;n+=Math.max(0,ficha(d.id,i.id)*x.fCon-(r.dis||0))});return n>0?{i,n:Math.ceil(n),x}:null}).filter(Boolean)}
 let semAb=new Set(),semT=new Set();
-function drawSemPlan(l){const W=S.sem[l]=S.sem[l]||{},G=gruposSem(l),P=Object.fromEntries(porInsumo().map(x=>[x.i.id,x])),ed=puede("avance"),dia=f=>["do","lu","ma","mi","ju","vi","sá"][new Date(f+"T12:00:00").getDay()]+" "+fCL(f).slice(0,5);
-  const box=$("semComp");box.innerHTML="";const usado={};
-  const st=document.createElement("div");st.className="note";st.innerHTML=G.length?(W._ok?"<b>Compromiso confirmado</b> el "+fCL(W._ok)+(W._por?" por "+esc(W._por):"")+". Puedes ajustarlo y confirmar otra vez.":"<b>Propuesta según el programa.</b> Abre una torre y toca solo lo que <b>no</b> se va a hacer. Lo demás queda comprometido."):"El programa no tiene partidas esta semana.";box.appendChild(st);
-  const info=G.map(g=>{const x=W[g.k]||{},no=!!x.no,ex=new Set(x.ex||[]),com=g.ds.filter(d=>!no&&!ex.has(d.id)),al=[];
+const espDe=pid=>((ADM.conf&&ADM.conf.esp)||{})[pid]||ESP_DEF[pid]||"Otros";
+const predsDe=pid=>(RED_DEF[pid]||[]).map(q=>PROG.find(p=>p.id===q)).filter(Boolean);
+function frenoDe(d,p){for(const q of predsDe(p.id)){if(progD(q,d)&&!hecho(d.id,q.id))return q}return null}
+function plazoSem(l){let d=addD(l,-1);while(!esHab(d))d=addD(d,-1);return d}
+const fDia=f=>["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(f+"T12:00:00").getDay()]+" "+fCL(f).slice(0,5);
+function candSem(l){const dom=addD(l,6),m={};PROG.forEach(p=>{if(autoEt(p.id))return;DEPTOS.forEach(d=>{const pf=progD(p,d);if(!pf||pf>dom)return;const x=hecho(d.id,p.id);if(x&&x.f<l)return;
+    const k=d.t+"|"+p.id,g=m[k]=m[k]||{k,p,t:d.t,esp:espDe(p.id),disp:[],bloq:[],hechos:[],f0:pf};if(pf<g.f0)g.f0=pf;
+    if(x)g.hechos.push(d);else{const q=frenoDe(d,p);q?g.bloq.push({d,q}):g.disp.push(d)}})});
+  const hab=[0,1,2,3,4,5,6].map(i=>addD(l,i)).filter(esHab).length;
+  Object.values(m).forEach(g=>{g.disp.sort((a,b)=>progD(g.p,a).localeCompare(progD(g.p,b)));g.cap=Math.max(1,Math.round(ritmo(g.p.id)*hab))});
+  return Object.values(m).filter(g=>g.disp.length||g.hechos.length||g.bloq.length).sort((a,b)=>a.t.localeCompare(b.t)||a.p.e-b.p.e||a.f0.localeCompare(b.f0))}
+const selSem=(W,g)=>{const x=W[g.k]||{};if(W._v===2&&x.com)return new Set(x.com);if(x.no)return new Set();const ex=new Set(x.ex||[]),ad=new Set(x.add||[]);return new Set(g.disp.map(d=>d.id).filter((id,i)=>(i<g.cap||ad.has(id))&&!ex.has(id)))};
+function tareasTxt(l,W,esp){const L=candSem(l).filter(g=>g.esp===esp).map(g=>({g,c:[...selSem(W,g)]})).filter(z=>z.c.length);if(!L.length)return"";
+  return esp+" · semana del "+fCL(l)+"\n"+L.map(z=>"Torre "+z.g.t+" · "+z.g.p.n+": "+z.c.length+" depto"+(z.c.length>1?"s":"")+" ("+z.c.map(id=>id.slice(1)).sort().join(", ")+")").join("\n")}
+function drawSemPlan(l){const W=S.sem[l]=S.sem[l]||{},G=candSem(l),P=Object.fromEntries(porInsumo().map(x=>[x.i.id,x])),ed=puede("avance"),conf=W._v===2&&!!W._ok,dia=f=>["do","lu","ma","mi","ju","vi","sá"][new Date(f+"T12:00:00").getDay()]+" "+fCL(f).slice(0,5);
+  const box=$("semComp");box.innerHTML="";const usado={};const pz=plazoSem(l),h=hoy();
+  const st=document.createElement("div");st.className="note";
+  st.innerHTML=!G.length?"No hay trabajo programado ni atrasado para esta semana.":conf?("<b>Compromiso confirmado</b> el "+fCL(W._ok)+(W._por?" por "+esc(W._por):"")+" · "+(W._ok<=pz?"a tiempo":"<span style='color:var(--bad)'>después del plazo ("+fDia(pz)+")</span>")+". Puedes ajustarlo y confirmar otra vez.")
+    :("<b>Propuesta: los deptos con cancha, hasta lo que alcanza cada partida a su ritmo.</b> Plazo para confirmar: <b>"+fDia(pz)+"</b>"+(h>pz?" <span style='color:var(--bad)'>· vencido</span>":"")+". Abre cada especialidad y toca solo lo que <b>no</b> se va a hacer.");
+  box.appendChild(st);
+  const info=G.map(g=>{const x=W[g.k]||{},sel=selSem(W,g),com=DEPTOS.filter(d=>sel.has(d.id)),al=[];
     necesidad(com,g.p.id,P).forEach(o=>{const u=usado[o.i.id]||0;usado[o.i.id]=u+o.n;if(!o.x.real)return;const f=o.n-Math.max(0,o.x.stock-u);if(f>0)al.push(esc(o.i.c||o.i.n)+": faltan "+f+" "+esc(o.i.u)+" en bodega"+(o.x.disp>=f?" (hay OC: pedir despacho)":" (falta comprar)"))});
-    return{g,x,no,ex,com,al,sinC:(no||ex.size)&&!x.c}});
-  TORRES.forEach(t=>{const L=info.filter(z=>z.g.t===t);if(!L.length)return;const prob=L.filter(z=>z.al.length||z.no||z.ex.size).length,d=document.createElement("details");d.className="acc";if(semT.has("c"+t))d.open=true;
-    d.innerHTML=`<summary><span class="axn">Torre ${t}</span><span class="axc${prob?" on":""}">${L.length} partidas${prob?" · "+prob+" con cambios o alertas":""}</span></summary><div class="axl"></div>`;d.ontoggle=()=>{d.open?semT.add("c"+t):semT.delete("c"+t)};
+    const quita=g.disp.slice(0,g.cap).filter(d=>!sel.has(d.id)).length;return{g,x,sel,com,al,sinC:quita>0&&!x.c}});
+  ESPS.forEach(es=>{const L=info.filter(z=>z.g.esp===es);if(!L.length)return;const nc=L.reduce((a,z)=>a+z.com.length,0),nb=L.reduce((a,z)=>a+z.g.bloq.length,0),d=document.createElement("details");d.className="acc";if(semT.has("e"+es))d.open=true;
+    d.innerHTML=`<summary><span class="axn">${esc(es)}</span><span class="axc${L.some(z=>z.al.length||z.sinC)?" on":""}">${nc} comprometido${nc===1?"":"s"}${nb?" · "+nb+" sin cancha":""}</span></summary><div class="axl"></div>`;d.ontoggle=()=>{d.open?semT.add("e"+es):semT.delete("e"+es)};
     const wrap=d.querySelector(".axl");
-    L.forEach(z=>{const {g,x,no,ex,com,al}=z,r=document.createElement("div"),ab=semAb.has(g.k);r.className="srow";
-      const est=no?'<span class="pill bad">No se hace</span>':ex.size?`<span class="pill neu">${com.length} de ${g.ds.length}</span>`:'<span class="pill good">Sí</span>';
-      r.innerHTML=`<button class="shd"><span class="sn"><b>${esc(g.p.n)}</b><span class="cap2">${g.ds.length} deptos · ${dia(g.f0)}</span>${al.map(a=>`<span class="sal">${a}</span>`).join("")}${z.sinC?'<span class="sal">Falta elegir la causa</span>':""}</span>${est}</button>
-        ${ab?`<div class="sed"><div class="chips" style="gap:6px">${g.ds.map(d=>`<button class="chip sm${!no&&!ex.has(d.id)?" on":""}" data-d="${d.id}"${no||!ed?" disabled":""}>${d.id.slice(1)}</button>`).join("")}</div>
-          <label class="ai" style="border:none;padding:6px 0"><input type="checkbox" class="sNo"${no?" checked":""}${ed?"":" disabled"}><span>No se puede hacer esta semana</span></label>
-          ${no||ex.size?`<div class="cap2">¿Por qué?</div><div class="chips sCa" style="gap:6px">${causasLista().map(k=>`<button class="chip sm${x.c===k?" on":""}" data-k="${esc(k)}"${ed?"":" disabled"}>${esc(k)}</button>`).join("")}</div>`:""}</div>`:""}`;
+    L.forEach(z=>{const {g,x,sel,com,al}=z,r=document.createElement("div"),ab=semAb.has(g.k);r.className="srow";
+      const opc=[...g.disp,...DEPTOS.filter(dd=>sel.has(dd.id)&&!g.disp.includes(dd))];
+      const pro=Math.min(g.cap,g.disp.length),est=!g.disp.length&&!com.length?'<span class="pill neu">Sin cancha</span>':!com.length?'<span class="pill bad">Nada</span>':com.length<pro?`<span class="pill neu">${com.length} de ${pro}</span>`:`<span class="pill good">${com.length}</span>`;
+      const fr={};g.bloq.forEach(b=>{(fr[b.q.n]=fr[b.q.n]||[]).push(b.d.id.slice(1))});
+      r.innerHTML=`<button class="shd"><span class="sn"><b>Torre ${g.t} · ${esc(g.p.n)}</b><span class="cap2">${g.disp.length} con cancha · alcanza para ${g.cap} a su ritmo${g.hechos.length?" · "+g.hechos.length+" ya hechos":""}</span>${al.map(a=>`<span class="sal">${a}</span>`).join("")}${z.sinC?'<span class="sal">Falta elegir la causa</span>':""}</span>${est}</button>
+        ${ab?`<div class="sed">${opc.length?`<div class="chips" style="gap:6px">${opc.map(dd=>`<button class="chip sm${sel.has(dd.id)?" on":""}" data-d="${dd.id}"${ed?"":" disabled"}>${dd.id.slice(1)}</button>`).join("")}</div>`:""}
+          ${Object.entries(fr).map(([n,ds])=>`<div class="cap2">Sin cancha: ${ds.join(", ")} · frena ${esc(n)}</div>`).join("")}
+          ${z.sinC||x.c?`<div class="cap2">¿Por qué no se hacen todos?</div><div class="chips sCa" style="gap:6px">${causasLista().map(k=>`<button class="chip sm${x.c===k?" on":""}" data-k="${esc(k)}"${ed?"":" disabled"}>${esc(k)}</button>`).join("")}</div>`:""}</div>`:""}`;
       const set=v=>{S.sem[l][g.k]={...(S.sem[l][g.k]||{}),...v};persist();drawSemPlan(l)};
       r.querySelector(".shd").onclick=()=>{ab?semAb.delete(g.k):semAb.add(g.k);drawSemPlan(l)};
-      r.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const e=new Set(x.ex||[]);e.has(b.dataset.d)?e.delete(b.dataset.d):e.add(b.dataset.d);set({ex:[...e]})});
-      const sn=r.querySelector(".sNo");if(sn)sn.onchange=e=>set({no:e.target.checked});r.querySelectorAll(".sCa [data-k]").forEach(b=>b.onclick=()=>set({c:b.dataset.k}));
+      r.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const id=b.dataset.d;if(conf){const c=new Set(x.com||[]);c.has(id)?c.delete(id):c.add(id);set({com:[...c]})}else{const e=new Set(x.ex||[]),a=new Set(x.add||[]),i=g.disp.findIndex(dd=>dd.id===id);if(i>=0&&i<g.cap){e.has(id)?e.delete(id):e.add(id)}else{a.has(id)?a.delete(id):a.add(id)}set({ex:[...e],add:[...a],no:false})}});
+      r.querySelectorAll(".sCa [data-k]").forEach(b=>b.onclick=()=>set({c:b.dataset.k}));
       wrap.appendChild(r)});box.appendChild(d)});
-  if(G.length&&ed){const b=document.createElement("button");b.className="go";b.textContent=W._ok?"Confirmar otra vez el compromiso":"Confirmar compromiso de la semana";
+  if(G.length&&ed){const b=document.createElement("button");b.className="go";b.textContent=conf?"Confirmar otra vez el compromiso":"Confirmar compromiso de la semana";
     b.onclick=()=>{const falta=info.filter(z=>z.sinC);if(falta.length){avAviso("Falta la causa en "+falta.map(z=>z.g.p.n+" T"+z.g.t).join(", "));return}
-      W._ok=hoy();W._por=ME.nombre||"";persist();registrar("Avance","Compromiso de la semana del "+fCL(l)+" confirmado");drawAvSem()};box.appendChild(b)}
+      info.forEach(z=>{S.sem[l][z.g.k]={...(S.sem[l][z.g.k]||{}),com:[...z.sel]}});W._v=2;W._ok=hoy();W._por=ME.nombre||"";persist();registrar("Avance","Compromiso de la semana del "+fCL(l)+" confirmado");drawAvSem()};box.appendChild(b)}
+  if(conf){const tb=document.createElement("div");tb.className="card";tb.style.cssText="display:flex;flex-direction:column;gap:8px";
+    const txt=ESPS.map(es=>tareasTxt(l,W,es)).filter(Boolean);
+    tb.innerHTML=`<b style="font-size:16px">Tareas por subcontrato</b>`+(txt.length?ESPS.map(es=>{const t=tareasTxt(l,W,es);if(!t)return"";const ls=t.split("\n").slice(1);
+      return`<div class="tar"><div class="fila" style="justify-content:space-between"><b>${esc(es)}</b><button class="small" data-cp="${esc(es)}">Copiar</button></div>${ls.map(x=>`<div class="cap2" style="color:var(--ink)">${esc(x)}</div>`).join("")}</div>`}).join("")+`<button class="small" data-cp="*">Copiar todo</button>`:'<div class="cap2">No quedó nada comprometido.</div>');
+    tb.querySelectorAll("[data-cp]").forEach(b=>b.onclick=async()=>{const t=b.dataset.cp==="*"?txt.join("\n\n"):tareasTxt(l,W,b.dataset.cp);try{await navigator.clipboard.writeText(t);avAviso("Copiado: pégalo en WhatsApp o en el correo")}catch(e){avAviso("No se pudo copiar")}});
+    box.appendChild(tb)}
+  drawLq(l);
   // por liberar
   const lb=$("semLib");lb.innerHTML="";const cum={...usado},LR=[];
   [7,14].forEach(o=>{const l2=addD(l,o);gruposSem(l2).forEach(g=>{const R=[];
@@ -2070,8 +2109,8 @@ function drawSemPlan(l){const W=S.sem[l]=S.sem[l]||{},G=gruposSem(l),P=Object.fr
 function drawAvSem(){if(!avSem)avSem=lunesDe(hoy());const l=avSem,dom=addD(l,6),R=semana(l),pr=R.filter(r=>r.prog),ok=pr.filter(r=>r.ok),fu=R.filter(r=>r.fuera),ta=R.filter(r=>r.tarde);drawSemPlan(l);
   $("avSemLbl").textContent="Semana del "+fCL(l)+" al "+fCL(dom);$("avSemPrev").onclick=()=>{avSem=addD(avSem,-7);drawAvSem()};$("avSemNext").onclick=()=>{avSem=addD(avSem,7);drawAvSem()};
   const ppc=pr.length?ok.length/pr.length*100:null;
-  $("avSemKpi").innerHTML=[["Cumplimiento (PPC)",ppc==null?"–":dec(ppc,0)+"%",ok.length+" de "+pr.length+" programados",ppc==null?"var(--ink)":ppc<80?"var(--bad)":"var(--good)"],
-    ["No cumplidos",String(pr.length-ok.length),"Programados sin terminar","var(--ink)"],["Atrasos recuperados",String(ta.length),"Programados antes, hechos esta semana","var(--ink)"],["Adelantos",String(fu.length),"Hechos antes de lo programado","var(--ink)"]]
+  $("avSemKpi").innerHTML=[["Cumplimiento (PPC)",ppc==null?"–":dec(ppc,0)+"%",ok.length+" de "+pr.length+(S.sem[l]&&S.sem[l]._v===2&&S.sem[l]._ok?" comprometidos":" programados"),ppc==null?"var(--ink)":ppc<80?"var(--bad)":"var(--good)"],
+    ...(S.sem[l]&&S.sem[l]._v===2&&S.sem[l]._ok?[["No cumplidos",String(pr.length-ok.length),"Comprometidos sin terminar","var(--ink)"],["Fuera de compromiso",String(fu.length+ta.length),"Hechos sin estar comprometidos","var(--ink)"]]:[["No cumplidos",String(pr.length-ok.length),"Programados sin terminar","var(--ink)"],["Atrasos recuperados",String(ta.length),"Programados antes, hechos esta semana","var(--ink)"],["Adelantos",String(fu.length),"Hechos antes de lo programado","var(--ink)"]])]
     .map(k=>`<div class="kpi"><div class="kl">${k[0]}</div><div class="kv" style="color:${k[3]}">${k[1]}</div><div class="ks">${k[2]}</div></div>`).join("");
   const g={};pr.forEach(r=>{const k=r.p.id+"|"+r.d.t;const x=g[k]=g[k]||{p:r.p,t:r.d.t,pisos:new Set(),n:0,ok:0};x.pisos.add(r.d.piso);x.n++;if(r.ok)x.ok++});
   $("tSem").innerHTML=Object.keys(g).length?htmlTabla(["Partida","Torre","Pisos","Programados","Cumplidos","PPC"],
@@ -2082,7 +2121,7 @@ function drawAvSem(){if(!avSem)avSem=lunesDe(hoy());const l=avSem,dom=addD(l,6),
   etiquetar($("tSem"))}
 
 let genT=null,genK=0;
-function drawAvGen(){const h=hoy();
+function drawAvGen(){const h=hoy();drawGenTop();
   const rows=TORRES.map(t=>{const ds=DEPTOS.filter(d=>d.t===t),c=[ "T"+t+" · "+ds[0].ed];let tot=0,totN=0,pg=0;
     [...ETAPAS,"F"].forEach(k=>{const ps=partidasEt(k);let n=0;ds.forEach(d=>ps.forEach(p=>{if(hecho(d.id,p.id))n++;const pf=progD(p,d);if(pf&&pf<=h)pg++}));tot+=n;totN+=ds.length*ps.length;c.push(dec(n/(ds.length*ps.length)*100,0)+"%")});
     const re=tot/totN*100,pp=pg/totN*100,df=re-pp;c.push(dec(re,1)+"%",dec(pp,1)+"%",{t:(df>0?"+":"")+dec(df,1)+" pts",s:df<-0.05?"var(--bad)":"var(--good)"});return{c}});
@@ -2109,7 +2148,68 @@ let ajConf=0;document.addEventListener("click",e=>{if(!e.target||e.target.id!=="
   if(!ajConf){const r=ajusteFechas(false);if(r.err){E.style.color="var(--bad)";E.textContent=r.err;return}if(!r.n){E.textContent="No hay fechas del programa antiguo para ajustar.";return}
     E.textContent="Se ajustarán "+r.n+" fechas en "+r.dep+" deptos (torres "+r.tor.join(", ")+"). Las marcas con fecha real no se tocan. Toca de nuevo para aplicar.";ajConf=1;e.target.textContent="Aplicar ajuste";setTimeout(()=>{ajConf=0;e.target.textContent="Ajustar fechas al programa vigente"},15000);return}
   ajConf=0;e.target.textContent="Ajustar fechas al programa vigente";const r=ajusteFechas(true);E.style.color="var(--good)";E.textContent="Listo: se ajustaron "+r.n+" fechas."});
+
+/* ---------- frenos: raíz, lo que viene y General ---------- */
+const nomP=p=>autoEt(p.id)?"Cierre etapa "+p.e+" ("+(/RESOLU/.test(p.id)?"resolución":"observaciones")+")":p.n;
+const ESP_COL={"Yeseros":"#7F77DD","Nivelación":"#BA7517","Tabiqueros":"#D85A30","Eléctricos":"#378ADD","Sanitarios":"#1D9E75","Otros":"#6B6B6B"};
+function raizDe(d,p,soloAtr,h,seen){seen=seen||new Set();seen.add(p.id);for(const q of predsDe(p.id)){if(seen.has(q.id))continue;const qf=progD(q,d);if(!qf||hecho(d.id,q.id))continue;const r=raizDe(d,q,soloAtr,h,seen);if(r)return r;if(!soloAtr||qf<=h)return q}return null}
+function frenosTorre(t,h){const M={};DEPTOS.filter(d=>d.t===t).forEach(d=>PROG.forEach(p=>{if(autoEt(p.id))return;const pf=progD(p,d);if(!pf||pf>h||hecho(d.id,p.id))return;const r=raizDe(d,p,false,h)||p;const m=M[r.id]=M[r.id]||{p:r,ds:new Set(),n:0};m.ds.add(d.id);m.n++}));
+  return Object.values(M).sort((a,b)=>b.ds.size-a.ds.size||b.n-a.n)}
+function loQueViene(l,h){const a=addD(l,7),b=addD(l,20),M={};DEPTOS.forEach(d=>PROG.forEach(p=>{if(autoEt(p.id))return;const pf=progD(p,d);if(!pf||pf<a||pf>b||hecho(d.id,p.id))return;const r=raizDe(d,p,true,h);if(!r)return;
+    const k=d.t+"|"+r.id,m=M[k]=M[k]||{t:d.t,p:r,ds:new Set(),es:{}};m.ds.add(d.id);const e=espDe(p.id);m.es[e]=(m.es[e]||0)+1}));return Object.values(M).sort((x,y)=>y.ds.size-x.ds.size)}
+function drawLq(l){const box=$("semLq");if(!box)return;
+  $("lqAg").querySelectorAll("[data-a]").forEach(b=>{b.classList.toggle("on",b.dataset.a===lqA);b.onclick=()=>{lqA=b.dataset.a;try{localStorage.setItem("lqA",lqA)}catch(e){}drawLq(l)}});
+  if(lqA==="e"){const A=loQueViene(l,hoy()),M={};A.forEach(m=>Object.entries(m.es).forEach(([e,n])=>{const x=M[e]=M[e]||{e,n:0,R:[]};x.n+=n;x.R.push({m,n})}));const E=Object.values(M).sort((a,b)=>b.n-a.n);
+    box.innerHTML=!E.length?'<div class="note">Nada de lo programado para las próximas 2 semanas está trabado.</div>':`<div class="cap2">Trabajo de cada especialidad programado desde el ${fCL(addD(l,7))} que hoy está trabado, y qué lo traba.</div>`+E.map(x=>`<div class="lqr"><div class="fila" style="justify-content:space-between"><b><span class="dotc" style="background:${ESP_COL[x.e]||"#6B6B6B"}"></span>${esc(x.e)}</b><span class="cap2">${x.n} trabajos trabados</span></div>${x.R.sort((a,b)=>b.n-a.n).slice(0,3).map(r=>`<div class="cap2">T${r.m.t} · ${esc(nomP(r.m.p))} (${r.n})${espDe(r.m.p.id)!==x.e&&!autoEt(r.m.p.id)?" · lo libera "+(espDe(r.m.p.id)==="Otros"?"sin especialidad":esc(espDe(r.m.p.id))):""}</div>`).join("")}</div>`).join("");return}
+  const L=loQueViene(l,hoy()).slice(0,6);
+  if(!L.length){box.innerHTML='<div class="note">Nada de lo programado para las próximas 2 semanas está trabado por una partida atrasada.</div>';return}
+  box.innerHTML=`<div class="cap2">Partidas atrasadas que, si no se liberan, frenan trabajo programado desde el ${fCL(addD(l,7))}.</div>`+L.map(m=>{const tot=Object.values(m.es).reduce((a,b)=>a+b,0),es=Object.entries(m.es).sort((a,b)=>b[1]-a[1]),re=espDe(m.p.id);
+    return`<div class="lqr"><div class="fila" style="justify-content:space-between"><b>T${m.t} · ${esc(nomP(m.p))}</b><span class="cap2">frena ${m.ds.size} depto${m.ds.size>1?"s":""}</span></div>
+      <div class="lqb">${es.map(([e,n])=>`<span style="width:${n/tot*100}%;background:${ESP_COL[e]||"#B3B3B3"}"></span>`).join("")}</div>
+      <div class="cap2">${es.map(([e])=>esc(e)).join(" · ")}</div>${autoEt(m.p.id)?'<div class="cap2">Responsable: recepción de etapa</div>':re==="Otros"?'<div class="cap2" style="color:var(--bad)">Sin especialidad asignada</div>':`<div class="cap2">Responsable: ${esc(re)}</div>`}</div>`}).join("")}
+function genEtapas(t,h){const ds=DEPTOS.filter(d=>d.t===t);return ETAPAS.map(k=>{const ps=partidasEt(k);let r=0,pg=0;ds.forEach(d=>{const pr=ps.filter(p=>progD(p,d));if(!pr.length)return;if(pr.every(p=>hecho(d.id,p.id)))r++;const mx=pr.map(p=>progD(p,d)).sort().pop();if(mx<=h)pg++});return{k,r,pg,n:ds.length}})}
+function vagones(t,raiz){const ds=DEPTOS.filter(d=>d.t===t),e=raiz.e,ps=PROG.filter(p=>p.e===e&&!autoEt(p.id)),con=new Set([raiz.id]);
+  predsDe(raiz.id).forEach(q=>con.add(q.id));ps.forEach(p=>{if((RED_DEF[p.id]||[]).includes(raiz.id))con.add(p.id)});
+  const h=hoy();return ps.filter(p=>con.has(p.id)).slice(0,6).map(p=>{let H=0,D=0,N=0,PG=0;const fr={};ds.forEach(d=>{const pf=progD(p,d);if(!pf)return;N++;if(pf<=h)PG++;if(hecho(d.id,p.id)){H++;return}const q=frenoDe(d,p);if(q)fr[q.n]=(fr[q.n]||0)+1;else D++});return{p,H,D,N,PG,fr}})}
+function lineas(t,p,h){const ds=DEPTOS.filter(d=>d.t===t&&progD(p,d));if(!ds.length)return null;const fs=ds.map(d=>progD(p,d)).sort(),f0=lunesDe(fs[0]),fin=addD(lunesDe(h),7),W=[];
+  for(let w=f0;w<=fin&&W.length<16;w=addD(w,7))W.push(w);if(W.length<2)return null;const ini=W.length>12?W.slice(-12):W;
+  const pr=ini.map(w=>ds.filter(d=>progD(p,d)<=addD(w,6)).length),re=ini.map(w=>ds.filter(d=>{const x=hecho(d.id,p.id);return x&&x.f<=addD(w,6)&&w<=h}).length);
+  const N=ds.length,X=i=>20+i*(300/(ini.length-1)),Y=v=>110-v/N*90;
+  const path=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(" ");const hi=ini.findIndex(w=>w>lunesDe(h)),reV=hi<0?re:re.slice(0,hi);
+  return`<svg viewBox="0 0 340 130" style="width:100%;height:auto"><line x1="20" y1="110" x2="320" y2="110" stroke="var(--line)"/><path d="${path(pr)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(reV)}" fill="none" stroke="var(--bad)" stroke-width="2.5"/>
+    <text x="20" y="126" font-size="11" fill="var(--muted)">${fCL(ini[0]).slice(0,5)}</text><text x="320" y="126" font-size="11" text-anchor="end" fill="var(--muted)">${fCL(ini[ini.length-1]).slice(0,5)}</text><text x="22" y="16" font-size="11" fill="var(--muted)">${N} deptos</text></svg>
+    <div class="cap2">${esc(p.n)} · línea punteada: programa · línea roja: real (${reV[reV.length-1]||0} de ${N})</div>`}
+
+let genA=(()=>{try{return localStorage.getItem("genA")||"t"}catch(e){return"t"}})(),lqA=(()=>{try{return localStorage.getItem("lqA")||"f"}catch(e){return"f"}})();
+function fichaEsp(es,l,h){const dom=addD(l,6),L=[];
+  TORRES.forEach(t=>{const ds=DEPTOS.filter(d=>d.t===t);PROG.forEach(p=>{if(autoEt(p.id)||espDe(p.id)!==es)return;let N=0,H=0,PG=0;ds.forEach(d=>{const pf=progD(p,d);if(!pf)return;N++;if(pf<=h)PG++;if(hecho(d.id,p.id))H++});if(N&&(PG||H)&&H<N)L.push({t,p,N,H,PG})})});
+  L.sort((a,b)=>(b.PG-b.H)-(a.PG-a.H));
+  const cuenta=lw=>{const W=S.sem[lw];if(!W||W._v!==2||!W._ok)return null;let c=0,o=0;const dm=addD(lw,6);Object.entries(W).forEach(([k,x])=>{if(k[0]==="_"||!x||!x.com)return;const pid=k.split("|")[1];if(espDe(pid)!==es)return;x.com.forEach(id=>{c++;const hx=hecho(id,pid);if(hx&&hx.f<=dm)o++})});return{c,o}};
+  const ant=cuenta(addD(l,-7)),act=cuenta(l);let esta=act?act.c:0;if(!act)candSem(l).filter(g=>g.esp===es).forEach(g=>esta+=selSem(S.sem[l]||{},g).size);
+  const fr={};candSem(l).filter(g=>g.esp===es).forEach(g=>g.bloq.forEach(b=>{const n=nomP(b.q),e2=autoEt(b.q.id)?es:espDe(b.q.id),k=(e2===es?"":(e2==="Otros"?"Sin especialidad":e2)+" · ")+n;fr[k]=(fr[k]||0)+1}));
+  const libera={};loQueViene(l,h).filter(m=>espDe(m.p.id)===es).forEach(m=>Object.entries(m.es).forEach(([e2,n])=>{if(e2!==es)libera[e2]=(libera[e2]||0)+n}));
+  return{es,L,ant,esta,act:!!act,deb:L.reduce((a,x)=>a+x.PG,0),llev:L.reduce((a,x)=>a+Math.min(x.H,x.PG||x.H),0),fr,libera}}
+function htmlFicha(F){const k=(lab,v,cl)=>`<div class="fk${cl?" "+cl:""}"><small>${lab}</small><b>${v}</b></div>`;
+  return`<div class="lqr"><b style="font-size:16px">${esc(F.es)}</b><div class="fks">${k("Debían llevar",F.deb)}${k("Llevan",F.llev,F.llev<F.deb?"bad":"")}${k("Cumplieron",F.ant?F.ant.o+"/"+F.ant.c:"—",F.ant&&F.ant.o<F.ant.c?"bad":"")}${k(F.act?"Comprometido":"Esta semana",F.esta,"acc")}</div>
+    <div class="gb gbf">${F.L.slice(0,6).map(x=>`<span>T${x.t} · ${esc(x.p.n)}</span><span class="gbt"><span class="gbr" style="width:${x.H/x.N*100}%;background:${x.H<x.PG?"var(--bad)":"var(--good)"}"></span><span class="gbp" style="left:${Math.min(100,x.PG/x.N*100)}%"></span></span><span>${x.H} de ${x.N}</span>`).join("")}</div>
+    ${Object.keys(F.fr).length?`<div class="cap2">Lo frena: ${Object.entries(F.fr).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,c])=>esc(n)+" ("+c+")").join(", ")}</div>`:""}
+    ${Object.keys(F.libera).length?`<div class="cap2">Su atraso frena a: ${Object.entries(F.libera).sort((a,b)=>b[1]-a[1]).map(([n,c])=>esc(n)+" ("+c+")").join(", ")}</div>`:""}</div>`}
+let genV=(()=>{try{return localStorage.getItem("genV")||"bar"}catch(e){return"bar"}})();
+function drawGenTop(){const h=hoy(),box=$("genTop");if(!box)return;
+  $("genAg").querySelectorAll("[data-a]").forEach(b=>{b.classList.toggle("on",b.dataset.a===genA);b.onclick=()=>{genA=b.dataset.a;try{localStorage.setItem("genA",genA)}catch(e){}drawGenTop()}});
+  $("genVista").hidden=genA==="e";$("genTit").textContent=genA==="e"?"Cómo va cada especialidad":"Cómo va cada torre";
+  if(genA==="e"){const l=lunesDe(h),F=ESPS.map(es=>fichaEsp(es,l,h)).filter(F=>F.L.length||F.esta);box.innerHTML=F.length?F.map(htmlFicha).join("")+'<details class="rcley"><summary>Cómo se lee</summary><div class="cap2" style="margin-top:6px">Debían llevar y Llevan cuentan trabajos: un trabajo es una partida en un depto. Debían llevar: lo programado a hoy; Llevan: lo hecho de eso. Cumplieron: deptos terminados de lo comprometido la semana pasada. Esta semana: deptos comprometidos o propuestos. En las barras, la raya es lo programado a hoy.</div></details>':'<div class="note">Sin trabajo programado a la fecha.</div>';return}
+  $("genVista").querySelectorAll("[data-v]").forEach(b=>{b.classList.toggle("on",b.dataset.v===genV);b.onclick=()=>{genV=b.dataset.v;try{localStorage.setItem("genV",genV)}catch(e){}drawGenTop()}});
+  const T=TORRES.map(t=>{const F=frenosTorre(t,h),E=genEtapas(t,h),atr=E.reduce((a,e)=>a+Math.max(0,e.pg-e.r),0);return{t,F,E,atr,fin:PROG.flatMap(p=>DEPTOS.filter(d=>d.t===t).map(d=>progD(p,d)).filter(Boolean)).sort().pop()}}).filter(x=>x.E.some(e=>e.pg||e.r)).sort((a,b)=>(b.F[0]?b.F[0].ds.size:0)-(a.F[0]?a.F[0].ds.size:0));
+  if(!T.length){box.innerHTML='<div class="note">Todavía no hay avance ni programa a la fecha.</div>';return}
+  box.innerHTML=T.map(x=>{const r=x.F[0];let cuerpo="";
+    if(genV==="bar")cuerpo=r?`<div class="gb">${vagones(x.t,r.p).map(v=>`<span class="vgn">${esc(nomP(v.p))}</span><span class="gbt"><span class="gbr" style="width:${v.H/v.N*100}%;background:${v.H<v.PG?"var(--bad)":"var(--good)"}"></span><span class="gbp" style="left:${Math.min(100,v.PG/v.N*100)}%"></span></span><span>${v.H} de ${v.N}</span>`).join("")}</div><div class="cap2">Deptos hechos · raya: los que debían estar a hoy</div>`:"";
+    else if(genV==="lin")cuerpo=r?(lineas(x.t,r.p,h)||'<div class="cap2">Sin datos suficientes para la línea.</div>'):"";
+    else cuerpo=r?`<div class="vg">${vagones(x.t,r.p).map(v=>`<span class="vgn">${esc(nomP(v.p))}</span><span class="vgt"><span style="width:${v.H/v.N*100}%;background:${ESP_COL[espDe(v.p.id)]}"></span><span style="width:${v.D/v.N*100}%;background:${ESP_COL[espDe(v.p.id)]};opacity:.35"></span></span><span class="cap2">${v.H}·${v.D}</span>${Object.keys(v.fr).length?`<span></span><span class="cap2" style="grid-column:2/4">frena ${Object.entries(v.fr).sort((a,b)=>b[1]-a[1]).map(([n,k])=>esc(n)+" ("+k+")").join(", ")}</span>`:""}`).join("")}</div><div class="cap2">Color fuerte: hecho · claro: disponible · número: hechos · disponibles</div>`:"";
+    return`<div class="lqr"><div class="fila" style="justify-content:space-between"><b>Torre ${x.t}</b><span class="cap2">término ${x.fin?fCL(x.fin):"—"}</span></div>${cuerpo}${r?`<div class="cap2" style="margin-top:4px">Freno: <b style="color:var(--ink)">${esc(nomP(r.p))}</b> · traba ${r.ds.size} depto${r.ds.size>1?"s":""}</div>`:'<div class="cap2">Sin atrasos a la fecha.</div>'}</div>`}).join("")}
 /* ---------- carga del programa (administración) ---------- */
+/* ruta de partidas y especialidades */
+const RED_DEF={"0DESCARACHADOPULIDO":[],"0TRAZADO":["0DESCARACHADOPULIDO"],"0BARANDAS":["0DESCARACHADOPULIDO"],"0RECTIFICADOSANITARIO":["0TRAZADO"],"0RECTIFICADOELECTRICO":["0TRAZADO"],"0RASGOSPUERTASYVENTANAS":["0TRAZADO"],"0ENLAUCHADOS":["0RASGOSPUERTASYVENTANAS"],"0VERTICALALCANTARILLADOCONPH":["0RECTIFICADOSANITARIO"],"0IMPERMEABILIZACIONDERASGOS":["0RASGOSPUERTASYVENTANAS"],"0TABIQUESDELOGIAYTERRAZA":["0TRAZADO"],"0TAPADOSRECTIFICACIONES":["0RECTIFICADOSANITARIO","0RECTIFICADOELECTRICO","0VERTICALALCANTARILLADOCONPH"],"0EXTRACCIONES":["0TRAZADO"],"0OBSERVACIONESETAPAMIENTO":["0BARANDAS","0ENLAUCHADOS","0IMPERMEABILIZACIONDERASGOS","0TABIQUESDELOGIAYTERRAZA","0TAPADOSRECTIFICACIONES","0EXTRACCIONES"],"0RESOLUCIONOBSERVACIONESETAPAMIENTO":["0OBSERVACIONESETAPAMIENTO"],"1PREPARACIONPISO":["0RESOLUCIONOBSERVACIONESETAPAMIENTO"],"1NIVELACIONPISO":["1PREPARACIONPISO"],"1MAQUILLAJETERRAZAS":["0RESOLUCIONOBSERVACIONESETAPAMIENTO"],"1TRAZADOYESOS":["0RESOLUCIONOBSERVACIONESETAPAMIENTO"],"1MATERIALYESO":["1TRAZADOYESOS"],"1PUENTEADHERENTE":["1TRAZADOYESOS"],"1YESOS":["1MATERIALYESO","1PUENTEADHERENTE"],"1TRAZADOTABIQUES":["1NIVELACIONPISO"],"1IMPERMEABILIZACIONYCERAMICADETERRAZA":["1MAQUILLAJETERRAZAS"],"1OBSERVACIONESETAPAMIENTO":["1MAQUILLAJETERRAZAS","1YESOS","1TRAZADOTABIQUES","1IMPERMEABILIZACIONYCERAMICADETERRAZA"],"1RESOLUCIONOBSERVACIONESETAPAMIENTO":["1OBSERVACIONESETAPAMIENTO"],"2DISTRIBUCIONMATERIALTABIQUE":["1RESOLUCIONOBSERVACIONESETAPAMIENTO"],"2GRADADEBUQUE":["1RESOLUCIONOBSERVACIONESETAPAMIENTO"],"2PRIMERACARA":["2DISTRIBUCIONMATERIALTABIQUE","2GRADADEBUQUE"],"2DISTRIBUCIONESSANITARIAS":["2PRIMERACARA"],"2DISTRIBUCIONESELECTRICAS":["2PRIMERACARA"],"2TABIQUES2DACARA":["2DISTRIBUCIONESSANITARIAS","2DISTRIBUCIONESELECTRICAS"],"2VENTANAS":["1RESOLUCIONOBSERVACIONESETAPAMIENTO"],"2HUINCHAS":["2TABIQUES2DACARA"],"2GASBP":["2TABIQUES2DACARA"],"2IMPERMEABILIZACIONDEBANOSYLOGIA":["2TABIQUES2DACARA"],"2CORNISAS":["2HUINCHAS"],"2ENCATRADODETINAS":["2IMPERMEABILIZACIONDEBANOSYLOGIA"],"2EMPASTE":["2HUINCHAS","2CORNISAS"],"2OBSERVACIONESETAPAMIENTO":["2VENTANAS","2IMPERMEABILIZACIONDEBANOSYLOGIA","2EMPASTE"],"2RESOLUCIONOBSERVACIONESETAPAMIENTO":["2OBSERVACIONESETAPAMIENTO"],"3CABLEADOGENERAL":["2RESOLUCIONOBSERVACIONESETAPAMIENTO"],"3CERAMICAMUROS":["2RESOLUCIONOBSERVACIONESETAPAMIENTO"],"3INSTALACIONTINAS":["3CERAMICAMUROS"],"3FALDONYZOCALO":["3INSTALACIONTINAS"],"3REMATEYESOS":["2RESOLUCIONOBSERVACIONESETAPAMIENTO"],"3CERAMICAPISO":["3CERAMICAMUROS"],"3PINTURA1RAMANO":["3REMATEYESOS"],"3PINTURADECIELO":["3REMATEYESOS"],"3MARTELINADETERRAZAS":["2RESOLUCIONOBSERVACIONESETAPAMIENTO"],"3TDA":["3CABLEADOGENERAL"],"3INSTALACIONCAJAPAU":["3CABLEADOGENERAL"],"3OBSERVACIONESETAPAMIENTO":["3FALDONYZOCALO","3CERAMICAPISO","3PINTURA1RAMANO","3PINTURADECIELO","3MARTELINADETERRAZAS","3TDA","3INSTALACIONCAJAPAU"],"3RESOLUCIONOBSERVACIONESETAPAMIENTO":["3OBSERVACIONESETAPAMIENTO"],"4PINTURAFINALDECIELO":["3RESOLUCIONOBSERVACIONESETAPAMIENTO"],"4PISOFOTOLAMINADO":["4PINTURAFINALDECIELO"],"4GUARDAPOLVOS":["4PISOFOTOLAMINADO"],"4PUERTASDEACCESO":["3RESOLUCIONOBSERVACIONESETAPAMIENTO"],"4CERRADURA":["4PUERTASDEACCESO"],"4ARTEFACTOSSANITARIOS":["3RESOLUCIONOBSERVACIONESETAPAMIENTO"],"4ARTEFACTOSELECTRICOS":["4PINTURAFINALDECIELO"],"4MUEBLESDECOCINA":["4PISOFOTOLAMINADO"],"4LAVAPLATOSLAVADEROYCALEFONT":["4MUEBLESDECOCINA"],"4PINTURAFINALMUROS":["4GUARDAPOLVOS","4ARTEFACTOSELECTRICOS"],"4GRIFERIAYACCESORIOS":["4ARTEFACTOSSANITARIOS","4LAVAPLATOSLAVADEROYCALEFONT"],"4PUERTASINTERIORES":["4PISOFOTOLAMINADO"],"4PILASTRAS":["4PUERTASINTERIORES"],"4CERRADURAS":["4PUERTASINTERIORES"],"4ASEOYR0":["4CERRADURA","4PINTURAFINALMUROS","4GRIFERIAYACCESORIOS","4PILASTRAS","4CERRADURAS"],"4RESOLUCIONR0":["4ASEOYR0"],"4FUNCIONALIDAD":["4RESOLUCIONR0"]},ESP_DEF={"0RECTIFICADOSANITARIO":"Sanitarios","0RECTIFICADOELECTRICO":"Eléctricos","0VERTICALALCANTARILLADOCONPH":"Sanitarios","0TABIQUESDELOGIAYTERRAZA":"Tabiqueros","0EXTRACCIONES":"Sanitarios","1PREPARACIONPISO":"Nivelación","1NIVELACIONPISO":"Nivelación","1TRAZADOYESOS":"Yeseros","1MATERIALYESO":"Yeseros","1PUENTEADHERENTE":"Yeseros","1YESOS":"Yeseros","1TRAZADOTABIQUES":"Tabiqueros","2DISTRIBUCIONMATERIALTABIQUE":"Tabiqueros","2GRADADEBUQUE":"Tabiqueros","2PRIMERACARA":"Tabiqueros","2DISTRIBUCIONESSANITARIAS":"Sanitarios","2DISTRIBUCIONESELECTRICAS":"Eléctricos","2TABIQUES2DACARA":"Tabiqueros","2HUINCHAS":"Tabiqueros","3CABLEADOGENERAL":"Eléctricos","3INSTALACIONTINAS":"Sanitarios","3REMATEYESOS":"Yeseros","3TDA":"Eléctricos","3INSTALACIONCAJAPAU":"Eléctricos","4ARTEFACTOSSANITARIOS":"Sanitarios","4ARTEFACTOSELECTRICOS":"Eléctricos","4LAVAPLATOSLAVADEROYCALEFONT":"Sanitarios","4GRIFERIAYACCESORIOS":"Sanitarios"},ESPS=["Yeseros","Nivelación","Tabiqueros","Eléctricos","Sanitarios","Otros"];
 const PROG_NO={"1101":"Local comercial","1102":"Local comercial","7107":"Local comercial","7108":"Local comercial","3107":"Sala multiuso","3108":"Sala multiuso"};
 async function importarProg(file){const est=$("admPrEst");est.style.color="";est.textContent="Leyendo el programa…";
   let wb;try{wb=await leerLibro(file)}catch(e){est.style.color="var(--bad)";est.textContent="No se pudo leer el archivo.";return}
@@ -2144,7 +2244,8 @@ async function importarProg(file){const est=$("admPrEst");est.style.color="";est
   return(con.length?" No se cargan "+con.length+" espacios que no son deptos: "+con.map(x=>x+" ("+NO[x]+")").join(", ")+".":"")+(sin.length?" No reconocí: "+sin.slice(0,8).join(", ")+(sin.length>8?"…":"")+".":"")})()+(dup.size?" Deptos repetidos en una misma partida (uso la primera fecha): "+[...dup].slice(0,6).join(", ")+".":"")+(nAv?" Además se importaron "+nAv+" partidas terminadas desde las hojas de control.":"");drawAdm()}
   catch(e){est.style.color="var(--bad)";est.textContent="No se pudo guardar el programa. Revisa la conexión."}}
 function drawRitmos(){const t=$("tRitmo");
-  t.innerHTML=`<thead><tr><th style="text-align:left">Partida</th><th>Etapa</th><th>Deptos por día</th></tr></thead><tbody>${PROG.map(p=>`<tr><td style="text-align:left">${esc(p.n)}</td><td>${p.e}</td><td><input type="number" min="0.5" step="0.5" data-r="${p.id}" value="${ritmo(p.id)}" style="width:70px"></td></tr>`).join("")}</tbody>`;
+  t.innerHTML=`<thead><tr><th style="text-align:left">Partida</th><th>Etapa</th><th>Especialidad</th><th>Deptos por día</th></tr></thead><tbody>${PROG.map(p=>`<tr><td style="text-align:left">${esc(p.n)}</td><td>${p.e}</td><td>${autoEt(p.id)?"":`<select data-es="${p.id}">${ESPS.map(e=>`<option${espDe(p.id)===e?" selected":""}>${e}</option>`).join("")}</select>`}</td><td><input type="number" min="0.5" step="0.5" data-r="${p.id}" value="${ritmo(p.id)}" style="width:70px"></td></tr>`).join("")}</tbody>`;
+  t.querySelectorAll("[data-es]").forEach(sl=>sl.onchange=async()=>{const m={...(ADM.conf.esp||{})},id=sl.dataset.es;if((ESP_DEF[id]||"Otros")===sl.value)delete m[id];else m[id]=sl.value;try{await guardarAdm("conf",{...ADM.conf,esp:m});$("admErr").textContent=""}catch(x){$("admErr").textContent="No se pudo guardar la especialidad."}});
   t.querySelectorAll("[data-r]").forEach(i=>i.onchange=async e=>{const v=num(e.target.value);if(!(v>0)){$("admErr").textContent="El ritmo debe ser mayor que cero.";return}
     const r={...(ADM.conf.ritmo||{})};if(v===2)delete r[i.dataset.r];else r[i.dataset.r]=v;try{await guardarAdm("conf",{...ADM.conf,ritmo:r});$("admErr").textContent=""}catch(x){$("admErr").textContent="No se pudo guardar el ritmo."}})}
 
@@ -2303,6 +2404,7 @@ function drawLst(){const box=$("rcLstB");if(!box)return;const det=$("rcLst");if(
       return`<div class="ltc${tot?" tot":""}">${tot?`<div class="lth" style="cursor:default"><b>Total${k===FK?" funcionalidad":" etapa "+k}</b></div>`:`<button class="lth" data-lt="${x.t}"><b>Torre ${x.t}</b><span class="ch">${x.ab.length?(abierto?"▾":"▸"):""}</span></button>`}
       <div class="ltn"><div><span class="n">${x.en}</span><small>deptos ${nE}</small></div><div><span class="n">${ab}</span><small>con listado</small></div><div><span class="n${x.obs?" r":""}">${x.obs}</span><small>obs pendientes</small></div></div>
       <div class="ltbar"><i style="width:${pa}%;background:#e0a12a"></i><i style="width:${100-pa}%;background:#2e8b57"></i></div>
+      ${tot?`<div class="ltx" style="flex-wrap:wrap;gap:6px"><span class="cap2">Descargar todas las torres:</span><select id="lstAg" class="txt" style="width:auto;padding:4px 6px"><option value="d"${LST.ag!=="e"?" selected":""}>Por depto${k===FK?"":" · etapa "+k}</option><option value="e"${LST.ag==="e"?" selected":""}>Por especialidad · todas las etapas</option></select>${LST.ag==="e"?`<select id="lstEs" class="txt" style="width:auto;padding:4px 6px"><option value="">Todas las especialidades</option>${[...ESPS].map(es=>`<option${LST.es===es?" selected":""}>${es}</option>`).join("")}</select>`:""}<button class="lnk" data-lxe="pdf">PDF</button><button class="lnk" data-lxe="xls">Excel</button></div><div class="err" id="lstEE" style="text-align:left;padding:0 14px"></div>`:""}
       ${abierto&&x.ab.length?`<div class="ltd">${x.ab.map(a=>{const n=diasDesde(a.l.fecha);return`<button class="plr" data-ld="${a.d.id}"><i class="smf ${semD(n)}"></i><span class="m"><b>${a.d.id.slice(1)}</b><small>${a.its.length} obs · listado ${haceD(n)}</small></span><span class="ch">${LST.d===a.d.id?"▾":"›"}</span></button>${LST.d===a.d.id?`<div class="ltob">${a.its.map(it=>`<div>${esc(it.texto)}<small>${esc([it.partida,it.recinto].filter(Boolean).join(" · "))}</small></div>`).join("")}<button class="lnk lsta" data-la="${a.d.id}" style="margin:6px 0 0">Abrir en recepción</button></div>`:""}`}).join("")}
         <div class="ltx"><span class="cap2">Descargar torre ${x.t}:</span><button class="lnk" data-lx="pdf">PDF</button><button class="lnk" data-lx="xls">Excel</button></div><div class="err" id="lstE" style="text-align:left;padding:0 14px"></div></div>`:""}</div>`};
   box.innerHTML=`<div class="lstk2">${K.map(x=>`<button class="${x===k?"on":""}" data-lk="${x}">${x===FK?"🔧 Func.":"E"+x}</button>`).join("")}</div>
@@ -2311,7 +2413,43 @@ function drawLst(){const box=$("rcLstB");if(!box)return;const det=$("rcLst");if(
   box.querySelectorAll("[data-lt]").forEach(r=>r.onclick=()=>{const x=D.find(z=>z.t===r.dataset.lt);if(!x||!x.ab.length)return;LST.t=LST.t===r.dataset.lt?null:r.dataset.lt;LST.d=null;drawLst()});
   box.querySelectorAll("[data-ld]").forEach(b=>b.onclick=()=>{LST.d=LST.d===b.dataset.ld?null:b.dataset.ld;drawLst()});
   box.querySelectorAll("[data-la]").forEach(b=>b.onclick=()=>{if(draft&&!confirmarSalir())return;recD=b.dataset.la;recK=k;recQ=false;draft=null;recAviso="";drawRec();try{$("chRecEt").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}});
-  box.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>lstExport(k,LST.t,b.dataset.lx))}
+  box.querySelectorAll("[data-lx]").forEach(b=>b.onclick=()=>lstExport(k,LST.t,b.dataset.lx));
+  box.querySelectorAll("[data-lxe]").forEach(b=>b.onclick=()=>LST.ag==="e"?lstExportEsp(b.dataset.lxe,LST.es||""):lstExportDep(k,b.dataset.lxe));
+  {const ag=$("lstAg");if(ag)ag.onchange=()=>{LST.ag=ag.value;drawLst()};const es=$("lstEs");if(es)es.onchange=()=>{LST.es=es.value}}}
+function obsPorEsp(){const K=funVis?[...ETAPAS,FK]:ETAPAS,M={};K.forEach(k=>lstData(k).forEach(x=>x.ab.forEach(a=>a.its.forEach(it=>{const p=PROG.find(q=>q.n===it.partida&&(k===FK?esFun(q):q.e===k)),es=p?espDe(p.id):"Otros";
+    (M[es]=M[es]||[]).push({k,d:a.d,l:a.l,it})}))));return[...ESPS,...Object.keys(M).filter(e=>!ESPS.includes(e))].filter(e=>M[e]).map(e=>({es:e,L:M[e].sort((a,b)=>+a.d.id-b.d.id||a.k-b.k)}))}
+async function lstExportDep(k,fmt){const e=$("lstEE"),D=lstData(k).filter(x=>x.ab.length),et=k===FK?"Funcionalidad":"Etapa "+k,nm="Listado "+et+" todas las torres "+hoy();if(!D.length){e.textContent="No hay observaciones pendientes en "+et.toLowerCase()+".";return}
+  if(fmt==="xls"){try{if(!window.XLSX)await cargar("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")}catch(z){e.textContent="No se pudo cargar el generador de Excel. Revisa la conexión.";return}
+    const filas=[];D.forEach(x=>x.ab.forEach(a=>a.its.forEach(it=>{const p=PROG.find(q=>q.n===it.partida&&(k===FK?esFun(q):q.e===k));filas.push([+x.t,+a.d.id.slice(1),a.d.tipo||"",it.recinto||"",it.partida||"",p?espDe(p.id):"Otros",it.texto||"",a.l.rev,fCL(a.l.fecha),a.l.por||""])})));
+    const ws=XLSX.utils.aoa_to_sheet([["Listado de observaciones pendientes · "+et+" · todas las torres · Vive La Vara 812"],["Corte al",fCL(hoy())],[],["Torre","Depto","Tipología","Recinto","Partida","Especialidad","Observación","Revisión","Fecha revisión","Revisado por"],...filas]);
+    ws["!cols"]=[6,7,9,16,18,13,50,9,12,18].map(w=>({wch:w}));ws["!autofilter"]={ref:"A4:J"+(filas.length+4)};const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Listado");
+    return guardar(nm+".xlsx",new Uint8Array(XLSX.write(wb,{type:"array",bookType:"xlsx"})),e,"Listados")}
+  try{if(!window.jspdf)await cargar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(z){e.textContent="No se pudo cargar el generador de PDF.";return}
+  const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),INK=[29,35,38],MU=[95,103,106];let y=18;const sal=h=>{if(y+h>272){doc.addPage();y=18}};
+  D.forEach((x,xi)=>{if(xi){doc.addPage();y=18}doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(...INK);doc.text("Torre "+x.t+" · "+et,15,y);y+=7;
+    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MU);doc.text("Observaciones pendientes · Vive La Vara 812 · "+x.ab.length+" deptos · "+x.obs+" observaciones · corte al "+fCL(hoy()),15,y);y+=8;
+    x.ab.forEach(a=>{sal(14);doc.setDrawColor(217,215,208);doc.line(15,y-4,195,y-4);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...INK);doc.text("Depto "+a.d.id.slice(1)+"  ·  "+a.its.length+" pendiente"+(a.its.length>1?"s":""),15,y);
+      doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MU);doc.text("Revisión "+a.l.rev+" del "+fCL(a.l.fecha)+(a.l.por?" · "+a.l.por:""),195,y,{align:"right"});y+=6;
+      a.its.forEach(it=>{doc.setFontSize(10);doc.setTextColor(...INK);const L=doc.splitTextToSize(([it.recinto,it.partida].filter(Boolean).join(" · ")+(it.recinto||it.partida?": ":""))+(it.texto||""),170);sal(L.length*4.6+2);
+        doc.setDrawColor(...MU);doc.setLineWidth(.25);doc.rect(15,y-3,3,3);doc.text(L,21,y);y+=L.length*4.6+1.5})})});
+  pieRec(doc,MU);await guardar(nm+".pdf",doc.output("arraybuffer"),e,"Listados")}
+async function lstExportEsp(fmt,solo){const e=$("lstEE"),G=obsPorEsp().filter(g=>!solo||g.es===solo),nm=(solo?"Observaciones "+solo:"Observaciones por especialidad")+" "+hoy(),etN=k=>k===FK?"Funcionalidad":"Etapa "+k;if(!G.length){e.textContent=solo?"No hay observaciones pendientes de "+solo+".":"No hay observaciones pendientes.";return}
+  if(fmt==="xls"){try{if(!window.XLSX)await cargar("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")}catch(z){e.textContent="No se pudo cargar el generador de Excel. Revisa la conexión.";return}
+    const filas=[];G.forEach(g=>g.L.forEach(o=>filas.push([g.es,+o.d.t,+o.d.id.slice(1),o.d.tipo||"",etN(o.k),o.it.partida||"",o.it.recinto||"",o.it.texto||"",o.l.rev,fCL(o.l.fecha),o.l.por||""])));
+    const ws=XLSX.utils.aoa_to_sheet([["Observaciones pendientes por especialidad · Vive La Vara 812"],["Corte al",fCL(hoy())],[],["Especialidad","Torre","Depto","Tipología","Etapa","Partida","Recinto","Observación","Revisión","Fecha revisión","Revisado por"],...filas]);
+    ws["!cols"]=[13,6,7,9,13,22,16,50,9,12,18].map(w=>({wch:w}));ws["!autofilter"]={ref:"A4:K"+(filas.length+4)};const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,solo?solo.slice(0,31):"Todas");
+    if(!solo&&G.length>1)G.forEach(g=>{const f2=filas.filter(r=>r[0]===g.es),w2=XLSX.utils.aoa_to_sheet([[g.es+" · observaciones pendientes · Vive La Vara 812"],["Corte al",fCL(hoy())],[],["Especialidad","Torre","Depto","Tipología","Etapa","Partida","Recinto","Observación","Revisión","Fecha revisión","Revisado por"],...f2]);w2["!cols"]=ws["!cols"];w2["!autofilter"]={ref:"A4:K"+(f2.length+4)};XLSX.utils.book_append_sheet(wb,w2,g.es.slice(0,31))});
+    return guardar(nm+".xlsx",new Uint8Array(XLSX.write(wb,{type:"array",bookType:"xlsx"})),e,"Listados")}
+  try{if(!window.jspdf)await cargar("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js")}catch(z){e.textContent="No se pudo cargar el generador de PDF.";return}
+  const doc=new jspdf.jsPDF({unit:"mm",format:"a4"}),INK=[29,35,38],MU=[95,103,106];let y=18;const sal=h=>{if(y+h>272){doc.addPage();y=18}};
+  G.forEach((g,gi)=>{if(gi){doc.addPage();y=18}const nd=new Set(g.L.map(o=>o.d.id)).size;
+    doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(...INK);doc.text(g.es,15,y);y+=7;
+    doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(...MU);doc.text("Observaciones pendientes · Vive La Vara 812 · "+g.L.length+" observaciones en "+nd+" deptos · corte al "+fCL(hoy()),15,y);y+=9;
+    let cur="";g.L.forEach(o=>{const key=o.d.id+"|"+o.k;if(key!==cur){cur=key;sal(14);doc.setDrawColor(217,215,208);doc.line(15,y-4,195,y-4);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(...INK);
+        doc.text("Torre "+o.d.t+" · Depto "+o.d.id.slice(1)+"  ·  "+etN(o.k),15,y);doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...MU);doc.text("Revisión "+o.l.rev+" del "+fCL(o.l.fecha),195,y,{align:"right"});y+=6}
+      doc.setFontSize(10);doc.setTextColor(...INK);const L=doc.splitTextToSize(([o.it.recinto,o.it.partida].filter(Boolean).join(" · ")+(o.it.recinto||o.it.partida?": ":""))+(o.it.texto||""),170);sal(L.length*4.6+2);
+      doc.setDrawColor(...MU);doc.setLineWidth(.25);doc.rect(15,y-3,3,3);doc.text(L,21,y);y+=L.length*4.6+1.5})});
+  pieRec(doc,MU);await guardar(nm+".pdf",doc.output("arraybuffer"),e,"Listados")}
 async function lstExport(k,t,fmt){const e=$("lstE"),x=lstData(k).find(z=>z.t===t);if(!x)return;const et=k===FK?"Funcionalidad":"Etapa "+k,nm="Listado "+et+" T"+t+" "+hoy();
   const filas=[];x.ab.forEach(a=>a.its.forEach(it=>filas.push([+t,+a.d.id.slice(1),a.d.tipo||"",it.recinto||"",it.partida||"",it.texto||"",a.l.rev,fCL(a.l.fecha),a.l.por||""])));
   if(fmt==="xls"){try{if(!window.XLSX)await cargar("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js")}catch(z){e.textContent="No se pudo cargar el generador de Excel. Revisa la conexión.";return}
